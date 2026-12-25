@@ -1,0 +1,93 @@
+---
+import type { PortfolioProject } from "@models/portfolio.model";
+import EditorialGallery from "@views/components/EditorialGallery.astro";
+import ProjectLiveButton from "@views/components/ProjectLiveButton.astro";
+
+interface ProductDesignDetailProperties {
+  project: PortfolioProject;
+}
+
+const { project } = Astro.props as ProductDesignDetailProperties;
+const detail = project.caseStudy;
+const metrics = detail?.metrics ?? [];
+const outcomes = detail?.outcomes ?? [];
+const hasGallery = (detail?.gallery?.length ?? 0) > 0;
+---
+
+<section class="pb-10">
+  <div class="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
+    <div class="lg:col-span-7">
+      <h1 class="text-4xl leading-none font-normal tracking-heading sm:text-6xl lg:text-7xl">{project.title}</h1>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-muted">{detail?.thesis || project.summary}</p>
+      <ProjectLiveButton liveUrl={project.liveUrl} />
+    </div>
+    <div class="grid grid-cols-2 gap-x-8 gap-y-5 text-xs lg:col-span-5">
+      <div><span class="block font-mono text-[10px] tracking-wider text-ink-muted uppercase">Sector</span><span class="mt-1 block text-ink">{detail?.sector || project.category}</span></div>
+      <div><span class="block font-mono text-[10px] tracking-wider text-ink-muted uppercase">Market</span><span class="mt-1 block text-ink">{project.clientLocation}</span></div>
+      <div><span class="block font-mono text-[10px] tracking-wider text-ink-muted uppercase">Role</span><span class="mt-1 block text-ink">{project.role}</span></div>
+      <div><span class="block font-mono text-[10px] tracking-wider text-ink-muted uppercase">Deliverables</span><span class="mt-1 block text-ink">{project.deliverables.join(" · ") || project.category}</span></div>
+    </div>
+  </div>
+</section>
+
+{
+  metrics.length > 0 && (
+    <section class={hasGallery ? "mb-12 border-y border-hairline py-7" : "border-y border-hairline py-7"}>
+      <div class="grid grid-cols-2 gap-6 sm:grid-cols-4">
+        {metrics.map((metric) => (
+          <div>
+            <p class="text-2xl font-normal tracking-heading text-ink sm:text-3xl">{metric.value}</p>
+            <p class="mt-1 font-mono text-[10px] tracking-wider text-ink-muted uppercase">{metric.label}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+<EditorialGallery items={detail?.gallery} />
+
+<section class={hasGallery || metrics.length === 0 ? "border-t border-hairline pt-10" : "pt-10"}>
+  <div class="grid grid-cols-1 gap-10 md:grid-cols-12">
+    <div class="space-y-8 md:col-span-6">
+      {detail?.context && (
+        <div>
+          <h2 class="font-mono text-[11px] tracking-wider text-ink-muted uppercase">Context</h2>
+          <p class="mt-2.5 max-w-xl text-sm leading-relaxed text-ink sm:text-base">{detail.context}</p>
+        </div>
+      )}
+      {detail?.intervention && (
+        <div>
+          <h2 class="font-mono text-[11px] tracking-wider text-ink-muted uppercase">Approach</h2>
+          <p class="mt-2.5 max-w-xl text-sm leading-relaxed text-ink sm:text-base">{detail.intervention}</p>
+        </div>
+      )}
+    </div>
+
+    <div class="flex flex-col justify-between gap-8 md:col-span-6">
+      <div class="space-y-8">
+        {detail?.impact && (
+          <div>
+            <h2 class="font-mono text-[11px] tracking-wider text-ink-muted uppercase">Outcome</h2>
+            <p class="mt-2.5 max-w-xl text-sm leading-relaxed text-ink sm:text-base">{detail.impact}</p>
+          </div>
+        )}
+        {outcomes.length > 0 && (
+          <div>
+            <h2 class="font-mono text-[11px] tracking-wider text-ink-muted uppercase">Key Work</h2>
+            <ul class="mt-2.5 space-y-2 text-sm leading-relaxed text-ink">
+              {outcomes.map((outcome) => (
+                <li class="flex gap-2.5"><span class="text-ink-muted">—</span><span>{outcome}</span></li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+      <div>
+        <a href="/contact" class="inline-block border-b border-ink pb-1 font-mono text-xs text-ink uppercase transition-opacity hover:opacity-60">
+          Discuss Product Design →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

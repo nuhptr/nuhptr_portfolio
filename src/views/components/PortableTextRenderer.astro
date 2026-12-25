@@ -1,0 +1,87 @@
+---
+import type { PortableTextBlock } from "@models/blog.model";
+
+interface PortableTextRendererProperties {
+  blocks: PortableTextBlock[];
+}
+
+const { blocks } = Astro.props as PortableTextRendererProperties;
+
+/**
+ * Converts an H2 heading text into a deterministic URL fragment slug for jump links.
+ */
+function toSectionSlug(headingText: string): string {
+  return headingText
+    .toLowerCase()
+    .replaceAll(/[^a-z0-9]+/g, "-")
+    .replaceAll(/^-|-$/g, "");
+}
+
+/**
+ * Concatenates all inline span strings inside a Portable Text block.
+ */
+function extractBlockText(block: PortableTextBlock): string {
+  return (block.children ?? []).map((span) => span.text).join("");
+}
+
+let hasRenderedLeadParagraph = false;
+---
+
+<div class="max-w-prose space-y-4 text-base leading-relaxed text-ink">
+  {
+    blocks.map((block) => {
+      const textContent = extractBlockText(block);
+      if (!textContent.trim()) return null;
+
+      if (block.style === "h2") {
+        return (
+          <h2
+            id={toSectionSlug(textContent)}
+            class="scroll-mt-12 pt-6 text-2xl leading-tight font-normal tracking-heading text-ink sm:text-3xl"
+          >
+            {textContent}
+          </h2>
+        );
+      }
+
+      if (block.style === "h3") {
+        return (
+          <h3 class="pt-3 text-lg font-medium tracking-heading text-ink sm:text-xl">
+            {textContent}
+          </h3>
+        );
+      }
+
+      if (block.style === "blockquote") {
+        return (
+          <blockquote class="my-8 border-l-2 border-ink py-1 pl-6 text-lg leading-relaxed font-normal tracking-heading text-ink sm:text-xl">
+            {textContent}
+          </blockquote>
+        );
+      }
+
+      if (block.listItem === "bullet") {
+        return (
+          <p class="flex gap-3 pl-1 text-[15px] leading-normal text-ink">
+            <span class="font-mono text-ink-muted">—</span>
+            <span>{textContent}</span>
+          </p>
+        );
+      }
+
+      const isLeadParagraph = !hasRenderedLeadParagraph;
+      hasRenderedLeadParagraph = true;
+      return (
+        <p
+          class={
+            isLeadParagraph
+              ? "first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:text-5xl first-letter:leading-none first-letter:font-normal first-letter:text-ink"
+              : ""
+          }
+        >
+          {textContent}
+        </p>
+      );
+    })
+  }
+</div>

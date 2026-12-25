@@ -1,0 +1,31 @@
+---
+import { SanityProfileRepository } from "@models/sanity-profile.repository";
+import { SanityPortfolioRepository } from "@models/sanity-project.repository";
+import { PortfolioViewModel } from "@viewmodels/portfolio.viewmodel";
+import { ProfileViewModel } from "@viewmodels/profile.viewmodel";
+import BaseLayout from "@views/layouts/BaseLayout.astro";
+import { PortfolioIndexSection } from "@views/sections/PortfolioIndexSection";
+
+const portfolioViewModel = new PortfolioViewModel(new SanityPortfolioRepository());
+const profileViewModel = new ProfileViewModel(new SanityProfileRepository());
+
+const [indexState, siteSettings] = await Promise.all([
+  portfolioViewModel.loadIndexState(),
+  profileViewModel.loadSiteSettings(),
+]);
+
+const pageTitle = siteSettings.brandName
+  ? `${siteSettings.brandName} — Projects`
+  : "Projects";
+---
+
+<BaseLayout title={pageTitle} description={siteSettings.defaultDescription}>
+  <PortfolioIndexSection
+    client:load
+    brandName={siteSettings.brandName}
+    navigationColumns={siteSettings.navigationColumns}
+    projects={indexState.projects}
+    collections={indexState.collections}
+    years={indexState.years}
+  />
+</BaseLayout>

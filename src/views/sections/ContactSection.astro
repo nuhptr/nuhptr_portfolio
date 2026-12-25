@@ -1,0 +1,76 @@
+---
+import type { ContactChannel } from "@models/profile.model";
+import { ContactRequestForm } from "@views/components/ContactRequestForm";
+
+interface ContactSectionProperties {
+  channels: ContactChannel[];
+  availabilityHeadline?: string;
+  availabilitySubtext?: string;
+}
+
+const { channels, availabilityHeadline, availabilitySubtext } =
+  Astro.props as ContactSectionProperties;
+const emailChannel = channels.find((channel) =>
+  channel.href.startsWith("mailto:"),
+);
+const recipientEmail = emailChannel ? emailChannel.href.replace("mailto:", "") : "";
+---
+
+<main class="px-5 pt-10 pb-24 sm:px-8 sm:pt-14 lg:px-10 lg:pt-20">
+  <section class="grid grid-cols-1 items-end gap-6 pb-12 md:grid-cols-12">
+    <div class="md:col-span-6">
+      <h1 class="text-5xl leading-none font-normal tracking-heading sm:text-7xl lg:text-8xl">
+        Contact
+      </h1>
+    </div>
+    <div class="space-y-1 md:col-span-6 md:pb-2">
+      {availabilityHeadline && <p class="text-base text-ink sm:text-lg">{availabilityHeadline}</p>}
+      {availabilitySubtext && (
+        <p class="font-mono text-xs text-ink-muted uppercase">{availabilitySubtext}</p>
+      )}
+    </div>
+  </section>
+
+  <section class="grid grid-cols-1 gap-12 border-t border-hairline pt-10 lg:grid-cols-12">
+    <div class="lg:col-span-6">
+      <p class="pb-4 font-mono text-[11px] tracking-wider text-ink-muted uppercase">
+        Direct Channels
+      </p>
+      {
+        channels.length > 0 ? (
+          <ul class="divide-y divide-hairline/70 border-t border-hairline/70">
+            {channels.map((channel) => (
+              <li>
+                <a
+                  href={channel.href}
+                  target={channel.isExternal ? "_blank" : undefined}
+                  rel={channel.isExternal ? "noopener noreferrer" : undefined}
+                  class="grid grid-cols-1 gap-1 py-4 transition-colors hover:bg-row-hover md:-mx-2 md:grid-cols-12 md:items-center md:gap-4 md:px-2"
+                >
+                  <span class="font-mono text-xs text-ink-muted uppercase md:col-span-4">
+                    {channel.label}
+                  </span>
+                  <span class="truncate text-sm text-ink md:col-span-6">{channel.value}</span>
+                  <span class="font-mono text-[11px] text-ink-muted uppercase underline underline-offset-4 md:col-span-2 md:text-right">
+                    {channel.isExternal ? "Open ↗" : "Reach →"}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="text-sm text-ink-muted">
+            No Contact channels published yet. Add them in <a href="/studio" class="text-ink underline underline-offset-4">Sanity Studio</a>.
+          </p>
+        )
+      }
+    </div>
+
+    <div class="border-t border-hairline pt-8 lg:col-span-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-12">
+      <p class="pb-6 font-mono text-[11px] tracking-wider text-ink-muted uppercase">
+        Project / Inquiry Request
+      </p>
+      <ContactRequestForm client:load recipientEmail={recipientEmail} />
+    </div>
+  </section>
+</main>

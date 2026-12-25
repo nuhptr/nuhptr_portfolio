@@ -1,0 +1,27 @@
+---
+import { SanityBlogRepository } from "@models/sanity-blog.repository";
+import { SanityProfileRepository } from "@models/sanity-profile.repository";
+import { BlogViewModel } from "@viewmodels/blog.viewmodel";
+import { ProfileViewModel } from "@viewmodels/profile.viewmodel";
+import { SiteHeader } from "@views/components/SiteHeader";
+import BaseLayout from "@views/layouts/BaseLayout.astro";
+import BlogSection from "@views/sections/BlogSection.astro";
+
+const profileViewModel = new ProfileViewModel(new SanityProfileRepository());
+const blogViewModel = new BlogViewModel(new SanityBlogRepository());
+const [siteSettings, posts] = await Promise.all([
+  profileViewModel.loadSiteSettings(),
+  blogViewModel.loadPosts(),
+]);
+const pageTitle = siteSettings.brandName ? `Blog — ${siteSettings.brandName}` : "Blog";
+---
+
+<BaseLayout title={pageTitle} description={siteSettings.defaultDescription}>
+  <SiteHeader
+    client:load
+    brandName={siteSettings.brandName}
+    columns={siteSettings.navigationColumns}
+    activePath="/blog"
+  />
+  <BlogSection posts={posts} />
+</BaseLayout>

@@ -1,0 +1,58 @@
+---
+import type { PortfolioProject } from "@models/portfolio.model";
+import ProjectLiveButton from "@views/components/ProjectLiveButton.astro";
+
+interface BrandHeroProperties {
+  project: PortfolioProject;
+}
+
+const { project } = Astro.props as BrandHeroProperties;
+const detail = project.brandDetail;
+---
+
+<section class="pb-10">
+  <div class="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
+    <div class="lg:col-span-7">
+      <h1 class="text-4xl leading-none font-normal tracking-heading sm:text-6xl lg:text-7xl">
+        {project.title}
+      </h1>
+      {
+        detail?.brandThesis && (
+          <p class="mt-4 max-w-xl text-base leading-relaxed text-ink-muted">
+            {detail.brandThesis}
+          </p>
+        )
+      }
+      <ProjectLiveButton liveUrl={project.liveUrl} />
+    </div>
+
+    <div class="grid grid-cols-2 gap-x-8 gap-y-5 text-xs lg:col-span-5">
+      <div>
+        <span class="block font-mono text-[10px] tracking-wider text-ink-muted uppercase">
+          Industry
+        </span>
+        <span class="mt-1 block text-ink">{detail?.industry || project.category}</span>
+      </div>
+      <div>
+        <span class="block font-mono text-[10px] tracking-wider text-ink-muted uppercase">
+          Market
+        </span>
+        <span class="mt-1 block text-ink">{project.clientLocation}</span>
+      </div>
+      <div>
+        <span class="block font-mono text-[10px] tracking-wider text-ink-muted uppercase">
+          Role
+        </span>
+        <span class="mt-1 block text-ink">{project.role}</span>
+      </div>
+      <div>
+        <span class="block font-mono text-[10px] tracking-wider text-ink-muted uppercase">
+          Deliverables
+        </span>
+        <span class="mt-1 block text-ink">
+          {project.deliverables.join(" · ") || project.category}
+        </span>
+      </div>
+    </div>
+  </div>
+</section>

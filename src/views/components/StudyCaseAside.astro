@@ -1,0 +1,61 @@
+---
+import type { StudyCase } from "@models/study-case.model";
+
+interface StudyCaseAsideProperties {
+  studyCase: StudyCase;
+}
+
+const { studyCase } = Astro.props as StudyCaseAsideProperties;
+---
+
+<aside class="space-y-6 lg:sticky lg:top-10 lg:col-span-5 lg:self-start">
+  <div>
+    <h1 class="text-4xl leading-none font-normal tracking-heading sm:text-5xl">
+      {studyCase.title}
+    </h1>
+    {
+      studyCase.summary && (
+        <p class="mt-4 text-sm leading-relaxed text-ink-muted sm:text-base">
+          {studyCase.summary}
+        </p>
+      )
+    }
+  </div>
+
+  {
+    studyCase.figjamUrl && (
+      <a
+        href={studyCase.figjamUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-block border border-ink bg-ink px-4 py-2.5 font-mono text-xs text-canvas uppercase transition-opacity hover:opacity-80"
+      >
+        Open FigJam Board ↗
+      </a>
+    )
+  }
+
+  <div class="grid grid-cols-2 gap-4 border-y border-hairline py-4">
+    <div>
+      <p class="font-mono text-[10px] tracking-wider text-ink-muted uppercase">Scope</p>
+      <p class="mt-1 text-xs text-ink sm:text-sm">{studyCase.scope}</p>
+    </div>
+    <div>
+      <p class="font-mono text-[10px] tracking-wider text-ink-muted uppercase">Role</p>
+      <p class="mt-1 text-xs text-ink sm:text-sm">{studyCase.role}</p>
+    </div>
+  </div>
+
+  {
+    studyCase.methods.length > 0 && (
+      <div>
+        <p class="font-mono text-[10px] tracking-wider text-ink-muted uppercase">
+          Process & Methods
+        </p>
+        <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-xs text-ink">
+          {studyCase.methods.map((methodName) => <span>{methodName}</span>)}
+        </div>
+      </div>
+    )
+  }
+</aside>

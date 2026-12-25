@@ -1,0 +1,99 @@
+---
+import type { PortfolioProject } from "@models/portfolio.model";
+
+interface EngineeringDiligenceProperties {
+  project: PortfolioProject;
+}
+
+const { project } = Astro.props as EngineeringDiligenceProperties;
+const detail = project.engineeringDetail;
+const capabilities = detail?.keyCapabilities ?? [];
+const securityHighlights = detail?.securityHighlights ?? [];
+---
+
+<div class="space-y-10 border-t border-hairline pt-8 lg:col-span-7 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-12">
+  {
+    detail?.problem && (
+      <section>
+        <h2 class="font-mono text-[11px] font-medium tracking-wider text-ink-muted uppercase">
+          01 / The Problem
+        </h2>
+        <p class="mt-2.5 text-sm leading-relaxed text-ink sm:text-base">{detail.problem}</p>
+      </section>
+    )
+  }
+
+  {
+    detail?.solution && (
+      <section class="border-t border-hairline/70 pt-8">
+        <h2 class="font-mono text-[11px] font-medium tracking-wider text-ink-muted uppercase">
+          02 / Product Solution & Thesis
+        </h2>
+        <p class="mt-2.5 text-sm leading-relaxed text-ink sm:text-base">{detail.solution}</p>
+      </section>
+    )
+  }
+
+  <section class="border-t border-hairline/70 pt-8">
+    <h2 class="font-mono text-[11px] font-medium tracking-wider text-ink-muted uppercase">
+      03 / System Architecture
+    </h2>
+    <p class="mt-2.5 text-sm leading-relaxed text-ink sm:text-base">
+      {detail?.architectureSummary || project.summary}
+    </p>
+  </section>
+
+  {
+    capabilities.length > 0 && (
+      <section class="border-t border-hairline/70 pt-8">
+        <h2 class="font-mono text-[11px] font-medium tracking-wider text-ink-muted uppercase">
+          04 / Shipped Capabilities
+        </h2>
+        <ul class="mt-3 space-y-2 text-sm text-ink">
+          {capabilities.map((capability) => (
+            <li class="flex gap-2.5">
+              <span class="font-mono text-ink-muted">—</span>
+              <span>{capability}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  {
+    securityHighlights.length > 0 && (
+      <section class="border-t border-hairline/70 pt-8">
+        <h2 class="font-mono text-[11px] font-medium tracking-wider text-ink-muted uppercase">
+          05 / Security & Production Readiness
+        </h2>
+        <ul class="mt-3 space-y-1.5 font-mono text-xs text-ink-muted">
+          {securityHighlights.map((highlight) => (
+            <li>✓ {highlight}</li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <section class="flex flex-col justify-between gap-6 border-t border-hairline/70 pt-8 sm:flex-row sm:items-end">
+    <div class="max-w-lg">
+      {
+        detail?.roadmapNext && (
+          <>
+            <h2 class="font-mono text-[11px] font-medium tracking-wider text-ink-muted uppercase">
+              06 / Next Scaling Milestone
+            </h2>
+            <p class="mt-2 text-sm leading-relaxed text-ink">{detail.roadmapNext}</p>
+          </>
+        )
+      }
+    </div>
+    <a
+      href="/contact"
+      class="shrink-0 border-b border-ink pb-1 font-mono text-xs text-ink uppercase transition-opacity hover:opacity-60"
+    >
+      Discuss Product →
+    </a>
+  </section>
+</div>

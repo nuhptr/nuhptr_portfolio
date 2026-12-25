@@ -1,0 +1,29 @@
+---
+import { SanityProfileRepository } from "@models/sanity-profile.repository";
+import { ProfileViewModel } from "@viewmodels/profile.viewmodel";
+import { SiteHeader } from "@views/components/SiteHeader";
+import BaseLayout from "@views/layouts/BaseLayout.astro";
+import ExperienceSection from "@views/sections/ExperienceSection.astro";
+
+const profileViewModel = new ProfileViewModel(new SanityProfileRepository());
+const [siteSettings, experiences] = await Promise.all([
+  profileViewModel.loadSiteSettings(),
+  profileViewModel.loadExperiences(),
+]);
+const pageTitle = siteSettings.brandName
+  ? `Experience — ${siteSettings.brandName}`
+  : "Experience";
+---
+
+<BaseLayout title={pageTitle} description={siteSettings.defaultDescription}>
+  <SiteHeader
+    client:load
+    brandName={siteSettings.brandName}
+    columns={siteSettings.navigationColumns}
+    activePath="/experience"
+  />
+  <ExperienceSection
+    experiences={experiences}
+    subtitle={siteSettings.defaultDescription}
+  />
+</BaseLayout>

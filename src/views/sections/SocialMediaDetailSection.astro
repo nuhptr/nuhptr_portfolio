@@ -1,0 +1,92 @@
+---
+import type { PortfolioProject } from "@models/portfolio.model";
+import EditorialGallery from "@views/components/EditorialGallery.astro";
+import ProjectLiveButton from "@views/components/ProjectLiveButton.astro";
+
+interface SocialMediaDetailProperties {
+  project: PortfolioProject;
+}
+
+const { project } = Astro.props as SocialMediaDetailProperties;
+const detail = project.caseStudy;
+const metrics = detail?.metrics ?? [];
+const outcomes = detail?.outcomes ?? [];
+const hasGallery = (detail?.gallery?.length ?? 0) > 0;
+---
+
+<section class="pb-10">
+  <div class="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
+    <div class="lg:col-span-7">
+      <h1 class="text-4xl leading-none font-normal tracking-heading sm:text-6xl lg:text-7xl">
+        {project.title}
+      </h1>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-ink-muted">
+        {detail?.thesis || project.summary}
+      </p>
+      <ProjectLiveButton liveUrl={project.liveUrl} />
+    </div>
+
+    <div class="grid grid-cols-2 gap-x-8 gap-y-5 text-xs lg:col-span-5">
+      <div><span class="block font-mono text-[10px] tracking-wider text-ink-muted uppercase">Format</span><span class="mt-1 block text-ink">{project.category}</span></div>
+      <div><span class="block font-mono text-[10px] tracking-wider text-ink-muted uppercase">Market</span><span class="mt-1 block text-ink">{project.clientLocation}</span></div>
+      <div><span class="block font-mono text-[10px] tracking-wider text-ink-muted uppercase">Role</span><span class="mt-1 block text-ink">{project.role}</span></div>
+      <div><span class="block font-mono text-[10px] tracking-wider text-ink-muted uppercase">Deliverables</span><span class="mt-1 block text-ink">{project.deliverables.join(" · ") || project.category}</span></div>
+    </div>
+  </div>
+</section>
+
+{
+  metrics.length > 0 && (
+    <section class={hasGallery ? "mb-12 border-y border-hairline py-7" : "border-y border-hairline py-7"}>
+      <div class="grid grid-cols-2 gap-6 sm:grid-cols-4">
+        {metrics.map((metric) => (
+          <div>
+            <p class="text-2xl font-normal tracking-heading text-ink sm:text-3xl">{metric.value}</p>
+            <p class="mt-1 font-mono text-[10px] tracking-wider text-ink-muted uppercase">{metric.label}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+<EditorialGallery items={detail?.gallery} />
+
+<section class={hasGallery || metrics.length === 0 ? "border-t border-hairline pt-10" : "pt-10"}>
+  <div class="grid grid-cols-1 gap-10 md:grid-cols-12">
+    <div class="md:col-span-4">
+      <h2 class="font-mono text-[11px] tracking-wider text-ink-muted uppercase">Objective</h2>
+      <p class="mt-2.5 text-sm leading-relaxed text-ink">
+        {detail?.context || project.summary}
+      </p>
+    </div>
+
+    <div class="md:col-span-4">
+      <h2 class="font-mono text-[11px] tracking-wider text-ink-muted uppercase">Direction</h2>
+      <p class="mt-2.5 text-sm leading-relaxed text-ink">
+        {detail?.intervention}
+      </p>
+      {outcomes.length > 0 && (
+        <ul class="mt-4 space-y-1.5 text-sm text-ink-muted">
+          {outcomes.map((outcome) => (
+            <li class="flex gap-2"><span>—</span><span>{outcome}</span></li>
+          ))}
+        </ul>
+      )}
+    </div>
+
+    <div class="flex flex-col justify-between gap-8 md:col-span-4">
+      <div>
+        <h2 class="font-mono text-[11px] tracking-wider text-ink-muted uppercase">Result</h2>
+        <p class="mt-2.5 text-sm leading-relaxed text-ink">
+          {detail?.impact}
+        </p>
+      </div>
+      <div>
+        <a href="/contact" class="inline-block border-b border-ink pb-1 font-mono text-xs text-ink uppercase transition-opacity hover:opacity-60">
+          Get in Touch →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

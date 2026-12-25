@@ -1,0 +1,53 @@
+---
+import type {
+  PortfolioCollection,
+  PortfolioProject,
+} from "@models/portfolio.model";
+import { SanityProfileRepository } from "@models/sanity-profile.repository";
+import { SanityPortfolioRepository } from "@models/sanity-project.repository";
+import { PortfolioViewModel } from "@viewmodels/portfolio.viewmodel";
+import { ProfileViewModel } from "@viewmodels/profile.viewmodel";
+import { SiteHeader } from "@views/components/SiteHeader";
+import BaseLayout from "@views/layouts/BaseLayout.astro";
+import CollectionDetailSection from "@views/sections/CollectionDetailSection.astro";
+
+/**
+ * Generates static collection archive routes for structural level-2 breadcrumb navigation.
+ */
+export async function getStaticPaths() {
+  const portfolioViewModel = new PortfolioViewModel(new SanityPortfolioRepository());
+  const indexState = await portfolioViewModel.loadIndexState();
+
+  return indexState.collections.map((collection) => ({
+    params: { slug: collection.slug },
+    props: {
+      collection,
+      projects: indexState.projects.filter(
+        (project) => project.collectionSlug === collection.slug,
+      ),
+    },
+  }));
+}
+
+interface CollectionPageProperties {
+  collection: PortfolioCollection;
+  projects: PortfolioProject[];
+}
+
+const { collection, projects } = Astro.props as CollectionPageProperties;
+const profileViewModel = new ProfileViewModel(new SanityProfileRepository());
+const siteSettings = await profileViewModel.loadSiteSettings();
+const pageTitle = siteSettings.brandName
+  ? `${collection.title} — ${siteSettings.brandName}`
+  : collection.title;
+---
+
+<BaseLayout title={pageTitle} description={collection.description}>
+  <SiteHeader
+    client:load
+    brandName={siteSettings.brandName}
+    columns={siteSettings.navigationColumns}
+    activePath="/"
+  />
+  <CollectionDetailSection collection={collection} projects={projects} />
+</BaseLayout>

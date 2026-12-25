@@ -1,0 +1,27 @@
+---
+interface ProjectLiveButtonProperties {
+  liveUrl?: string;
+  label?: string;
+}
+
+const { liveUrl, label = "Live Product ↗" } =
+  Astro.props as ProjectLiveButtonProperties;
+
+const safeLiveUrl =
+  liveUrl && /^https?:\/\//i.test(liveUrl.trim()) ? liveUrl.trim() : undefined;
+---
+
+{
+  safeLiveUrl && (
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a
+        href={safeLiveUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-block border border-ink bg-ink px-4 py-2.5 font-mono text-xs text-canvas uppercase transition-opacity hover:opacity-80"
+      >
+        {label}
+      </a>
+    </div>
+  )
+}

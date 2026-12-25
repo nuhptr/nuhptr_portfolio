@@ -1,0 +1,67 @@
+---
+import type { BlogPost } from "@models/blog.model";
+
+interface BlogSectionProperties {
+  posts: BlogPost[];
+}
+
+const { posts } = Astro.props as BlogSectionProperties;
+---
+
+<main class="px-5 pt-10 pb-24 sm:px-8 sm:pt-14 lg:px-10 lg:pt-20">
+  <section class="grid grid-cols-1 items-end gap-6 pb-12 md:grid-cols-12">
+    <div class="flex items-start md:col-span-6">
+      <h1 class="text-5xl leading-none font-normal tracking-heading sm:text-7xl lg:text-8xl">
+        Blog
+      </h1>
+      <span class="mt-1 ml-1.5 font-mono text-[11px] font-medium text-ink sm:text-xs">
+        ({posts.length})
+      </span>
+    </div>
+    <p class="text-sm text-ink-muted md:col-span-6 md:pb-2">
+      Notes on product design, design systems, visual craft, and frontend engineering.
+    </p>
+  </section>
+
+  {
+    posts.length > 0 ? (
+      <section class="border-t border-hairline">
+        <div class="hidden grid-cols-12 gap-4 py-3 font-mono text-[11px] tracking-wider text-ink uppercase md:grid">
+          <span class="col-span-6">ARTICLE</span>
+          <span class="col-span-3">CATEGORY</span>
+          <span class="col-span-3 text-right">PUBLISHED</span>
+        </div>
+
+        <ul class="divide-y divide-hairline/70">
+          {posts.map((post) => (
+            <li>
+              <a
+                href={`/blog/${post.slug}`}
+                class="grid grid-cols-1 gap-2 py-5 transition-colors hover:bg-row-hover/60 md:-mx-2 md:grid-cols-12 md:items-baseline md:gap-4 md:px-2"
+              >
+                <div class="md:col-span-6">
+                  <h2 class="text-base font-normal text-ink">{post.title}</h2>
+                  {post.excerpt && (
+                    <p class="mt-1 text-xs leading-relaxed text-ink-muted">{post.excerpt}</p>
+                  )}
+                </div>
+                <span class="font-mono text-xs text-ink-muted uppercase md:col-span-3">
+                  {post.category}
+                </span>
+                <div class="flex items-baseline gap-2 font-mono text-xs text-ink-muted md:col-span-3 md:justify-end">
+                  <span class="text-ink">{post.publishedAt}</span>
+                  {post.readingTime && <span>· {post.readingTime}</span>}
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ) : (
+      <p class="border-t border-hairline pt-10 text-sm text-ink-muted">
+        No blog posts published yet. Write your first article in{" "}
+        <a href="/studio" class="text-ink underline underline-offset-4">Sanity Studio</a>.
+      </p>
+    )
+  }
+</main>
