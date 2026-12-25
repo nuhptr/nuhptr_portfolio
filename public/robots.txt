@@ -1,0 +1,31 @@
+User-agent: GPTBot
+Disallow: /studio
+Disallow: /api/
+
+User-agent: ChatGPT-User
+Disallow: /studio
+Disallow: /api/
+
+User-agent: ClaudeBot
+Disallow: /studio
+Disallow: /api/
+
+User-agent: CCBot
+Disallow: /studio
+Disallow: /api/
+
+User-agent: Bytespider
+Disallow: /studio
+Disallow: /api/
+
+User-agent: PerplexityBot
+Disallow: /studio
+Disallow: /api/
+
+User-agent: Google-Extended
+Disallow: /studio
+Disallow: /api/
+
+User-agent: *
+Disallow: /studio
+Disallow: /api/

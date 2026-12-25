@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+*.lock
+bun.lockb
+.env
+.env.*
+!.env.schema
