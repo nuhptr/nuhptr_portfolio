@@ -1,0 +1,33 @@
+---
+import { fetchGitHubContributions } from "@models/github-contribution.service";
+import { SanityProfileRepository } from "@models/sanity-profile.repository";
+import { ProfileViewModel } from "@viewmodels/profile.viewmodel";
+import { SiteHeader } from "@views/components/SiteHeader";
+import BaseLayout from "@views/layouts/BaseLayout.astro";
+import AboutSection from "@views/sections/AboutSection.astro";
+
+const profileViewModel = new ProfileViewModel(new SanityProfileRepository());
+const [siteSettings, aboutProfile, contactChannels] = await Promise.all([
+  profileViewModel.loadSiteSettings(),
+  profileViewModel.loadAbout(),
+  profileViewModel.loadContactChannels(),
+]);
+
+const githubChannel = contactChannels.find((channel) =>
+  channel.href.includes("github.com/"),
+);
+const githubUsername =
+  githubChannel?.href.split("github.com/")[1]?.replaceAll("/", "") || "nuhptr";
+const githubSummary = await fetchGitHubContributions(githubUsername);
+const pageTitle = siteSettings.brandName ? `About — ${siteSettings.brandName}` : "About";
+---
+
+<BaseLayout title={pageTitle} description={siteSettings.defaultDescription}>
+  <SiteHeader
+    client:load
+    brandName={siteSettings.brandName}
+    columns={siteSettings.navigationColumns}
+    activePath="/about"
+  />
+  <AboutSection profile={aboutProfile} githubSummary={githubSummary} />
+</BaseLayout>

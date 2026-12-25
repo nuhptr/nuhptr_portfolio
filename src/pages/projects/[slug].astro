@@ -1,0 +1,94 @@
+---
+import type { PortfolioProject } from "@models/portfolio.model";
+import { SanityProfileRepository } from "@models/sanity-profile.repository";
+import { SanityPortfolioRepository } from "@models/sanity-project.repository";
+import { PortfolioViewModel } from "@viewmodels/portfolio.viewmodel";
+import { ProfileViewModel } from "@viewmodels/profile.viewmodel";
+import Breadcrumb from "@views/components/Breadcrumb.astro";
+import { SiteHeader } from "@views/components/SiteHeader";
+import BaseLayout from "@views/layouts/BaseLayout.astro";
+import BrandHeroSection from "@views/sections/BrandHeroSection.astro";
+import BrandNarrativeSection from "@views/sections/BrandNarrativeSection.astro";
+import BrandSystemSection from "@views/sections/BrandSystemSection.astro";
+import EngineeringDiligenceSection from "@views/sections/EngineeringDiligenceSection.astro";
+import EngineeringHeroSection from "@views/sections/EngineeringHeroSection.astro";
+import ProductDesignDetailSection from "@views/sections/ProductDesignDetailSection.astro";
+import SocialMediaDetailSection from "@views/sections/SocialMediaDetailSection.astro";
+import UiUxDetailSection from "@views/sections/UiUxDetailSection.astro";
+
+/**
+ * Generates static detail routes for all published Sanity portfolio projects.
+ */
+export async function getStaticPaths() {
+  const portfolioViewModel = new PortfolioViewModel(new SanityPortfolioRepository());
+  const indexState = await portfolioViewModel.loadIndexState();
+  return indexState.projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+interface ProjectDetailProperties {
+  project: PortfolioProject;
+}
+
+const { project } = Astro.props as ProjectDetailProperties;
+const profileViewModel = new ProfileViewModel(new SanityProfileRepository());
+const siteSettings = await profileViewModel.loadSiteSettings();
+const pageTitle = siteSettings.brandName
+  ? `${project.title} — ${siteSettings.brandName}`
+  : project.title;
+const statusLabel =
+  project.status === "deprecated-migration"
+    ? "DEPRECATED · ON-MIGRATION"
+    : project.status === "in-progress"
+      ? "IN DEVELOPMENT"
+      : project.discipline === "engineering"
+        ? "LIVE IN PRODUCTION"
+        : "COMPLETED";
+const breadcrumbItems = [
+  { label: "Projects", href: "/" },
+  {
+    label: project.collectionTitle || project.category,
+    href: project.collectionSlug ? `/collections/${project.collectionSlug}` : undefined,
+  },
+  { label: project.title },
+];
+---
+
+<BaseLayout title={pageTitle} description={project.summary}>
+  <SiteHeader
+    client:load
+    brandName={siteSettings.brandName}
+    columns={siteSettings.navigationColumns}
+    activePath="/"
+  />
+  <main class="px-5 pt-10 pb-24 sm:px-8 sm:pt-14 lg:px-10 lg:pt-20">
+    <div class="flex flex-wrap items-center justify-between gap-4 pb-10">
+      <Breadcrumb items={breadcrumbItems} />
+      <span class="font-mono text-[11px] tracking-wider text-ink-muted uppercase">
+        {statusLabel} · {project.year}
+      </span>
+    </div>
+    {
+      project.discipline === "engineering" ? (
+        <div class="grid grid-cols-1 gap-12 lg:grid-cols-12">
+          <EngineeringHeroSection project={project} />
+          <EngineeringDiligenceSection project={project} />
+        </div>
+      ) : project.discipline === "art-direction" ? (
+        <>
+          <BrandHeroSection project={project} />
+          <BrandSystemSection detail={project.brandDetail} />
+          <BrandNarrativeSection project={project} />
+        </>
+      ) : project.discipline === "social-media" ? (
+        <SocialMediaDetailSection project={project} />
+      ) : project.collectionSlug === "ui-ux" ? (
+        <UiUxDetailSection project={project} />
+      ) : (
+        <ProductDesignDetailSection project={project} />
+      )
+    }
+  </main>
+</BaseLayout>

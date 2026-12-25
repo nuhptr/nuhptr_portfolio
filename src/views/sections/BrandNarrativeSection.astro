@@ -1,0 +1,79 @@
+---
+import type { PortfolioProject } from "@models/portfolio.model";
+
+interface BrandNarrativeProperties {
+  project: PortfolioProject;
+}
+
+const { project } = Astro.props as BrandNarrativeProperties;
+const detail = project.brandDetail;
+---
+
+<section class="border-t border-hairline pt-10">
+  <div class="grid grid-cols-1 gap-10 md:grid-cols-12">
+    <div class="space-y-8 md:col-span-6">
+      {
+        detail?.challenge && (
+          <div>
+            <h2 class="font-mono text-[11px] tracking-wider text-ink-muted uppercase">
+              Context
+            </h2>
+            <p class="mt-2.5 max-w-xl text-sm leading-relaxed text-ink sm:text-base">
+              {detail.challenge}
+            </p>
+          </div>
+        )
+      }
+      {
+        detail?.artDirection && (
+          <div>
+            <h2 class="font-mono text-[11px] tracking-wider text-ink-muted uppercase">
+              Art Direction
+            </h2>
+            <p class="mt-2.5 max-w-xl text-sm leading-relaxed text-ink sm:text-base">
+              {detail.artDirection}
+            </p>
+          </div>
+        )
+      }
+    </div>
+
+    <div class="flex flex-col justify-between gap-8 md:col-span-6">
+      <div class="space-y-8">
+        {
+          detail?.impact && (
+            <div>
+              <h2 class="font-mono text-[11px] tracking-wider text-ink-muted uppercase">
+                Outcome & Impact
+              </h2>
+              <p class="mt-2.5 max-w-xl text-sm leading-relaxed text-ink sm:text-base">
+                {detail.impact}
+              </p>
+            </div>
+          )
+        }
+        {
+          (detail?.applications ?? []).length > 0 && (
+            <div>
+              <h2 class="font-mono text-[11px] tracking-wider text-ink-muted uppercase">
+                Touchpoints
+              </h2>
+              <p class="mt-2.5 text-sm text-ink-muted">
+                {detail?.applications?.join(" · ")}
+              </p>
+            </div>
+          )
+        }
+      </div>
+
+      <div>
+        <a
+          href="/contact"
+          class="inline-block border-b border-ink pb-1 font-mono text-xs text-ink uppercase transition-opacity hover:opacity-60"
+        >
+          Inquire About Branding →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

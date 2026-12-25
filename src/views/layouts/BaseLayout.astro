@@ -1,0 +1,28 @@
+---
+import "@fontsource-variable/geist";
+import "@fontsource-variable/geist-mono";
+import "@styles/global.css";
+
+interface BaseLayoutProperties {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = "Minimalist portfolio of Adi Nugraha Putra — Senior Product & UI/UX Designer.",
+} = Astro.props as BaseLayoutProperties;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body class="bg-canvas text-ink antialiased">
+    <slot />
+  </body>
+</html>

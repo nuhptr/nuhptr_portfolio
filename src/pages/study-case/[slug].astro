@@ -1,0 +1,44 @@
+---
+import type { StudyCase } from "@models/study-case.model";
+import { SanityProfileRepository } from "@models/sanity-profile.repository";
+import { SanityStudyCaseRepository } from "@models/sanity-study-case.repository";
+import { ProfileViewModel } from "@viewmodels/profile.viewmodel";
+import { StudyCaseViewModel } from "@viewmodels/study-case.viewmodel";
+import { SiteHeader } from "@views/components/SiteHeader";
+import BaseLayout from "@views/layouts/BaseLayout.astro";
+import StudyCaseDetailSection from "@views/sections/StudyCaseDetailSection.astro";
+
+/**
+ * Generates static detail routes for all published standalone Sanity study cases.
+ */
+export async function getStaticPaths() {
+  const studyCaseViewModel = new StudyCaseViewModel(new SanityStudyCaseRepository());
+  const studyCases = await studyCaseViewModel.loadStudyCases();
+
+  return studyCases.map((studyCase) => ({
+    params: { slug: studyCase.slug },
+    props: { studyCase },
+  }));
+}
+
+interface StudyCaseDetailPageProperties {
+  studyCase: StudyCase;
+}
+
+const { studyCase } = Astro.props as StudyCaseDetailPageProperties;
+const profileViewModel = new ProfileViewModel(new SanityProfileRepository());
+const siteSettings = await profileViewModel.loadSiteSettings();
+const pageTitle = siteSettings.brandName
+  ? `${studyCase.title} — ${siteSettings.brandName}`
+  : studyCase.title;
+---
+
+<BaseLayout title={pageTitle} description={studyCase.summary}>
+  <SiteHeader
+    client:load
+    brandName={siteSettings.brandName}
+    columns={siteSettings.navigationColumns}
+    activePath="/study-case"
+  />
+  <StudyCaseDetailSection studyCase={studyCase} />
+</BaseLayout>

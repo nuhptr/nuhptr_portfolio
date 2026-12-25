@@ -1,0 +1,52 @@
+---
+import type { BlogPost } from "@models/blog.model";
+import { SanityBlogRepository } from "@models/sanity-blog.repository";
+import { SanityProfileRepository } from "@models/sanity-profile.repository";
+import { BlogViewModel } from "@viewmodels/blog.viewmodel";
+import { ProfileViewModel } from "@viewmodels/profile.viewmodel";
+import { SiteHeader } from "@views/components/SiteHeader";
+import BaseLayout from "@views/layouts/BaseLayout.astro";
+import BlogDetailBody from "@views/sections/BlogDetailBody.astro";
+import BlogDetailHeader from "@views/sections/BlogDetailHeader.astro";
+
+/**
+ * Generates static editorial article routes for all published Sanity blog posts.
+ */
+export async function getStaticPaths() {
+  const blogViewModel = new BlogViewModel(new SanityBlogRepository());
+  const posts = await blogViewModel.loadPosts();
+
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: {
+      post,
+      relatedPosts: posts.filter((candidate) => candidate.slug !== post.slug).slice(0, 2),
+    },
+  }));
+}
+
+interface BlogDetailPageProperties {
+  post: BlogPost;
+  relatedPosts: BlogPost[];
+}
+
+const { post, relatedPosts } = Astro.props as BlogDetailPageProperties;
+const profileViewModel = new ProfileViewModel(new SanityProfileRepository());
+const siteSettings = await profileViewModel.loadSiteSettings();
+const pageTitle = siteSettings.brandName
+  ? `${post.title} — ${siteSettings.brandName}`
+  : post.title;
+---
+
+<BaseLayout title={pageTitle} description={post.excerpt}>
+  <SiteHeader
+    client:load
+    brandName={siteSettings.brandName}
+    columns={siteSettings.navigationColumns}
+    activePath="/blog"
+  />
+  <main>
+    <BlogDetailHeader post={post} />
+    <BlogDetailBody post={post} relatedPosts={relatedPosts} />
+  </main>
+</BaseLayout>

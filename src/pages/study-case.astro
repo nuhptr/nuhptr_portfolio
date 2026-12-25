@@ -1,0 +1,29 @@
+---
+import { SanityProfileRepository } from "@models/sanity-profile.repository";
+import { SanityStudyCaseRepository } from "@models/sanity-study-case.repository";
+import { ProfileViewModel } from "@viewmodels/profile.viewmodel";
+import { StudyCaseViewModel } from "@viewmodels/study-case.viewmodel";
+import { SiteHeader } from "@views/components/SiteHeader";
+import BaseLayout from "@views/layouts/BaseLayout.astro";
+import StudyCaseSection from "@views/sections/StudyCaseSection.astro";
+
+const profileViewModel = new ProfileViewModel(new SanityProfileRepository());
+const studyCaseViewModel = new StudyCaseViewModel(new SanityStudyCaseRepository());
+const [siteSettings, studyCases] = await Promise.all([
+  profileViewModel.loadSiteSettings(),
+  studyCaseViewModel.loadStudyCases(),
+]);
+const pageTitle = siteSettings.brandName
+  ? `Study Case — ${siteSettings.brandName}`
+  : "Study Case";
+---
+
+<BaseLayout title={pageTitle} description={siteSettings.defaultDescription}>
+  <SiteHeader
+    client:load
+    brandName={siteSettings.brandName}
+    columns={siteSettings.navigationColumns}
+    activePath="/study-case"
+  />
+  <StudyCaseSection studyCases={studyCases} />
+</BaseLayout>

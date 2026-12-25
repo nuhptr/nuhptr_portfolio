@@ -1,0 +1,50 @@
+@import "tailwindcss";
+@source "../";
+
+@theme {
+  --font-sans: "Geist Variable", "Geist", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono:
+    "Geist Mono Variable", "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --tracking-body: -0.01em;
+  --tracking-heading: -0.02em;
+
+  --color-canvas: #ffffff;
+  --color-ink: #0a0a0a;
+  --color-ink-muted: #737373;
+  --color-ink-subtle: #a3a3a3;
+  --color-row-hover: #e5e5e5;
+  --color-hairline: #d4d4d4;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    letter-spacing: var(--tracking-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    letter-spacing: var(--tracking-body);
+  }
+
+  p {
+    letter-spacing: var(--tracking-body);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    letter-spacing: var(--tracking-heading);
+  }
+}

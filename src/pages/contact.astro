@@ -1,0 +1,32 @@
+---
+import { SanityProfileRepository } from "@models/sanity-profile.repository";
+import { ProfileViewModel } from "@viewmodels/profile.viewmodel";
+import { SiteHeader } from "@views/components/SiteHeader";
+import BaseLayout from "@views/layouts/BaseLayout.astro";
+import ContactSection from "@views/sections/ContactSection.astro";
+
+const profileViewModel = new ProfileViewModel(new SanityProfileRepository());
+
+const [siteSettings, contactChannels] = await Promise.all([
+  profileViewModel.loadSiteSettings(),
+  profileViewModel.loadContactChannels(),
+]);
+
+const pageTitle = siteSettings.brandName
+  ? `Contact — ${siteSettings.brandName}`
+  : "Contact";
+---
+
+<BaseLayout title={pageTitle} description={siteSettings.defaultDescription}>
+  <SiteHeader
+    client:load
+    brandName={siteSettings.brandName}
+    columns={siteSettings.navigationColumns}
+    activePath="/contact"
+  />
+  <ContactSection
+    channels={contactChannels}
+    availabilityHeadline={siteSettings.availabilityHeadline}
+    availabilitySubtext={siteSettings.availabilitySubtext}
+  />
+</BaseLayout>
