@@ -2,7 +2,7 @@ import type { PortfolioCollection, PortfolioProject } from "./portfolio.model";
 
 /**
  * Defines the data-access contract for loading portfolio projects and collections.
- * High-level ViewModels depend on this abstraction rather than a concrete backend.
+ * High-level Presenters depend on this abstraction rather than a concrete backend.
  */
 export interface PortfolioRepository {
   /**

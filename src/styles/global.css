@@ -48,3 +48,8 @@
     letter-spacing: var(--tracking-heading);
   }
 }
+
+.section-defer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}

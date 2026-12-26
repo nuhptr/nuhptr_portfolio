@@ -17,6 +17,9 @@ const supportingItems = items.slice(1);
       <img
         src={primaryItem.imageUrl}
         alt={primaryItem.alt}
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
         class="max-h-140 w-full object-contain"
       />
       {primaryItem.caption && (
@@ -34,6 +37,7 @@ const supportingItems = items.slice(1);
               src={galleryItem.imageUrl}
               alt={galleryItem.alt}
               loading="lazy"
+              decoding="async"
               class="max-h-112 w-full object-contain"
             />
             {galleryItem.caption && (

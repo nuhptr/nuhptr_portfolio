@@ -91,7 +91,7 @@ export type SortDirection = "ascending" | "descending";
 export type PortfolioTab = "projects" | "collections";
 
 /**
- * Filter and search state controlled by the portfolio index ViewModel.
+ * Filter and search state controlled by the portfolio index Presenter.
  */
 export interface PortfolioFilterState {
   searchQuery: string;

@@ -5,14 +5,13 @@ import type {
   ContactChannel,
   ExperienceEntry,
   SiteSettings,
-} from "./profile.model";
-import type { ProfileRepository } from "./profile-repository.port";
+} from "@models/profile.model";
+import type { ProfileRepository } from "@models/profile-repository.port";
+import { mapAboutProfile, mapSiteSettings } from "./sanity-profile.mapper";
 import {
   ABOUT_PROFILE_GROQ_QUERY,
   CONTACT_CHANNELS_GROQ_QUERY,
   EXPERIENCES_GROQ_QUERY,
-  mapAboutProfile,
-  mapSiteSettings,
   SITE_SETTINGS_GROQ_QUERY,
   type SanityAboutProfileRecord,
   type SanitySiteSettingsRecord,

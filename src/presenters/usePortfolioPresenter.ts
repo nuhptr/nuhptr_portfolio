@@ -7,7 +7,7 @@ import type {
 import {
   countActiveFilters,
   filterAndSortProjects,
-} from "@viewmodels/portfolio-filter.service";
+} from "@presenters/portfolio-filter.service";
 import { useMemo, useState } from "react";
 
 const INITIAL_FILTER_STATE: PortfolioFilterState = {
@@ -20,9 +20,9 @@ const INITIAL_FILTER_STATE: PortfolioFilterState = {
 };
 
 /**
- * Manages client-side tab, filter, sort, and search state for the portfolio index.
+ * Presenter hook managing client-side tab, filter, sort, and search state for the portfolio index.
  */
-export function usePortfolioIndex(projects: PortfolioProject[]) {
+export function usePortfolioPresenter(projects: PortfolioProject[]) {
   const [activeTab, setActiveTab] = useState<PortfolioTab>("projects");
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [filterState, setFilterState] =

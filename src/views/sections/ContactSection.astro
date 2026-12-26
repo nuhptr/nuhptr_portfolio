@@ -74,7 +74,7 @@ const recipientEmail = emailChannel ? emailChannel.href.replace("mailto:", "") :
       <p class="pb-6 font-mono text-[11px] tracking-wider text-ink-muted uppercase">
         Project / Inquiry Request
       </p>
-      <ContactRequestForm client:load recipientEmail={recipientEmail} />
+      <ContactRequestForm client:visible recipientEmail={recipientEmail} />
     </div>
   </section>
 </main>

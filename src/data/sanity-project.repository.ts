@@ -1,10 +1,10 @@
 import { createSanityClient } from "@sanity/sanity-client";
 import { isSanityConfigured } from "@sanity/sanity-config";
-import type { PortfolioCollection, PortfolioProject } from "./portfolio.model";
-import type { PortfolioRepository } from "./portfolio-repository.port";
+import type { PortfolioCollection, PortfolioProject } from "@models/portfolio.model";
+import type { PortfolioRepository } from "@models/portfolio-repository.port";
+import { mapSanityProject } from "./sanity-project.mapper";
 import {
   COLLECTIONS_GROQ_QUERY,
-  mapSanityProject,
   PROJECTS_GROQ_QUERY,
   SINGLE_PROJECT_GROQ_QUERY,
   type SanityProjectRecord,

@@ -1,5 +1,5 @@
 ---
-import type { GitHubContributionSummary } from "@models/github-contribution.service";
+import type { GitHubContributionSummary } from "@models/github-contribution.model";
 
 interface GitHubContributionWidgetProperties {
   summary: GitHubContributionSummary;
@@ -16,7 +16,7 @@ const LEVEL_CLASSES: Record<0 | 1 | 2 | 3 | 4, string> = {
 };
 ---
 
-<section class="mt-14 border-t border-hairline pt-10">
+<section class="section-defer mt-14 border-t border-hairline pt-10">
   <div class="flex flex-wrap items-baseline justify-between gap-3">
     <div>
       <p class="font-mono text-[11px] tracking-wider text-ink-muted uppercase">

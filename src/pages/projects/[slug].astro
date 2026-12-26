@@ -1,9 +1,12 @@
 ---
+/**
+ * Composes static project detail routes dispatched by discipline.
+ */
+import { SanityProfileRepository } from "@data/sanity-profile.repository";
+import { SanityPortfolioRepository } from "@data/sanity-project.repository";
 import type { PortfolioProject } from "@models/portfolio.model";
-import { SanityProfileRepository } from "@models/sanity-profile.repository";
-import { SanityPortfolioRepository } from "@models/sanity-project.repository";
-import { PortfolioViewModel } from "@viewmodels/portfolio.viewmodel";
-import { ProfileViewModel } from "@viewmodels/profile.viewmodel";
+import { createPortfolioPresenter } from "@presenters/portfolio.presenter";
+import { createProfilePresenter } from "@presenters/profile.presenter";
 import Breadcrumb from "@views/components/Breadcrumb.astro";
 import { SiteHeader } from "@views/components/SiteHeader";
 import BaseLayout from "@views/layouts/BaseLayout.astro";
@@ -20,9 +23,9 @@ import UiUxDetailSection from "@views/sections/UiUxDetailSection.astro";
  * Generates static detail routes for all published Sanity portfolio projects.
  */
 export async function getStaticPaths() {
-  const portfolioViewModel = new PortfolioViewModel(new SanityPortfolioRepository());
-  const indexState = await portfolioViewModel.loadIndexState();
-  return indexState.projects.map((project) => ({
+  const portfolioPresenter = createPortfolioPresenter(new SanityPortfolioRepository());
+  const indexPresentation = await portfolioPresenter.presentIndex();
+  return indexPresentation.projects.map((project) => ({
     params: { slug: project.slug },
     props: { project },
   }));
@@ -33,8 +36,8 @@ interface ProjectDetailProperties {
 }
 
 const { project } = Astro.props as ProjectDetailProperties;
-const profileViewModel = new ProfileViewModel(new SanityProfileRepository());
-const siteSettings = await profileViewModel.loadSiteSettings();
+const profilePresenter = createProfilePresenter(new SanityProfileRepository());
+const siteSettings = await profilePresenter.presentSiteSettings();
 const pageTitle = siteSettings.brandName
   ? `${project.title} — ${siteSettings.brandName}`
   : project.title;
@@ -58,7 +61,7 @@ const breadcrumbItems = [
 
 <BaseLayout title={pageTitle} description={project.summary}>
   <SiteHeader
-    client:load
+    client:idle
     brandName={siteSettings.brandName}
     columns={siteSettings.navigationColumns}
     activePath="/"
