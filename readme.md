@@ -1,4 +1,4 @@
-# nuhptr_portfolio
+# nuhptr
 
 Minimalist editorial portfolio built with **Astro**, **React**, **Tailwind CSS v4**, and embedded **Sanity Studio** (`/studio`), following **MVVM** architecture and **SOLID** principles. The index view adapts an architectural ledger layout with sortable columns (`NAME`, `CLIENT / LOCATION`, `YEAR`), `Projects` / `Collections` tabs, filter controls, live search, desktop hover previews, and a mobile-friendly stacked layout.
 

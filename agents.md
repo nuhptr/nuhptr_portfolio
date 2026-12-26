@@ -1,4 +1,4 @@
-# Agents Guide — `nuhptr_portfolio`
+# Agents Guide — `nuhptr`
 
 ## Architecture (MVVM + SOLID)
 

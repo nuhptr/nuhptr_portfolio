@@ -9,7 +9,7 @@ const sanityDataset = import.meta.env.PUBLIC_SANITY_DATASET || "production";
  * Configures the embedded Sanity Studio workspace mounted at /studio.
  */
 export default defineConfig({
-  name: "nuhptr-portfolio",
+  name: "nuhptr",
   title: "Nuhptr Portfolio Studio",
   projectId: sanityProjectId,
   dataset: sanityDataset,
