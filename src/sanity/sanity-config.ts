@@ -18,8 +18,7 @@ const PLACEHOLDER_PROJECT_ID = "placeholder";
 export function getSanityConfiguration(): SanityConfiguration {
   const projectId =
     import.meta.env.PUBLIC_SANITY_PROJECT_ID?.trim() || PLACEHOLDER_PROJECT_ID;
-  const dataset =
-    import.meta.env.PUBLIC_SANITY_DATASET?.trim() || DEFAULT_DATASET;
+  const dataset = import.meta.env.PUBLIC_SANITY_DATASET?.trim() || DEFAULT_DATASET;
   const apiVersion =
     import.meta.env.PUBLIC_SANITY_API_VERSION?.trim() || DEFAULT_API_VERSION;
   const readToken = import.meta.env.SANITY_API_READ_TOKEN?.trim() || undefined;
