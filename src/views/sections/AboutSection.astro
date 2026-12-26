@@ -17,88 +17,98 @@ const { profile, githubSummary } = Astro.props as AboutSectionProperties;
       <h1 class="text-5xl leading-none font-normal tracking-heading sm:text-7xl lg:text-8xl">
         About
       </h1>
-      {
-        profile?.portraitImageUrl ? (
-          <img
-            src={profile.portraitImageUrl}
-            alt={profile.portraitImageAlt}
-            class="size-12 shrink-0 bg-neutral-100 object-cover grayscale transition-all duration-500 hover:grayscale-0 sm:size-16 lg:size-20"
-          />
-        ) : (
-          <span
-            aria-label="Upload portrait in Sanity Studio"
-            class="flex size-12 shrink-0 items-center justify-center border border-hairline bg-neutral-50 font-mono text-[9px] text-ink-muted uppercase sm:size-16 lg:size-20"
-          >
-            IMG
-          </span>
-        )
-      }
+      {profile?.portraitImageUrl ? (
+        <img
+          src={profile.portraitImageUrl}
+          alt={profile.portraitImageAlt}
+          class="size-12 shrink-0 bg-neutral-100 object-cover grayscale transition-all duration-500 hover:grayscale-0 sm:size-16 lg:size-20"
+        />
+      ) : (
+        <span
+          aria-label="Upload portrait in Sanity Studio"
+          class="flex size-12 shrink-0 items-center justify-center border border-hairline bg-neutral-50 font-mono text-[9px] text-ink-muted uppercase sm:size-16 lg:size-20"
+        >
+          IMG
+        </span>
+      )}
     </div>
-    {
-      profile && (
-        <div class="flex flex-wrap items-baseline justify-between gap-3 md:col-span-6 md:pb-2">
-          <p class="text-lg text-ink sm:text-xl">{profile.headline}</p>
-          <span class="font-mono text-xs text-ink-muted uppercase">
-            {profile.experienceYears} · {profile.location}
-          </span>
-        </div>
-      )
-    }
+    {profile && (
+      <div class="flex flex-wrap items-baseline justify-between gap-3 md:col-span-6 md:pb-2">
+        <p class="text-lg text-ink sm:text-xl">{profile.headline}</p>
+        <span class="font-mono text-xs text-ink-muted uppercase">
+          {profile.experienceYears} · {profile.location}
+        </span>
+      </div>
+    )}
   </section>
 
-  {
-    profile ? (
-      <>
-        <section class="grid grid-cols-1 gap-10 border-t border-hairline py-10 md:grid-cols-12">
-          <div class="space-y-5 md:col-span-6">
-            <p class="font-mono text-[11px] tracking-wider text-ink-muted uppercase">Profile</p>
-            {(profile.bioParagraphs ?? []).map((paragraphText) => (
-              <p class="max-w-xl text-base leading-relaxed text-ink">{paragraphText}</p>
-            ))}
-          </div>
+  {profile ? (
+    <>
+      <section class="grid grid-cols-1 gap-10 border-t border-hairline py-10 md:grid-cols-12">
+        <div class="space-y-5 md:col-span-6">
+          <p class="font-mono text-[11px] tracking-wider text-ink-muted uppercase">
+            Profile
+          </p>
+          {(profile.bioParagraphs ?? []).map((paragraphText) => (
+            <p class="max-w-xl text-base leading-relaxed text-ink">{paragraphText}</p>
+          ))}
+        </div>
 
-          <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 md:col-span-6">
-            {(profile.skillGroups ?? []).map((skillGroup) => (
-              <div>
-                <h2 class="font-mono text-[11px] font-medium tracking-wider text-ink-muted uppercase">
-                  {skillGroup.title}
-                </h2>
-                <ul class="mt-3 space-y-1.5 text-sm text-ink">
-                  {(skillGroup.items ?? []).map((skillName) => <li>{skillName}</li>)}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section class="grid grid-cols-1 gap-10 border-t border-hairline pt-8 md:grid-cols-12">
-          <div class="space-y-2 text-xs text-ink-muted md:col-span-6">
-            {profile.education && (
-              <p><span class="font-mono text-ink uppercase">Education:</span> {profile.education}</p>
-            )}
-            {profile.languages && (
-              <p><span class="font-mono text-ink uppercase">Languages:</span> {profile.languages}</p>
-            )}
-          </div>
-
-          {(profile.certifications ?? []).length > 0 && (
-            <div class="md:col-span-6">
+        <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 md:col-span-6">
+          {(profile.skillGroups ?? []).map((skillGroup) => (
+            <div>
               <h2 class="font-mono text-[11px] font-medium tracking-wider text-ink-muted uppercase">
-                Certifications & Mentorship
+                {skillGroup.title}
               </h2>
               <ul class="mt-3 space-y-1.5 text-sm text-ink">
-                {profile.certifications.map((certification) => <li>{certification}</li>)}
+                {(skillGroup.items ?? []).map((skillName) => (
+                  <li>{skillName}</li>
+                ))}
               </ul>
             </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="grid grid-cols-1 gap-10 border-t border-hairline pt-8 md:grid-cols-12">
+        <div class="space-y-2 text-xs text-ink-muted md:col-span-6">
+          {profile.education && (
+            <p>
+              <span class="font-mono text-ink uppercase">Education:</span>{" "}
+              {profile.education}
+            </p>
           )}
-        </section>
-      </>
-    ) : (
-      <p class="border-t border-hairline pt-10 text-sm text-ink-muted">
-        No About Profile published yet. Create one in <a href="/studio" class="text-ink underline underline-offset-4">Sanity Studio</a>.
-      </p>
-    )
-  }
+          {profile.languages && (
+            <p>
+              <span class="font-mono text-ink uppercase">Languages:</span>{" "}
+              {profile.languages}
+            </p>
+          )}
+        </div>
+
+        {(profile.certifications ?? []).length > 0 && (
+          <div class="md:col-span-6">
+            <h2 class="font-mono text-[11px] font-medium tracking-wider text-ink-muted uppercase">
+              Certifications & Mentorship
+            </h2>
+            <ul class="mt-3 space-y-1.5 text-sm text-ink">
+              {profile.certifications.map((certification) => (
+                <li>{certification}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </section>
+    </>
+  ) : (
+    <p class="border-t border-hairline pt-10 text-sm text-ink-muted">
+      No About Profile published yet. Create one in{" "}
+      <a href="/studio" class="text-ink underline underline-offset-4">
+        Sanity Studio
+      </a>
+      .
+    </p>
+  )}
 
   {githubSummary && <GitHubContributionWidget summary={githubSummary} />}
 </main>

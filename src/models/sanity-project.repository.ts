@@ -20,9 +20,8 @@ export class SanityPortfolioRepository implements PortfolioRepository {
   public async getProjects(): Promise<PortfolioProject[]> {
     if (!isSanityConfigured()) return [];
     try {
-      const records = await createSanityClient().fetch<SanityProjectRecord[]>(
-        PROJECTS_GROQ_QUERY,
-      );
+      const records =
+        await createSanityClient().fetch<SanityProjectRecord[]>(PROJECTS_GROQ_QUERY);
       return (records ?? []).map(mapSanityProject);
     } catch {
       return [];

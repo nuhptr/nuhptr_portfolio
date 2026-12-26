@@ -19,9 +19,8 @@ export class SanityBlogRepository implements BlogRepository {
   public async getPosts(): Promise<BlogPost[]> {
     if (!isSanityConfigured()) return [];
     try {
-      const records = await createSanityClient().fetch<SanityBlogPostRecord[]>(
-        BLOG_POSTS_GROQ_QUERY,
-      );
+      const records =
+        await createSanityClient().fetch<SanityBlogPostRecord[]>(BLOG_POSTS_GROQ_QUERY);
       return (records ?? []).map(mapSanityBlogPost);
     } catch {
       return [];

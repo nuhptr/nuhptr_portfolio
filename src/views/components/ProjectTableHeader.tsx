@@ -28,7 +28,7 @@ export function ProjectTableHeader({
   const renderSortIcon = (targetField: SortField) => {
     const isActive = sortField === targetField;
     if (isActive && sortDirection === "descending") {
-      return <ArrowUp className="size-3 shrink-0 text-ink" strokeWidth={1.75} />;
+      return <ArrowUp className="text-ink size-3 shrink-0" strokeWidth={1.75} />;
     }
     return (
       <ArrowDown
@@ -46,36 +46,36 @@ export function ProjectTableHeader({
             key={column.field}
             type="button"
             onClick={() => onToggleSort(column.field)}
-            className={`${column.spanClass} inline-flex items-center gap-1 text-left font-mono text-[11px] font-medium tracking-wider text-ink uppercase transition-opacity hover:opacity-60`}
+            className={`${column.spanClass} text-ink inline-flex items-center gap-1 text-left font-mono text-[11px] font-medium tracking-wider uppercase transition-opacity hover:opacity-60`}
           >
             <span>{column.label}</span>
             {renderSortIcon(column.field)}
           </button>
         ))}
 
-        <label className="md:col-span-2 flex items-center justify-end gap-1.5 border-b border-transparent focus-within:border-ink">
+        <label className="focus-within:border-ink flex items-center justify-end gap-1.5 border-b border-transparent md:col-span-2">
           <input
             type="search"
             value={searchQuery}
             onChange={(changeEvent) => onChangeSearch(changeEvent.target.value)}
             placeholder="SEARCH"
             aria-label="Search projects"
-            className="w-full max-w-28 bg-transparent text-right font-mono text-[11px] tracking-wider text-ink uppercase placeholder:text-ink outline-none"
+            className="text-ink placeholder:text-ink w-full max-w-28 bg-transparent text-right font-mono text-[11px] tracking-wider uppercase outline-none"
           />
-          <Search className="size-3 shrink-0 text-ink" strokeWidth={1.75} />
+          <Search className="text-ink size-3 shrink-0" strokeWidth={1.75} />
         </label>
       </div>
 
       <div className="flex flex-col gap-3 md:hidden">
-        <label className="flex items-center gap-2 border-b border-hairline pb-2 focus-within:border-ink">
-          <Search className="size-3.5 shrink-0 text-ink-muted" strokeWidth={1.75} />
+        <label className="border-hairline focus-within:border-ink flex items-center gap-2 border-b pb-2">
+          <Search className="text-ink-muted size-3.5 shrink-0" strokeWidth={1.75} />
           <input
             type="search"
             value={searchQuery}
             onChange={(changeEvent) => onChangeSearch(changeEvent.target.value)}
             placeholder="Search projects..."
             aria-label="Search projects"
-            className="w-full bg-transparent text-sm text-ink placeholder:text-ink-subtle outline-none"
+            className="text-ink placeholder:text-ink-subtle w-full bg-transparent text-sm outline-none"
           />
         </label>
         <div className="flex items-center gap-4">
@@ -84,7 +84,7 @@ export function ProjectTableHeader({
               key={column.field}
               type="button"
               onClick={() => onToggleSort(column.field)}
-              className="inline-flex items-center gap-1 text-[10px] font-medium tracking-wider text-ink-muted uppercase"
+              className="text-ink-muted inline-flex items-center gap-1 text-[10px] font-medium tracking-wider uppercase"
             >
               <span className={sortField === column.field ? "text-ink" : ""}>
                 {column.label}

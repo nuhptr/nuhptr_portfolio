@@ -12,18 +12,16 @@ const metrics = detail?.metrics ?? [];
 
 <aside class="space-y-6 lg:sticky lg:top-10 lg:col-span-5 lg:self-start">
   <div>
-    {
-      project.status === "deprecated-migration" && (
-        <div class="mb-4 flex flex-wrap items-center gap-1.5 font-mono text-[10px] tracking-wider uppercase">
-          <span class="border border-amber-700/40 bg-amber-50 px-2 py-1 leading-none text-amber-900">
-            Deprecated
-          </span>
-          <span class="border border-hairline px-2 py-1 leading-none text-ink-muted">
-            On-Migration
-          </span>
-        </div>
-      )
-    }
+    {project.status === "deprecated-migration" && (
+      <div class="mb-4 flex flex-wrap items-center gap-1.5 font-mono text-[10px] tracking-wider uppercase">
+        <span class="border border-amber-700/40 bg-amber-50 px-2 py-1 leading-none text-amber-900">
+          Deprecated
+        </span>
+        <span class="border border-hairline px-2 py-1 leading-none text-ink-muted">
+          On-Migration
+        </span>
+      </div>
+    )}
     <h1 class="text-4xl leading-none font-normal tracking-heading sm:text-5xl lg:text-6xl">
       {project.title}
     </h1>
@@ -33,30 +31,26 @@ const metrics = detail?.metrics ?? [];
   </div>
 
   <div class="flex flex-wrap gap-3">
-    {
-      project.liveUrl && (
-        <a
-          href={project.liveUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="border border-ink bg-ink px-4 py-2.5 font-mono text-xs text-canvas uppercase transition-opacity hover:opacity-80"
-        >
-          Live Product ↗
-        </a>
-      )
-    }
-    {
-      project.repositoryUrl && (
-        <a
-          href={project.repositoryUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="border border-hairline px-4 py-2.5 font-mono text-xs text-ink uppercase transition-colors hover:border-ink"
-        >
-          Source Code ↗
-        </a>
-      )
-    }
+    {project.liveUrl && (
+      <a
+        href={project.liveUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="border border-ink bg-ink px-4 py-2.5 font-mono text-xs text-canvas uppercase transition-opacity hover:opacity-80"
+      >
+        Live Product ↗
+      </a>
+    )}
+    {project.repositoryUrl && (
+      <a
+        href={project.repositoryUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="border border-hairline px-4 py-2.5 font-mono text-xs text-ink uppercase transition-colors hover:border-ink"
+      >
+        Source Code ↗
+      </a>
+    )}
   </div>
 
   <div class="grid grid-cols-2 gap-x-6 gap-y-4 border-y border-hairline py-4">
@@ -65,44 +59,54 @@ const metrics = detail?.metrics ?? [];
       <p class="mt-1 text-xs text-ink sm:text-sm">{project.role}</p>
     </div>
     <div>
-      <p class="font-mono text-[10px] tracking-wider text-ink-muted uppercase">Category</p>
+      <p class="font-mono text-[10px] tracking-wider text-ink-muted uppercase">
+        Category
+      </p>
       <p class="mt-1 text-xs text-ink sm:text-sm">{project.category}</p>
     </div>
     <div>
-      <p class="font-mono text-[10px] tracking-wider text-ink-muted uppercase">Infrastructure</p>
-      <p class="mt-1 text-xs text-ink sm:text-sm">{detail?.deploymentPlatform || project.clientLocation}</p>
+      <p class="font-mono text-[10px] tracking-wider text-ink-muted uppercase">
+        Infrastructure
+      </p>
+      <p class="mt-1 text-xs text-ink sm:text-sm">
+        {detail?.deploymentPlatform || project.clientLocation}
+      </p>
     </div>
     <div>
-      <p class="font-mono text-[10px] tracking-wider text-ink-muted uppercase">Target Users</p>
-      <p class="mt-1 text-xs text-ink sm:text-sm">{detail?.targetUsers || "Web & Product Teams"}</p>
+      <p class="font-mono text-[10px] tracking-wider text-ink-muted uppercase">
+        Target Users
+      </p>
+      <p class="mt-1 text-xs text-ink sm:text-sm">
+        {detail?.targetUsers || "Web & Product Teams"}
+      </p>
     </div>
   </div>
 
-  {
-    metrics.length > 0 && (
-      <div class="grid grid-cols-2 gap-x-6 gap-y-4 border-b border-hairline pb-4">
-        {metrics.map((metric) => (
-          <div>
-            <p class="text-xl font-normal tracking-heading text-ink sm:text-2xl">{metric.value}</p>
-            <p class="mt-0.5 font-mono text-[10px] text-ink-muted uppercase">{metric.label}</p>
-          </div>
+  {metrics.length > 0 && (
+    <div class="grid grid-cols-2 gap-x-6 gap-y-4 border-b border-hairline pb-4">
+      {metrics.map((metric) => (
+        <div>
+          <p class="text-xl font-normal tracking-heading text-ink sm:text-2xl">
+            {metric.value}
+          </p>
+          <p class="mt-0.5 font-mono text-[10px] text-ink-muted uppercase">
+            {metric.label}
+          </p>
+        </div>
+      ))}
+    </div>
+  )}
+
+  {project.techStack.length > 0 && (
+    <div>
+      <p class="font-mono text-[10px] tracking-wider text-ink-muted uppercase">
+        Technology Stack
+      </p>
+      <div class="mt-2.5 flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-xs text-ink">
+        {project.techStack.map((technology) => (
+          <span>{technology}</span>
         ))}
       </div>
-    )
-  }
-
-  {
-    project.techStack.length > 0 && (
-      <div>
-        <p class="font-mono text-[10px] tracking-wider text-ink-muted uppercase">
-          Technology Stack
-        </p>
-        <div class="mt-2.5 flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-xs text-ink">
-          {project.techStack.map((technology) => (
-            <span>{technology}</span>
-          ))}
-        </div>
-      </div>
-    )
-  }
+    </div>
+  )}
 </aside>

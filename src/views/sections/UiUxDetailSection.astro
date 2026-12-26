@@ -24,10 +24,32 @@ const outcomes = detail?.outcomes ?? [];
     <ProjectLiveButton liveUrl={project.liveUrl} />
 
     <div class="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-hairline pt-6 text-xs">
-      <div><span class="block font-mono text-[10px] tracking-wider text-ink-muted uppercase">Sector</span><span class="mt-1 block text-ink">{detail?.sector || project.category}</span></div>
-      <div><span class="block font-mono text-[10px] tracking-wider text-ink-muted uppercase">Market</span><span class="mt-1 block text-ink">{project.clientLocation}</span></div>
-      <div><span class="block font-mono text-[10px] tracking-wider text-ink-muted uppercase">Role</span><span class="mt-1 block text-ink">{project.role}</span></div>
-      <div><span class="block font-mono text-[10px] tracking-wider text-ink-muted uppercase">Deliverables</span><span class="mt-1 block text-ink">{project.deliverables.join(" · ") || project.category}</span></div>
+      <div>
+        <span class="block font-mono text-[10px] tracking-wider text-ink-muted uppercase">
+          Sector
+        </span>
+        <span class="mt-1 block text-ink">{detail?.sector || project.category}</span>
+      </div>
+      <div>
+        <span class="block font-mono text-[10px] tracking-wider text-ink-muted uppercase">
+          Market
+        </span>
+        <span class="mt-1 block text-ink">{project.clientLocation}</span>
+      </div>
+      <div>
+        <span class="block font-mono text-[10px] tracking-wider text-ink-muted uppercase">
+          Role
+        </span>
+        <span class="mt-1 block text-ink">{project.role}</span>
+      </div>
+      <div>
+        <span class="block font-mono text-[10px] tracking-wider text-ink-muted uppercase">
+          Deliverables
+        </span>
+        <span class="mt-1 block text-ink">
+          {project.deliverables.join(" · ") || project.category}
+        </span>
+      </div>
     </div>
 
     {metrics.length > 0 && (
@@ -35,14 +57,19 @@ const outcomes = detail?.outcomes ?? [];
         {metrics.map((metric) => (
           <div>
             <p class="text-2xl font-normal tracking-heading text-ink">{metric.value}</p>
-            <p class="mt-1 font-mono text-[10px] tracking-wider text-ink-muted uppercase">{metric.label}</p>
+            <p class="mt-1 font-mono text-[10px] tracking-wider text-ink-muted uppercase">
+              {metric.label}
+            </p>
           </div>
         ))}
       </div>
     )}
 
     <div class="mt-8 border-t border-hairline pt-6">
-      <a href="/contact" class="inline-block border-b border-ink pb-1 font-mono text-xs text-ink uppercase transition-opacity hover:opacity-60">
+      <a
+        href="/contact"
+        class="inline-block border-b border-ink pb-1 font-mono text-xs text-ink uppercase transition-opacity hover:opacity-60"
+      >
         Get in Touch →
       </a>
     </div>
@@ -53,24 +80,37 @@ const outcomes = detail?.outcomes ?? [];
 
     {detail?.context && (
       <section>
-        <h2 class="font-mono text-[11px] tracking-wider text-ink-muted uppercase">Problem</h2>
-        <p class="mt-2.5 text-sm leading-relaxed text-ink sm:text-base">{detail.context}</p>
+        <h2 class="font-mono text-[11px] tracking-wider text-ink-muted uppercase">
+          Problem
+        </h2>
+        <p class="mt-2.5 text-sm leading-relaxed text-ink sm:text-base">
+          {detail.context}
+        </p>
       </section>
     )}
 
     {detail?.intervention && (
       <section class="border-t border-hairline pt-8">
-        <h2 class="font-mono text-[11px] tracking-wider text-ink-muted uppercase">Redesign</h2>
-        <p class="mt-2.5 text-sm leading-relaxed text-ink sm:text-base">{detail.intervention}</p>
+        <h2 class="font-mono text-[11px] tracking-wider text-ink-muted uppercase">
+          Redesign
+        </h2>
+        <p class="mt-2.5 text-sm leading-relaxed text-ink sm:text-base">
+          {detail.intervention}
+        </p>
       </section>
     )}
 
     {outcomes.length > 0 && (
       <section class="border-t border-hairline pt-8">
-        <h2 class="font-mono text-[11px] tracking-wider text-ink-muted uppercase">What Changed</h2>
+        <h2 class="font-mono text-[11px] tracking-wider text-ink-muted uppercase">
+          What Changed
+        </h2>
         <ul class="mt-3 space-y-2.5 text-sm leading-relaxed text-ink sm:text-base">
           {outcomes.map((outcome) => (
-            <li class="flex gap-2.5"><span class="text-ink-muted">—</span><span>{outcome}</span></li>
+            <li class="flex gap-2.5">
+              <span class="text-ink-muted">—</span>
+              <span>{outcome}</span>
+            </li>
           ))}
         </ul>
       </section>
@@ -78,14 +118,20 @@ const outcomes = detail?.outcomes ?? [];
 
     {detail?.impact && (
       <section class="border-t border-hairline pt-8">
-        <h2 class="font-mono text-[11px] tracking-wider text-ink-muted uppercase">Outcome</h2>
-        <p class="mt-2.5 text-sm leading-relaxed text-ink sm:text-base">{detail.impact}</p>
+        <h2 class="font-mono text-[11px] tracking-wider text-ink-muted uppercase">
+          Outcome
+        </h2>
+        <p class="mt-2.5 text-sm leading-relaxed text-ink sm:text-base">
+          {detail.impact}
+        </p>
       </section>
     )}
 
     {detail?.learning && (
       <section class="border-t border-hairline pt-8">
-        <h2 class="font-mono text-[11px] tracking-wider text-ink-muted uppercase">Takeaway</h2>
+        <h2 class="font-mono text-[11px] tracking-wider text-ink-muted uppercase">
+          Takeaway
+        </h2>
         <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">{detail.learning}</p>
       </section>
     )}

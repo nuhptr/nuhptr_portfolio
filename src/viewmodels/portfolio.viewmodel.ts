@@ -1,12 +1,6 @@
-import type {
-  PortfolioCollection,
-  PortfolioProject,
-} from "@models/portfolio.model";
+import type { PortfolioCollection, PortfolioProject } from "@models/portfolio.model";
 import type { PortfolioRepository } from "@models/portfolio-repository.port";
-import {
-  extractUniqueCategories,
-  extractUniqueYears,
-} from "./portfolio-filter.service";
+import { extractUniqueCategories, extractUniqueYears } from "./portfolio-filter.service";
 
 /**
  * Represents the hydrated state passed from Astro routes into portfolio views.

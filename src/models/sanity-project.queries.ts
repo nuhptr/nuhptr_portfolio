@@ -102,7 +102,10 @@ function mapGalleryItems(
  */
 function mapBrandDetail(rawDetail?: RawBrandDetail): BrandDetail | undefined {
   if (!rawDetail) return undefined;
-  return { ...rawDetail, gallery: mapGalleryItems(rawDetail.gallery, "Brand identity artifact") };
+  return {
+    ...rawDetail,
+    gallery: mapGalleryItems(rawDetail.gallery, "Brand identity artifact"),
+  };
 }
 
 /**
@@ -110,7 +113,10 @@ function mapBrandDetail(rawDetail?: RawBrandDetail): BrandDetail | undefined {
  */
 function mapCaseStudyDetail(rawDetail?: RawCaseStudyDetail): CaseStudyDetail | undefined {
   if (!rawDetail) return undefined;
-  const gallery: CaseStudyGalleryItem[] = mapGalleryItems(rawDetail.gallery, "Project visual artifact");
+  const gallery: CaseStudyGalleryItem[] = mapGalleryItems(
+    rawDetail.gallery,
+    "Project visual artifact",
+  );
   return { ...rawDetail, gallery };
 }
 

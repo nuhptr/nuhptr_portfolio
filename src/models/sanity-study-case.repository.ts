@@ -19,9 +19,8 @@ export class SanityStudyCaseRepository implements StudyCaseRepository {
   public async getStudyCases(): Promise<StudyCase[]> {
     if (!isSanityConfigured()) return [];
     try {
-      const records = await createSanityClient().fetch<SanityStudyCaseRecord[]>(
-        STUDY_CASES_GROQ_QUERY,
-      );
+      const records =
+        await createSanityClient().fetch<SanityStudyCaseRecord[]>(STUDY_CASES_GROQ_QUERY);
       return (records ?? []).map(mapSanityStudyCase);
     } catch {
       return [];

@@ -8,8 +8,7 @@ export const caseStudyDetailField = defineField({
   title: "Case Study & Investor Memo",
   type: "object",
   hidden: ({ document }) =>
-    document?.discipline === "engineering" ||
-    document?.discipline === "art-direction",
+    document?.discipline === "engineering" || document?.discipline === "art-direction",
   fields: [
     defineField({
       name: "thesis",

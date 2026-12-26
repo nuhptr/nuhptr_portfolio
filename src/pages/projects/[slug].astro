@@ -70,25 +70,23 @@ const breadcrumbItems = [
         {statusLabel} · {project.year}
       </span>
     </div>
-    {
-      project.discipline === "engineering" ? (
-        <div class="grid grid-cols-1 gap-12 lg:grid-cols-12">
-          <EngineeringHeroSection project={project} />
-          <EngineeringDiligenceSection project={project} />
-        </div>
-      ) : project.discipline === "art-direction" ? (
-        <>
-          <BrandHeroSection project={project} />
-          <BrandSystemSection detail={project.brandDetail} />
-          <BrandNarrativeSection project={project} />
-        </>
-      ) : project.discipline === "social-media" ? (
-        <SocialMediaDetailSection project={project} />
-      ) : project.collectionSlug === "ui-ux" ? (
-        <UiUxDetailSection project={project} />
-      ) : (
-        <ProductDesignDetailSection project={project} />
-      )
-    }
+    {project.discipline === "engineering" ? (
+      <div class="grid grid-cols-1 gap-12 lg:grid-cols-12">
+        <EngineeringHeroSection project={project} />
+        <EngineeringDiligenceSection project={project} />
+      </div>
+    ) : project.discipline === "art-direction" ? (
+      <>
+        <BrandHeroSection project={project} />
+        <BrandSystemSection detail={project.brandDetail} />
+        <BrandNarrativeSection project={project} />
+      </>
+    ) : project.discipline === "social-media" ? (
+      <SocialMediaDetailSection project={project} />
+    ) : project.collectionSlug === "ui-ux" ? (
+      <UiUxDetailSection project={project} />
+    ) : (
+      <ProductDesignDetailSection project={project} />
+    )}
   </main>
 </BaseLayout>

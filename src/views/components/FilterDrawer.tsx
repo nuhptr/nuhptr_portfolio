@@ -31,20 +31,26 @@ export function FilterDrawer({
   onResetFilters,
 }: FilterDrawerProperties) {
   if (!isOpen) return null;
-  const hasSelection = Boolean(selectedCategory || selectedYear || selectedCollectionSlug);
+  const hasSelection = Boolean(
+    selectedCategory || selectedYear || selectedCollectionSlug,
+  );
 
   return (
-    <div className="border-y border-hairline px-5 py-6 sm:px-8 lg:px-10">
+    <div className="border-hairline border-y px-5 py-6 sm:px-8 lg:px-10">
       <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
         <div className="md:col-span-4">
-          <p className="font-mono text-[11px] tracking-wider text-ink-muted uppercase">
+          <p className="text-ink-muted font-mono text-[11px] tracking-wider uppercase">
             Collection
           </p>
           <div className="mt-2.5 flex flex-wrap gap-x-5 gap-y-1.5 text-xs">
             <button
               type="button"
               onClick={() => onSelectCollection("")}
-              className={!selectedCollectionSlug ? "text-ink underline underline-offset-4" : "text-ink-muted hover:text-ink"}
+              className={
+                !selectedCollectionSlug
+                  ? "text-ink underline underline-offset-4"
+                  : "text-ink-muted hover:text-ink"
+              }
             >
               All
             </button>
@@ -52,8 +58,16 @@ export function FilterDrawer({
               <button
                 key={collection.identifier}
                 type="button"
-                onClick={() => onSelectCollection(selectedCollectionSlug === collection.slug ? "" : collection.slug)}
-                className={selectedCollectionSlug === collection.slug ? "text-ink underline underline-offset-4" : "text-ink-muted hover:text-ink"}
+                onClick={() =>
+                  onSelectCollection(
+                    selectedCollectionSlug === collection.slug ? "" : collection.slug,
+                  )
+                }
+                className={
+                  selectedCollectionSlug === collection.slug
+                    ? "text-ink underline underline-offset-4"
+                    : "text-ink-muted hover:text-ink"
+                }
               >
                 {collection.title}
               </button>
@@ -62,14 +76,18 @@ export function FilterDrawer({
         </div>
 
         <div className="md:col-span-5">
-          <p className="font-mono text-[11px] tracking-wider text-ink-muted uppercase">
+          <p className="text-ink-muted font-mono text-[11px] tracking-wider uppercase">
             Category
           </p>
           <div className="mt-2.5 flex flex-wrap gap-x-5 gap-y-1.5 text-xs">
             <button
               type="button"
               onClick={() => onSelectCategory("")}
-              className={!selectedCategory ? "text-ink underline underline-offset-4" : "text-ink-muted hover:text-ink"}
+              className={
+                !selectedCategory
+                  ? "text-ink underline underline-offset-4"
+                  : "text-ink-muted hover:text-ink"
+              }
             >
               All
             </button>
@@ -77,8 +95,14 @@ export function FilterDrawer({
               <button
                 key={category}
                 type="button"
-                onClick={() => onSelectCategory(selectedCategory === category ? "" : category)}
-                className={selectedCategory === category ? "text-ink underline underline-offset-4" : "text-ink-muted hover:text-ink"}
+                onClick={() =>
+                  onSelectCategory(selectedCategory === category ? "" : category)
+                }
+                className={
+                  selectedCategory === category
+                    ? "text-ink underline underline-offset-4"
+                    : "text-ink-muted hover:text-ink"
+                }
               >
                 {category}
               </button>
@@ -88,12 +112,18 @@ export function FilterDrawer({
 
         <div className="flex flex-col justify-between gap-3 md:col-span-3 md:items-end">
           <div className="w-full md:text-right">
-            <p className="font-mono text-[11px] tracking-wider text-ink-muted uppercase">Year</p>
+            <p className="text-ink-muted font-mono text-[11px] tracking-wider uppercase">
+              Year
+            </p>
             <div className="mt-2.5 flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-xs md:justify-end">
               <button
                 type="button"
                 onClick={() => onSelectYear("")}
-                className={!selectedYear ? "text-ink underline underline-offset-4" : "text-ink-muted hover:text-ink"}
+                className={
+                  !selectedYear
+                    ? "text-ink underline underline-offset-4"
+                    : "text-ink-muted hover:text-ink"
+                }
               >
                 All
               </button>
@@ -101,8 +131,14 @@ export function FilterDrawer({
                 <button
                   key={yearLabel}
                   type="button"
-                  onClick={() => onSelectYear(selectedYear === yearLabel ? "" : yearLabel)}
-                  className={selectedYear === yearLabel ? "text-ink underline underline-offset-4" : "text-ink-muted hover:text-ink"}
+                  onClick={() =>
+                    onSelectYear(selectedYear === yearLabel ? "" : yearLabel)
+                  }
+                  className={
+                    selectedYear === yearLabel
+                      ? "text-ink underline underline-offset-4"
+                      : "text-ink-muted hover:text-ink"
+                  }
                 >
                   {yearLabel}
                 </button>
@@ -110,7 +146,11 @@ export function FilterDrawer({
             </div>
           </div>
           {hasSelection && (
-            <button type="button" onClick={onResetFilters} className="self-start font-mono text-[11px] text-ink-muted uppercase underline underline-offset-4 hover:text-ink md:self-end">
+            <button
+              type="button"
+              onClick={onResetFilters}
+              className="text-ink-muted hover:text-ink self-start font-mono text-[11px] uppercase underline underline-offset-4 md:self-end"
+            >
               Reset Filters
             </button>
           )}

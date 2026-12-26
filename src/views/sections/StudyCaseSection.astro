@@ -19,56 +19,60 @@ const { studyCases } = Astro.props as StudyCaseSectionProperties;
       </span>
     </div>
     <p class="text-sm text-ink-muted md:col-span-6 md:pb-2">
-      End-to-end process documentation across UX research, product strategy, business trade-offs, and engineering execution.
+      End-to-end process documentation across UX research, product strategy, business
+      trade-offs, and engineering execution.
     </p>
   </section>
 
-  {
-    studyCases.length > 0 ? (
-      <section class="border-t border-hairline">
-        <div class="hidden grid-cols-12 gap-4 py-3 font-mono text-[11px] tracking-wider text-ink uppercase md:grid">
-          <span class="col-span-5">STUDY CASE</span>
-          <span class="col-span-3">SCOPE & ROLE</span>
-          <span class="col-span-3">METHODS</span>
-          <span class="col-span-1 text-right">YEAR</span>
-        </div>
+  {studyCases.length > 0 ? (
+    <section class="border-t border-hairline">
+      <div class="hidden grid-cols-12 gap-4 py-3 font-mono text-[11px] tracking-wider text-ink uppercase md:grid">
+        <span class="col-span-5">STUDY CASE</span>
+        <span class="col-span-3">SCOPE & ROLE</span>
+        <span class="col-span-3">METHODS</span>
+        <span class="col-span-1 text-right">YEAR</span>
+      </div>
 
-        <ul class="divide-y divide-hairline/70">
-          {studyCases.map((studyCase) => (
-            <li>
-              <a
-                href={`/study-case/${studyCase.slug}`}
-                class="grid grid-cols-1 gap-3 py-5 transition-colors hover:bg-row-hover/60 md:-mx-2 md:grid-cols-12 md:items-baseline md:gap-4 md:px-2"
-              >
-                <div class="md:col-span-5">
-                  <h2 class="text-base font-normal text-ink">{studyCase.title}</h2>
-                  {studyCase.summary && (
-                    <p class="mt-1 text-xs leading-relaxed text-ink-muted">{studyCase.summary}</p>
-                  )}
-                </div>
+      <ul class="divide-y divide-hairline/70">
+        {studyCases.map((studyCase) => (
+          <li>
+            <a
+              href={`/study-case/${studyCase.slug}`}
+              class="grid grid-cols-1 gap-3 py-5 transition-colors hover:bg-row-hover/60 md:-mx-2 md:grid-cols-12 md:items-baseline md:gap-4 md:px-2"
+            >
+              <div class="md:col-span-5">
+                <h2 class="text-base font-normal text-ink">{studyCase.title}</h2>
+                {studyCase.summary && (
+                  <p class="mt-1 text-xs leading-relaxed text-ink-muted">
+                    {studyCase.summary}
+                  </p>
+                )}
+              </div>
 
-                <div class="md:col-span-3">
-                  <p class="font-mono text-xs text-ink uppercase">{studyCase.scope}</p>
-                  <p class="mt-0.5 text-xs text-ink-muted">{studyCase.role}</p>
-                </div>
+              <div class="md:col-span-3">
+                <p class="font-mono text-xs text-ink uppercase">{studyCase.scope}</p>
+                <p class="mt-0.5 text-xs text-ink-muted">{studyCase.role}</p>
+              </div>
 
-                <p class="font-mono text-[11px] text-ink-muted md:col-span-3">
-                  {studyCase.methods.join(" · ")}
-                </p>
+              <p class="font-mono text-[11px] text-ink-muted md:col-span-3">
+                {studyCase.methods.join(" · ")}
+              </p>
 
-                <span class="font-mono text-xs text-ink-muted md:col-span-1 md:text-right">
-                  {studyCase.year}
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-    ) : (
-      <p class="border-t border-hairline pt-10 text-sm text-ink-muted">
-        No study cases published yet. Create one in{" "}
-        <a href="/studio" class="text-ink underline underline-offset-4">Sanity Studio</a>.
-      </p>
-    )
-  }
+              <span class="font-mono text-xs text-ink-muted md:col-span-1 md:text-right">
+                {studyCase.year}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ) : (
+    <p class="border-t border-hairline pt-10 text-sm text-ink-muted">
+      No study cases published yet. Create one in{" "}
+      <a href="/studio" class="text-ink underline underline-offset-4">
+        Sanity Studio
+      </a>
+      .
+    </p>
+  )}
 </main>

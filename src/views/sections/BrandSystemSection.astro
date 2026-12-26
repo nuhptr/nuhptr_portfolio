@@ -16,60 +16,54 @@ const supportingVisuals = galleryItems.slice(1);
  */
 function sanitizeHexColor(rawHex: string): string {
   const trimmedHex = rawHex.trim();
-  return /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(trimmedHex)
-    ? trimmedHex
-    : "#e5e5e5";
+  return /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(trimmedHex) ? trimmedHex : "#e5e5e5";
 }
 ---
 
-{
-  primaryVisual && (
-    <section class="space-y-4 pb-12">
-      <figure class="flex items-center justify-center overflow-hidden bg-neutral-50 p-4 sm:p-8">
-        <img
-          src={primaryVisual.imageUrl}
-          alt={primaryVisual.alt}
-          class="max-h-140 w-full object-contain"
+{primaryVisual && (
+  <section class="space-y-4 pb-12">
+    <figure class="flex items-center justify-center overflow-hidden bg-neutral-50 p-4 sm:p-8">
+      <img
+        src={primaryVisual.imageUrl}
+        alt={primaryVisual.alt}
+        class="max-h-140 w-full object-contain"
+      />
+    </figure>
+
+    {supportingVisuals.length > 0 && (
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+        {supportingVisuals.map((galleryItem) => (
+          <figure class="flex items-center justify-center overflow-hidden bg-neutral-50 p-4 sm:p-6">
+            <img
+              src={galleryItem.imageUrl}
+              alt={galleryItem.alt}
+              loading="lazy"
+              class="max-h-112 w-full object-contain"
+            />
+          </figure>
+        ))}
+      </div>
+    )}
+  </section>
+)}
+
+{swatches.length > 0 && (
+  <section class="pb-12">
+    <div class="flex h-10 w-full overflow-hidden">
+      {swatches.map((swatch) => (
+        <div
+          title={`${swatch.name} (${swatch.hex})`}
+          class="h-full flex-1"
+          style={`background-color: ${sanitizeHexColor(swatch.hex)};`}
         />
-      </figure>
-
-      {supportingVisuals.length > 0 && (
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-          {supportingVisuals.map((galleryItem) => (
-            <figure class="flex items-center justify-center overflow-hidden bg-neutral-50 p-4 sm:p-6">
-              <img
-                src={galleryItem.imageUrl}
-                alt={galleryItem.alt}
-                loading="lazy"
-                class="max-h-112 w-full object-contain"
-              />
-            </figure>
-          ))}
-        </div>
-      )}
-    </section>
-  )
-}
-
-{
-  swatches.length > 0 && (
-    <section class="pb-12">
-      <div class="flex h-10 w-full overflow-hidden">
-        {swatches.map((swatch) => (
-          <div
-            title={`${swatch.name} (${swatch.hex})`}
-            class="h-full flex-1"
-            style={`background-color: ${sanitizeHexColor(swatch.hex)};`}
-          />
-        ))}
-      </div>
-      <div class="mt-2.5 flex flex-wrap gap-x-6 gap-y-1 font-mono text-[11px] tracking-wider text-ink-muted uppercase">
-        {swatches.map((swatch) => (
-          <span>
-            <span class="text-ink">{swatch.name}</span> {swatch.hex}
-          </span>
-        ))}
-      </div>
-    </section>
-  )
-}
+      ))}
+    </div>
+    <div class="mt-2.5 flex flex-wrap gap-x-6 gap-y-1 font-mono text-[11px] tracking-wider text-ink-muted uppercase">
+      {swatches.map((swatch) => (
+        <span>
+          <span class="text-ink">{swatch.name}</span> {swatch.hex}
+        </span>
+      ))}
+    </div>
+  </section>
+)}
