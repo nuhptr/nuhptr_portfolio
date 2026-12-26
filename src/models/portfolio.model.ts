@@ -5,10 +5,7 @@ import type { CaseStudyDetail } from "./case-study.model";
  * Primary creative and engineering discipline tracks across the portfolio.
  */
 export type ProjectDiscipline =
-  | "product-design"
-  | "social-media"
-  | "art-direction"
-  | "engineering";
+  "product-design" | "social-media" | "art-direction" | "engineering";
 
 /**
  * Lifecycle status of a portfolio project.

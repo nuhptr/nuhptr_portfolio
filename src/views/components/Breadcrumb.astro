@@ -16,27 +16,25 @@ const { items } = Astro.props as BreadcrumbProperties;
 
 <nav aria-label="Breadcrumb">
   <ol class="flex flex-wrap items-center gap-2 font-mono text-xs tracking-wider text-ink-muted uppercase">
-    {
-      items.map((item, itemIndex) => {
-        const isCurrentPage = itemIndex === items.length - 1;
-        return (
-          <li class="inline-flex items-center gap-2">
-            {itemIndex > 0 && <span aria-hidden="true">/</span>}
-            {item.href && !isCurrentPage ? (
-              <a
-                href={item.href}
-                class="transition-colors hover:text-ink hover:underline underline-offset-4"
-              >
-                {item.label}
-              </a>
-            ) : (
-              <span aria-current={isCurrentPage ? "page" : undefined} class="text-ink">
-                {item.label}
-              </span>
-            )}
-          </li>
-        );
-      })
-    }
+    {items.map((item, itemIndex) => {
+      const isCurrentPage = itemIndex === items.length - 1;
+      return (
+        <li class="inline-flex items-center gap-2">
+          {itemIndex > 0 && <span aria-hidden="true">/</span>}
+          {item.href && !isCurrentPage ? (
+            <a
+              href={item.href}
+              class="transition-colors hover:text-ink hover:underline underline-offset-4"
+            >
+              {item.label}
+            </a>
+          ) : (
+            <span aria-current={isCurrentPage ? "page" : undefined} class="text-ink">
+              {item.label}
+            </span>
+          )}
+        </li>
+      );
+    })}
   </ol>
 </nav>

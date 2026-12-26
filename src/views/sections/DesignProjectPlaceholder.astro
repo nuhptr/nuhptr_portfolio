@@ -29,6 +29,7 @@ const { project } = Astro.props as DesignProjectPlaceholderProperties;
     {project.category} · {project.clientLocation} · {project.year}
   </p>
   <p class="mt-8 max-w-2xl text-sm leading-relaxed text-ink-muted sm:text-base">
-    {project.summary || "Discipline-specific design case study layout will be finalized next."}
+    {project.summary ||
+      "Discipline-specific design case study layout will be finalized next."}
   </p>
 </main>

@@ -18,4 +18,3 @@ export const PROJECT_STATUS_OPTIONS = [
 ];
 
 export { caseStudyDetailField as caseStudyField } from "./case-study-detail.schema";
-

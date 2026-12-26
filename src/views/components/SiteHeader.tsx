@@ -40,7 +40,7 @@ export function SiteHeader({
         <div className="grid grid-cols-2 items-start gap-4 md:grid-cols-12">
           <a
             href="/"
-            className="text-sm font-bold tracking-heading text-ink uppercase md:col-span-6"
+            className="tracking-heading text-ink text-sm font-bold uppercase md:col-span-6"
           >
             {brandName || "Portfolio"}
           </a>
@@ -55,10 +55,16 @@ export function SiteHeader({
                     <a
                       href={linkItem.href}
                       target={linkItem.href.startsWith("http") ? "_blank" : undefined}
-                      rel={linkItem.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                      rel={
+                        linkItem.href.startsWith("http")
+                          ? "noopener noreferrer"
+                          : undefined
+                      }
                       onClick={() => handleLinkClick(linkItem.label)}
                       className={`text-ink transition-opacity hover:opacity-60 ${
-                        isLinkActive(linkItem.label, linkItem.href) ? "underline underline-offset-4" : ""
+                        isLinkActive(linkItem.label, linkItem.href)
+                          ? "underline underline-offset-4"
+                          : ""
                       }`}
                     >
                       {linkItem.label}
@@ -75,8 +81,8 @@ export function SiteHeader({
               aria-label="Open navigation menu"
               className="group flex size-6 flex-col items-end justify-center gap-1.5"
             >
-              <span className="block h-px w-5 bg-ink transition-opacity group-hover:opacity-60" />
-              <span className="block h-px w-5 bg-ink transition-opacity group-hover:opacity-60" />
+              <span className="bg-ink block h-px w-5 transition-opacity group-hover:opacity-60" />
+              <span className="bg-ink block h-px w-5 transition-opacity group-hover:opacity-60" />
             </button>
           </div>
         </div>

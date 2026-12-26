@@ -1,8 +1,18 @@
 import { defineField, defineType } from "sanity";
 
 const navigationLinkFields = [
-  defineField({ name: "label", title: "Label", type: "string", validation: (rule) => rule.required() }),
-  defineField({ name: "href", title: "URL / Path", type: "string", validation: (rule) => rule.required() }),
+  defineField({
+    name: "label",
+    title: "Label",
+    type: "string",
+    validation: (rule) => rule.required(),
+  }),
+  defineField({
+    name: "href",
+    title: "URL / Path",
+    type: "string",
+    validation: (rule) => rule.required(),
+  }),
 ];
 
 /**
@@ -13,8 +23,18 @@ export const siteSettingsSchema = defineType({
   title: "Site Settings",
   type: "document",
   fields: [
-    defineField({ name: "brandName", title: "Brand Wordmark", type: "string", validation: (rule) => rule.required() }),
-    defineField({ name: "defaultDescription", title: "Default SEO Description", type: "text", rows: 2 }),
+    defineField({
+      name: "brandName",
+      title: "Brand Wordmark",
+      type: "string",
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "defaultDescription",
+      title: "Default SEO Description",
+      type: "text",
+      rows: 2,
+    }),
     defineField({
       name: "primaryNavigation",
       title: "Primary Navigation Column",
@@ -27,8 +47,16 @@ export const siteSettingsSchema = defineType({
       type: "array",
       of: [{ type: "object", name: "secondaryNavLink", fields: navigationLinkFields }],
     }),
-    defineField({ name: "availabilityHeadline", title: "Contact Availability Headline", type: "string" }),
-    defineField({ name: "availabilitySubtext", title: "Contact Availability Subtext", type: "string" }),
+    defineField({
+      name: "availabilityHeadline",
+      title: "Contact Availability Headline",
+      type: "string",
+    }),
+    defineField({
+      name: "availabilitySubtext",
+      title: "Contact Availability Subtext",
+      type: "string",
+    }),
   ],
   preview: {
     select: { title: "brandName", subtitle: "defaultDescription" },

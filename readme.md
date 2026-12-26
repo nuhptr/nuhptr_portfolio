@@ -4,14 +4,14 @@ Minimalist editorial portfolio built with **Astro**, **React**, **Tailwind CSS v
 
 ## Architecture
 
-| Layer | Path | Responsibility |
-| --- | --- | --- |
-| Models | `src/models/` | Domain types, `PortfolioRepository` port (DIP), Sanity and fallback repositories |
-| ViewModels | `src/viewmodels/` | OCP sort strategies, pure filtering/counting helpers, `PortfolioViewModel` |
-| Views | `src/views/` | Layouts, presentational components, and `PortfolioIndexSection` island |
-| Sanity | `src/sanity/` | Environment reader, Sanity client/image builder, and document schemas |
-| Pages | `src/pages/` | Thin route binders (`/` index and minimal `/projects/[slug]` placeholder) |
-| Styles | `src/styles/` | Tailwind CSS v4 `@theme` design tokens |
+| Layer      | Path              | Responsibility                                                                   |
+| ---------- | ----------------- | -------------------------------------------------------------------------------- |
+| Models     | `src/models/`     | Domain types, `PortfolioRepository` port (DIP), Sanity and fallback repositories |
+| ViewModels | `src/viewmodels/` | OCP sort strategies, pure filtering/counting helpers, `PortfolioViewModel`       |
+| Views      | `src/views/`      | Layouts, presentational components, and `PortfolioIndexSection` island           |
+| Sanity     | `src/sanity/`     | Environment reader, Sanity client/image builder, and document schemas            |
+| Pages      | `src/pages/`      | Thin route binders (`/` index and minimal `/projects/[slug]` placeholder)        |
+| Styles     | `src/styles/`     | Tailwind CSS v4 `@theme` design tokens                                           |
 
 ## Prerequisites
 

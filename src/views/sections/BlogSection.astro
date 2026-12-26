@@ -23,45 +23,48 @@ const { posts } = Astro.props as BlogSectionProperties;
     </p>
   </section>
 
-  {
-    posts.length > 0 ? (
-      <section class="border-t border-hairline">
-        <div class="hidden grid-cols-12 gap-4 py-3 font-mono text-[11px] tracking-wider text-ink uppercase md:grid">
-          <span class="col-span-6">ARTICLE</span>
-          <span class="col-span-3">CATEGORY</span>
-          <span class="col-span-3 text-right">PUBLISHED</span>
-        </div>
+  {posts.length > 0 ? (
+    <section class="border-t border-hairline">
+      <div class="hidden grid-cols-12 gap-4 py-3 font-mono text-[11px] tracking-wider text-ink uppercase md:grid">
+        <span class="col-span-6">ARTICLE</span>
+        <span class="col-span-3">CATEGORY</span>
+        <span class="col-span-3 text-right">PUBLISHED</span>
+      </div>
 
-        <ul class="divide-y divide-hairline/70">
-          {posts.map((post) => (
-            <li>
-              <a
-                href={`/blog/${post.slug}`}
-                class="grid grid-cols-1 gap-2 py-5 transition-colors hover:bg-row-hover/60 md:-mx-2 md:grid-cols-12 md:items-baseline md:gap-4 md:px-2"
-              >
-                <div class="md:col-span-6">
-                  <h2 class="text-base font-normal text-ink">{post.title}</h2>
-                  {post.excerpt && (
-                    <p class="mt-1 text-xs leading-relaxed text-ink-muted">{post.excerpt}</p>
-                  )}
-                </div>
-                <span class="font-mono text-xs text-ink-muted uppercase md:col-span-3">
-                  {post.category}
-                </span>
-                <div class="flex items-baseline gap-2 font-mono text-xs text-ink-muted md:col-span-3 md:justify-end">
-                  <span class="text-ink">{post.publishedAt}</span>
-                  {post.readingTime && <span>· {post.readingTime}</span>}
-                </div>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-    ) : (
-      <p class="border-t border-hairline pt-10 text-sm text-ink-muted">
-        No blog posts published yet. Write your first article in{" "}
-        <a href="/studio" class="text-ink underline underline-offset-4">Sanity Studio</a>.
-      </p>
-    )
-  }
+      <ul class="divide-y divide-hairline/70">
+        {posts.map((post) => (
+          <li>
+            <a
+              href={`/blog/${post.slug}`}
+              class="grid grid-cols-1 gap-2 py-5 transition-colors hover:bg-row-hover/60 md:-mx-2 md:grid-cols-12 md:items-baseline md:gap-4 md:px-2"
+            >
+              <div class="md:col-span-6">
+                <h2 class="text-base font-normal text-ink">{post.title}</h2>
+                {post.excerpt && (
+                  <p class="mt-1 text-xs leading-relaxed text-ink-muted">
+                    {post.excerpt}
+                  </p>
+                )}
+              </div>
+              <span class="font-mono text-xs text-ink-muted uppercase md:col-span-3">
+                {post.category}
+              </span>
+              <div class="flex items-baseline gap-2 font-mono text-xs text-ink-muted md:col-span-3 md:justify-end">
+                <span class="text-ink">{post.publishedAt}</span>
+                {post.readingTime && <span>· {post.readingTime}</span>}
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ) : (
+    <p class="border-t border-hairline pt-10 text-sm text-ink-muted">
+      No blog posts published yet. Write your first article in{" "}
+      <a href="/studio" class="text-ink underline underline-offset-4">
+        Sanity Studio
+      </a>
+      .
+    </p>
+  )}
 </main>

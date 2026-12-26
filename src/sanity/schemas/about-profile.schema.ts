@@ -8,9 +8,24 @@ export const aboutProfileSchema = defineType({
   title: "About Profile",
   type: "document",
   fields: [
-    defineField({ name: "fullName", title: "Full Name", type: "string", validation: (rule) => rule.required() }),
-    defineField({ name: "headline", title: "Headline", type: "string", validation: (rule) => rule.required() }),
-    defineField({ name: "location", title: "Location", type: "string", validation: (rule) => rule.required() }),
+    defineField({
+      name: "fullName",
+      title: "Full Name",
+      type: "string",
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "headline",
+      title: "Headline",
+      type: "string",
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "location",
+      title: "Location",
+      type: "string",
+      validation: (rule) => rule.required(),
+    }),
     defineField({ name: "experienceYears", title: "Experience Summary", type: "string" }),
     defineField({
       name: "portraitImage",
@@ -19,7 +34,12 @@ export const aboutProfileSchema = defineType({
       options: { hotspot: true },
       fields: [defineField({ name: "alt", title: "Alt Text", type: "string" })],
     }),
-    defineField({ name: "bioParagraphs", title: "Bio Paragraphs", type: "array", of: [{ type: "text" }] }),
+    defineField({
+      name: "bioParagraphs",
+      title: "Bio Paragraphs",
+      type: "array",
+      of: [{ type: "text" }],
+    }),
     defineField({ name: "education", title: "Education", type: "string" }),
     defineField({ name: "languages", title: "Languages", type: "string" }),
     defineField({
@@ -31,13 +51,28 @@ export const aboutProfileSchema = defineType({
           type: "object",
           name: "skillGroup",
           fields: [
-            defineField({ name: "title", title: "Group Title", type: "string", validation: (rule) => rule.required() }),
-            defineField({ name: "items", title: "Skills", type: "array", of: [{ type: "string" }] }),
+            defineField({
+              name: "title",
+              title: "Group Title",
+              type: "string",
+              validation: (rule) => rule.required(),
+            }),
+            defineField({
+              name: "items",
+              title: "Skills",
+              type: "array",
+              of: [{ type: "string" }],
+            }),
           ],
         },
       ],
     }),
-    defineField({ name: "certifications", title: "Certifications & Mentorship", type: "array", of: [{ type: "string" }] }),
+    defineField({
+      name: "certifications",
+      title: "Certifications & Mentorship",
+      type: "array",
+      of: [{ type: "string" }],
+    }),
   ],
   preview: {
     select: { title: "fullName", subtitle: "headline" },

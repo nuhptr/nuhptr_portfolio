@@ -28,60 +28,58 @@ let hasRenderedLeadParagraph = false;
 ---
 
 <div class="max-w-prose space-y-4 text-base leading-relaxed text-ink">
-  {
-    blocks.map((block) => {
-      const textContent = extractBlockText(block);
-      if (!textContent.trim()) return null;
+  {blocks.map((block) => {
+    const textContent = extractBlockText(block);
+    if (!textContent.trim()) return null;
 
-      if (block.style === "h2") {
-        return (
-          <h2
-            id={toSectionSlug(textContent)}
-            class="scroll-mt-12 pt-6 text-2xl leading-tight font-normal tracking-heading text-ink sm:text-3xl"
-          >
-            {textContent}
-          </h2>
-        );
-      }
-
-      if (block.style === "h3") {
-        return (
-          <h3 class="pt-3 text-lg font-medium tracking-heading text-ink sm:text-xl">
-            {textContent}
-          </h3>
-        );
-      }
-
-      if (block.style === "blockquote") {
-        return (
-          <blockquote class="my-8 border-l-2 border-ink py-1 pl-6 text-lg leading-relaxed font-normal tracking-heading text-ink sm:text-xl">
-            {textContent}
-          </blockquote>
-        );
-      }
-
-      if (block.listItem === "bullet") {
-        return (
-          <p class="flex gap-3 pl-1 text-[15px] leading-normal text-ink">
-            <span class="font-mono text-ink-muted">—</span>
-            <span>{textContent}</span>
-          </p>
-        );
-      }
-
-      const isLeadParagraph = !hasRenderedLeadParagraph;
-      hasRenderedLeadParagraph = true;
+    if (block.style === "h2") {
       return (
-        <p
-          class={
-            isLeadParagraph
-              ? "first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:text-5xl first-letter:leading-none first-letter:font-normal first-letter:text-ink"
-              : ""
-          }
+        <h2
+          id={toSectionSlug(textContent)}
+          class="scroll-mt-12 pt-6 text-2xl leading-tight font-normal tracking-heading text-ink sm:text-3xl"
         >
           {textContent}
+        </h2>
+      );
+    }
+
+    if (block.style === "h3") {
+      return (
+        <h3 class="pt-3 text-lg font-medium tracking-heading text-ink sm:text-xl">
+          {textContent}
+        </h3>
+      );
+    }
+
+    if (block.style === "blockquote") {
+      return (
+        <blockquote class="my-8 border-l-2 border-ink py-1 pl-6 text-lg leading-relaxed font-normal tracking-heading text-ink sm:text-xl">
+          {textContent}
+        </blockquote>
+      );
+    }
+
+    if (block.listItem === "bullet") {
+      return (
+        <p class="flex gap-3 pl-1 text-[15px] leading-normal text-ink">
+          <span class="font-mono text-ink-muted">—</span>
+          <span>{textContent}</span>
         </p>
       );
-    })
-  }
+    }
+
+    const isLeadParagraph = !hasRenderedLeadParagraph;
+    hasRenderedLeadParagraph = true;
+    return (
+      <p
+        class={
+          isLeadParagraph
+            ? "first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:text-5xl first-letter:leading-none first-letter:font-normal first-letter:text-ink"
+            : ""
+        }
+      >
+        {textContent}
+      </p>
+    );
+  })}
 </div>

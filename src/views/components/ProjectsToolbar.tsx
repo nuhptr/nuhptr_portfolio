@@ -29,7 +29,7 @@ export function ProjectsToolbar({
           <button
             type="button"
             onClick={() => onSelectTab("projects")}
-            className={`text-left text-5xl leading-none font-normal tracking-heading transition-colors sm:text-7xl lg:text-8xl ${
+            className={`tracking-heading text-left text-5xl leading-none font-normal transition-colors sm:text-7xl lg:text-8xl ${
               activeTab === "projects"
                 ? "text-ink"
                 : "text-ink-subtle hover:text-ink-muted"
@@ -37,7 +37,7 @@ export function ProjectsToolbar({
           >
             Projects
           </button>
-          <span className="mt-1 ml-1.5 font-mono text-[11px] font-medium text-ink sm:text-xs">
+          <span className="text-ink mt-1 ml-1.5 font-mono text-[11px] font-medium sm:text-xs">
             ({projectCount})
           </span>
         </div>
@@ -46,21 +46,23 @@ export function ProjectsToolbar({
           <button
             type="button"
             onClick={() => onSelectTab("collections")}
-            className={`text-xl font-normal tracking-heading transition-colors sm:text-2xl ${
+            className={`tracking-heading text-xl font-normal transition-colors sm:text-2xl ${
               activeTab === "collections"
                 ? "text-ink underline underline-offset-8"
                 : "text-ink-subtle hover:text-ink"
             }`}
           >
             Collections
-            <span className="ml-1 align-super font-mono text-[10px]">({collectionCount})</span>
+            <span className="ml-1 align-super font-mono text-[10px]">
+              ({collectionCount})
+            </span>
           </button>
 
           <button
             type="button"
             onClick={onToggleFilters}
             aria-expanded={isFilterOpen}
-            className="inline-flex items-start text-base font-normal tracking-tight text-ink transition-opacity hover:opacity-60 sm:text-lg"
+            className="text-ink inline-flex items-start text-base font-normal tracking-tight transition-opacity hover:opacity-60 sm:text-lg"
           >
             <span>Filters</span>
             <span className="ml-0.5 font-mono text-[10px] font-medium">
