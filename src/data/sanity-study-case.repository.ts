@@ -1,7 +1,7 @@
 import { createSanityClient } from "@sanity/sanity-client";
 import { isSanityConfigured } from "@sanity/sanity-config";
-import type { StudyCase } from "./study-case.model";
-import type { StudyCaseRepository } from "./study-case-repository.port";
+import type { StudyCase } from "@models/study-case.model";
+import type { StudyCaseRepository } from "@models/study-case-repository.port";
 import {
   mapSanityStudyCase,
   SINGLE_STUDY_CASE_GROQ_QUERY,

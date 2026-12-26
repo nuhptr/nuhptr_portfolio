@@ -3,7 +3,7 @@ import type {
   PortfolioCollection,
   PortfolioProject,
 } from "@models/portfolio.model";
-import { usePortfolioIndex } from "@viewmodels/usePortfolioIndex";
+import { usePortfolioPresenter } from "@presenters/usePortfolioPresenter";
 import { CollectionsList } from "@views/components/CollectionsList";
 import { FilterDrawer } from "@views/components/FilterDrawer";
 import { ProjectLedgerList } from "@views/components/ProjectLedgerList";
@@ -28,50 +28,52 @@ export function PortfolioIndexSection({
   collections,
   years,
 }: PortfolioIndexSectionProperties) {
-  const indexController = usePortfolioIndex(projects);
+  const portfolioPresenter = usePortfolioPresenter(projects);
 
   return (
     <div className="bg-canvas text-ink min-h-screen pb-20">
       <SiteHeader
         brandName={brandName}
         columns={navigationColumns}
-        activeTab={indexController.activeTab}
-        onSelectTab={indexController.setActiveTab}
+        activeTab={portfolioPresenter.activeTab}
+        onSelectTab={portfolioPresenter.setActiveTab}
       />
       <main>
         <ProjectsToolbar
-          activeTab={indexController.activeTab}
-          projectCount={indexController.visibleProjects.length}
+          activeTab={portfolioPresenter.activeTab}
+          projectCount={portfolioPresenter.visibleProjects.length}
           collectionCount={collections.length}
-          activeFilterCount={indexController.activeFilterCount}
-          isFilterOpen={indexController.isFilterOpen}
-          onSelectTab={indexController.setActiveTab}
-          onToggleFilters={indexController.toggleFilters}
+          activeFilterCount={portfolioPresenter.activeFilterCount}
+          isFilterOpen={portfolioPresenter.isFilterOpen}
+          onSelectTab={portfolioPresenter.setActiveTab}
+          onToggleFilters={portfolioPresenter.toggleFilters}
         />
         <FilterDrawer
-          isOpen={indexController.isFilterOpen}
-          categories={indexController.availableCategories}
+          isOpen={portfolioPresenter.isFilterOpen}
+          categories={portfolioPresenter.availableCategories}
           years={years}
           collections={collections}
-          selectedCategory={indexController.filterState.selectedCategory}
-          selectedYear={indexController.filterState.selectedYear}
-          selectedCollectionSlug={indexController.filterState.selectedCollectionSlug}
+          selectedCategory={portfolioPresenter.filterState.selectedCategory}
+          selectedYear={portfolioPresenter.filterState.selectedYear}
+          selectedCollectionSlug={portfolioPresenter.filterState.selectedCollectionSlug}
           onSelectCategory={(category) =>
-            indexController.updateFilterField("selectedCategory", category)
+            portfolioPresenter.updateFilterField("selectedCategory", category)
           }
-          onSelectYear={(year) => indexController.updateFilterField("selectedYear", year)}
+          onSelectYear={(year) =>
+            portfolioPresenter.updateFilterField("selectedYear", year)
+          }
           onSelectCollection={(collectionSlug) =>
-            indexController.updateFilterField("selectedCollectionSlug", collectionSlug)
+            portfolioPresenter.updateFilterField("selectedCollectionSlug", collectionSlug)
           }
-          onResetFilters={indexController.resetFilters}
+          onResetFilters={portfolioPresenter.resetFilters}
         />
-        {indexController.activeTab === "projects" ? (
+        {portfolioPresenter.activeTab === "projects" ? (
           <ProjectLedgerList
-            projects={indexController.visibleProjects}
-            filterState={indexController.filterState}
-            onToggleSort={indexController.toggleSort}
+            projects={portfolioPresenter.visibleProjects}
+            filterState={portfolioPresenter.filterState}
+            onToggleSort={portfolioPresenter.toggleSort}
             onChangeSearch={(searchQuery) =>
-              indexController.updateFilterField("searchQuery", searchQuery)
+              portfolioPresenter.updateFilterField("searchQuery", searchQuery)
             }
           />
         ) : (
@@ -79,7 +81,7 @@ export function PortfolioIndexSection({
             <CollectionsList
               collections={collections}
               projects={projects}
-              onSelectCollection={indexController.selectCollection}
+              onSelectCollection={portfolioPresenter.selectCollection}
             />
           </section>
         )}

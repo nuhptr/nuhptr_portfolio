@@ -1,9 +1,12 @@
 ---
+/**
+ * Composes individual blog article detail routes from Sanity CMS posts.
+ */
+import { SanityBlogRepository } from "@data/sanity-blog.repository";
+import { SanityProfileRepository } from "@data/sanity-profile.repository";
 import type { BlogPost } from "@models/blog.model";
-import { SanityBlogRepository } from "@models/sanity-blog.repository";
-import { SanityProfileRepository } from "@models/sanity-profile.repository";
-import { BlogViewModel } from "@viewmodels/blog.viewmodel";
-import { ProfileViewModel } from "@viewmodels/profile.viewmodel";
+import { createBlogPresenter } from "@presenters/blog.presenter";
+import { createProfilePresenter } from "@presenters/profile.presenter";
 import { SiteHeader } from "@views/components/SiteHeader";
 import BaseLayout from "@views/layouts/BaseLayout.astro";
 import BlogDetailBody from "@views/sections/BlogDetailBody.astro";
@@ -13,8 +16,8 @@ import BlogDetailHeader from "@views/sections/BlogDetailHeader.astro";
  * Generates static editorial article routes for all published Sanity blog posts.
  */
 export async function getStaticPaths() {
-  const blogViewModel = new BlogViewModel(new SanityBlogRepository());
-  const posts = await blogViewModel.loadPosts();
+  const blogPresenter = createBlogPresenter(new SanityBlogRepository());
+  const posts = await blogPresenter.presentPosts();
 
   return posts.map((post) => ({
     params: { slug: post.slug },
@@ -31,8 +34,8 @@ interface BlogDetailPageProperties {
 }
 
 const { post, relatedPosts } = Astro.props as BlogDetailPageProperties;
-const profileViewModel = new ProfileViewModel(new SanityProfileRepository());
-const siteSettings = await profileViewModel.loadSiteSettings();
+const profilePresenter = createProfilePresenter(new SanityProfileRepository());
+const siteSettings = await profilePresenter.presentSiteSettings();
 const pageTitle = siteSettings.brandName
   ? `${post.title} — ${siteSettings.brandName}`
   : post.title;
@@ -40,7 +43,7 @@ const pageTitle = siteSettings.brandName
 
 <BaseLayout title={pageTitle} description={post.excerpt}>
   <SiteHeader
-    client:load
+    client:idle
     brandName={siteSettings.brandName}
     columns={siteSettings.navigationColumns}
     activePath="/blog"

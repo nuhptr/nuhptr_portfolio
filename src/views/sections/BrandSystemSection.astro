@@ -26,6 +26,9 @@ function sanitizeHexColor(rawHex: string): string {
       <img
         src={primaryVisual.imageUrl}
         alt={primaryVisual.alt}
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
         class="max-h-140 w-full object-contain"
       />
     </figure>
@@ -38,6 +41,7 @@ function sanitizeHexColor(rawHex: string): string {
               src={galleryItem.imageUrl}
               alt={galleryItem.alt}
               loading="lazy"
+              decoding="async"
               class="max-h-112 w-full object-contain"
             />
           </figure>

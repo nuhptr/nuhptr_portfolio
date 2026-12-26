@@ -1,6 +1,6 @@
 import type { SanityImageSource } from "@sanity/image-url";
 import { buildSanityImageUrl } from "@sanity/sanity-client";
-import type { BlogPost, PortableTextBlock } from "./blog.model";
+import type { BlogPost, PortableTextBlock } from "@models/blog.model";
 
 /**
  * Raw Sanity document shape returned by GROQ blog post queries.

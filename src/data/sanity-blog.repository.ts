@@ -1,7 +1,7 @@
 import { createSanityClient } from "@sanity/sanity-client";
 import { isSanityConfigured } from "@sanity/sanity-config";
-import type { BlogPost } from "./blog.model";
-import type { BlogRepository } from "./blog-repository.port";
+import type { BlogPost } from "@models/blog.model";
+import type { BlogRepository } from "@models/blog-repository.port";
 import {
   BLOG_POSTS_GROQ_QUERY,
   mapSanityBlogPost,

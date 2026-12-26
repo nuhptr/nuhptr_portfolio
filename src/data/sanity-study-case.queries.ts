@@ -1,4 +1,4 @@
-import type { StudyCase } from "./study-case.model";
+import type { StudyCase } from "@models/study-case.model";
 
 /**
  * Raw Sanity document shape returned by GROQ studyCase queries.

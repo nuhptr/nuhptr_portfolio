@@ -1,17 +1,20 @@
 ---
-import { SanityProfileRepository } from "@models/sanity-profile.repository";
-import { SanityStudyCaseRepository } from "@models/sanity-study-case.repository";
-import { ProfileViewModel } from "@viewmodels/profile.viewmodel";
-import { StudyCaseViewModel } from "@viewmodels/study-case.viewmodel";
+/**
+ * Composes the Study Case index route from StudyCasePresenter and ProfilePresenter.
+ */
+import { SanityProfileRepository } from "@data/sanity-profile.repository";
+import { SanityStudyCaseRepository } from "@data/sanity-study-case.repository";
+import { createProfilePresenter } from "@presenters/profile.presenter";
+import { createStudyCasePresenter } from "@presenters/study-case.presenter";
 import { SiteHeader } from "@views/components/SiteHeader";
 import BaseLayout from "@views/layouts/BaseLayout.astro";
 import StudyCaseSection from "@views/sections/StudyCaseSection.astro";
 
-const profileViewModel = new ProfileViewModel(new SanityProfileRepository());
-const studyCaseViewModel = new StudyCaseViewModel(new SanityStudyCaseRepository());
+const profilePresenter = createProfilePresenter(new SanityProfileRepository());
+const studyCasePresenter = createStudyCasePresenter(new SanityStudyCaseRepository());
 const [siteSettings, studyCases] = await Promise.all([
-  profileViewModel.loadSiteSettings(),
-  studyCaseViewModel.loadStudyCases(),
+  profilePresenter.presentSiteSettings(),
+  studyCasePresenter.presentStudyCases(),
 ]);
 const pageTitle = siteSettings.brandName
   ? `Study Case — ${siteSettings.brandName}`
@@ -20,7 +23,7 @@ const pageTitle = siteSettings.brandName
 
 <BaseLayout title={pageTitle} description={siteSettings.defaultDescription}>
   <SiteHeader
-    client:load
+    client:idle
     brandName={siteSettings.brandName}
     columns={siteSettings.navigationColumns}
     activePath="/study-case"

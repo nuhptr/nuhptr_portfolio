@@ -67,6 +67,9 @@ const sectionHeadings = post.body
         <img
           src={post.coverImageUrl}
           alt={post.coverImageAlt}
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
           class="mb-10 aspect-16/9 w-full bg-neutral-100 object-cover"
         />
       )}
@@ -79,7 +82,7 @@ const sectionHeadings = post.body
   </div>
 
   {relatedPosts.length > 0 && (
-    <div class="mt-16">
+    <div class="section-defer mt-16">
       <p class="font-mono text-[11px] tracking-wider text-ink-muted uppercase">
         Further Briefings
       </p>

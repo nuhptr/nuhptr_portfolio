@@ -1,5 +1,5 @@
 ---
-import type { GitHubContributionSummary } from "@models/github-contribution.service";
+import type { GitHubContributionSummary } from "@models/github-contribution.model";
 import type { AboutProfile } from "@models/profile.model";
 import GitHubContributionWidget from "@views/components/GitHubContributionWidget.astro";
 
@@ -21,6 +21,11 @@ const { profile, githubSummary } = Astro.props as AboutSectionProperties;
         <img
           src={profile.portraitImageUrl}
           alt={profile.portraitImageAlt}
+          width={80}
+          height={80}
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
           class="size-12 shrink-0 bg-neutral-100 object-cover grayscale transition-all duration-500 hover:grayscale-0 sm:size-16 lg:size-20"
         />
       ) : (
@@ -70,7 +75,7 @@ const { profile, githubSummary } = Astro.props as AboutSectionProperties;
         </div>
       </section>
 
-      <section class="grid grid-cols-1 gap-10 border-t border-hairline pt-8 md:grid-cols-12">
+      <section class="section-defer grid grid-cols-1 gap-10 border-t border-hairline pt-8 md:grid-cols-12">
         <div class="space-y-2 text-xs text-ink-muted md:col-span-6">
           {profile.education && (
             <p>

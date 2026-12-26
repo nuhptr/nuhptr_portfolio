@@ -1,4 +1,6 @@
-import { submitContactInquiry } from "@viewmodels/contact-submission.service";
+import { submitContactInquiry } from "@presenters/contact-submission.service";
+import { ContactFormFields } from "@views/components/ContactFormFields";
+import { ContactSubmittedNotice } from "@views/components/ContactSubmittedNotice";
 import { useState, type SyntheticEvent } from "react";
 
 interface ContactRequestFormProperties {
@@ -13,9 +15,6 @@ const REQUEST_TOPICS = [
   "Investment / Advisory",
   "Other",
 ];
-
-const FIELD_CLASS =
-  "mt-1.5 w-full border-b border-hairline bg-transparent py-2 text-sm text-ink placeholder:text-ink-subtle outline-none transition-colors focus:border-ink";
 
 /**
  * Minimalist inquiry form delivering submissions via Web3Forms or Formspree with honest feedback.
@@ -54,94 +53,28 @@ export function ContactRequestForm({ recipientEmail }: ContactRequestFormPropert
 
   if (isSubmitted) {
     return (
-      <div className="space-y-4 py-4">
-        <p className="text-ink font-mono text-xs tracking-wider uppercase">
-          Message Sent
-        </p>
-        <p className="text-ink-muted text-sm leading-relaxed">
-          Thanks for reaching out. Your inquiry has been delivered directly to{" "}
-          {recipientEmail || "my inbox"}.
-        </p>
-        <button
-          type="button"
-          onClick={() => setIsSubmitted(false)}
-          className="text-ink font-mono text-xs uppercase underline underline-offset-4 hover:opacity-60"
-        >
-          Send Another Request
-        </button>
-      </div>
+      <ContactSubmittedNotice
+        recipientEmail={recipientEmail}
+        onSendAnother={() => setIsSubmitted(false)}
+      />
     );
   }
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
-      <input
-        type="text"
-        name="botcheck"
-        tabIndex={-1}
-        autoComplete="off"
-        value={honeypotValue}
-        onChange={(changeEvent) => setHoneypotValue(changeEvent.target.value)}
-        className="hidden"
-        aria-hidden="true"
+      <ContactFormFields
+        senderName={senderName}
+        senderEmail={senderEmail}
+        selectedTopic={selectedTopic}
+        messageText={messageText}
+        honeypotValue={honeypotValue}
+        topics={REQUEST_TOPICS}
+        onChangeName={setSenderName}
+        onChangeEmail={setSenderEmail}
+        onChangeTopic={setSelectedTopic}
+        onChangeMessage={setMessageText}
+        onChangeHoneypot={setHoneypotValue}
       />
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-        <label className="block">
-          <span className="text-ink-muted font-mono text-[10px] tracking-wider uppercase">
-            Name
-          </span>
-          <input
-            type="text"
-            required
-            value={senderName}
-            onChange={(changeEvent) => setSenderName(changeEvent.target.value)}
-            placeholder="Your name"
-            className={FIELD_CLASS}
-          />
-        </label>
-        <label className="block">
-          <span className="text-ink-muted font-mono text-[10px] tracking-wider uppercase">
-            Email
-          </span>
-          <input
-            type="email"
-            required
-            value={senderEmail}
-            onChange={(changeEvent) => setSenderEmail(changeEvent.target.value)}
-            placeholder="you@company.com"
-            className={FIELD_CLASS}
-          />
-        </label>
-      </div>
-      <label className="block">
-        <span className="text-ink-muted font-mono text-[10px] tracking-wider uppercase">
-          Topic / Scope
-        </span>
-        <select
-          value={selectedTopic}
-          onChange={(changeEvent) => setSelectedTopic(changeEvent.target.value)}
-          className={FIELD_CLASS}
-        >
-          {REQUEST_TOPICS.map((topic) => (
-            <option key={topic} value={topic}>
-              {topic}
-            </option>
-          ))}
-        </select>
-      </label>
-      <label className="block">
-        <span className="text-ink-muted font-mono text-[10px] tracking-wider uppercase">
-          Project Brief / Message
-        </span>
-        <textarea
-          required
-          rows={4}
-          value={messageText}
-          onChange={(changeEvent) => setMessageText(changeEvent.target.value)}
-          placeholder="Share timeline, scope, or goals..."
-          className={`${FIELD_CLASS} resize-none`}
-        />
-      </label>
       {errorMessage && (
         <p role="alert" className="text-xs text-amber-900">
           {errorMessage}{" "}

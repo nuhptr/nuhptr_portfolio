@@ -1,9 +1,12 @@
 ---
+/**
+ * Composes individual standalone study case detail routes.
+ */
+import { SanityProfileRepository } from "@data/sanity-profile.repository";
+import { SanityStudyCaseRepository } from "@data/sanity-study-case.repository";
 import type { StudyCase } from "@models/study-case.model";
-import { SanityProfileRepository } from "@models/sanity-profile.repository";
-import { SanityStudyCaseRepository } from "@models/sanity-study-case.repository";
-import { ProfileViewModel } from "@viewmodels/profile.viewmodel";
-import { StudyCaseViewModel } from "@viewmodels/study-case.viewmodel";
+import { createProfilePresenter } from "@presenters/profile.presenter";
+import { createStudyCasePresenter } from "@presenters/study-case.presenter";
 import { SiteHeader } from "@views/components/SiteHeader";
 import BaseLayout from "@views/layouts/BaseLayout.astro";
 import StudyCaseDetailSection from "@views/sections/StudyCaseDetailSection.astro";
@@ -12,8 +15,8 @@ import StudyCaseDetailSection from "@views/sections/StudyCaseDetailSection.astro
  * Generates static detail routes for all published standalone Sanity study cases.
  */
 export async function getStaticPaths() {
-  const studyCaseViewModel = new StudyCaseViewModel(new SanityStudyCaseRepository());
-  const studyCases = await studyCaseViewModel.loadStudyCases();
+  const studyCasePresenter = createStudyCasePresenter(new SanityStudyCaseRepository());
+  const studyCases = await studyCasePresenter.presentStudyCases();
 
   return studyCases.map((studyCase) => ({
     params: { slug: studyCase.slug },
@@ -26,8 +29,8 @@ interface StudyCaseDetailPageProperties {
 }
 
 const { studyCase } = Astro.props as StudyCaseDetailPageProperties;
-const profileViewModel = new ProfileViewModel(new SanityProfileRepository());
-const siteSettings = await profileViewModel.loadSiteSettings();
+const profilePresenter = createProfilePresenter(new SanityProfileRepository());
+const siteSettings = await profilePresenter.presentSiteSettings();
 const pageTitle = siteSettings.brandName
   ? `${studyCase.title} — ${siteSettings.brandName}`
   : studyCase.title;
@@ -35,7 +38,7 @@ const pageTitle = siteSettings.brandName
 
 <BaseLayout title={pageTitle} description={studyCase.summary}>
   <SiteHeader
-    client:load
+    client:idle
     brandName={siteSettings.brandName}
     columns={siteSettings.navigationColumns}
     activePath="/study-case"
