@@ -2,6 +2,7 @@
 import type { PortfolioProject } from "@models/portfolio.model";
 import EditorialGallery from "@views/components/EditorialGallery.astro";
 import ProjectLiveButton from "@views/components/ProjectLiveButton.astro";
+import ProjectMetricsBar from "@views/components/ProjectMetricsBar.astro";
 
 interface SocialMediaDetailProperties {
   project: PortfolioProject;
@@ -57,26 +58,7 @@ const hasGallery = (detail?.gallery?.length ?? 0) > 0;
   </div>
 </section>
 
-{metrics.length > 0 && (
-  <section
-    class={
-      hasGallery ? "mb-12 border-y border-hairline py-7" : "border-y border-hairline py-7"
-    }
-  >
-    <div class="grid grid-cols-2 gap-6 sm:grid-cols-4">
-      {metrics.map((metric) => (
-        <div>
-          <p class="text-2xl font-normal tracking-heading text-ink sm:text-3xl">
-            {metric.value}
-          </p>
-          <p class="mt-1 font-mono text-[10px] tracking-wider text-ink-muted uppercase">
-            {metric.label}
-          </p>
-        </div>
-      ))}
-    </div>
-  </section>
-)}
+<ProjectMetricsBar metrics={metrics} hasGallery={hasGallery} />
 
 <EditorialGallery items={detail?.gallery} />
 
