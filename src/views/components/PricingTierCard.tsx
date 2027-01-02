@@ -28,9 +28,9 @@ export function PricingTierCard({ tier, currency }: PricingTierCardProperties) {
 
   return (
     <li className="py-7 first:pt-6">
-      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-start sm:gap-6">
-        <div className="space-y-1.5">
-          <div className="flex flex-wrap items-center gap-2.5">
+      <div className="space-y-2.5">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+          <div className="flex min-w-0 flex-wrap items-center gap-2.5">
             <span className="text-ink-subtle font-mono text-xs tabular-nums">
               {tier.indexLabel}
             </span>
@@ -43,24 +43,22 @@ export function PricingTierCard({ tier, currency }: PricingTierCardProperties) {
               </span>
             )}
           </div>
-          <p className="text-ink-muted max-w-xl text-sm leading-relaxed">
-            {tier.tagline}
+
+          <p className="text-ink shrink-0 text-lg font-medium tracking-tight tabular-nums sm:text-xl">
+            {tier.pricePrefix && (
+              <span className="text-ink-subtle mr-1.5 font-mono text-[11px] font-normal uppercase">
+                {tier.pricePrefix}
+              </span>
+            )}
+            {displayedPrice}
           </p>
         </div>
 
-        <div className="shrink-0 sm:text-right">
-          {tier.pricePrefix && (
-            <span className="text-ink-subtle block font-mono text-xs uppercase">
-              {tier.pricePrefix}
-            </span>
-          )}
-          <p className="text-ink text-lg font-medium tracking-tight tabular-nums sm:text-xl">
-            {displayedPrice}
-          </p>
-          <p className="text-ink-subtle mt-0.5 font-mono text-[11px] uppercase">
-            {metadataParts.join(" · ")}
-          </p>
-        </div>
+        <p className="text-ink-subtle font-mono text-[11px] tracking-wider uppercase">
+          {metadataParts.join(" · ")}
+        </p>
+
+        <p className="text-ink-muted max-w-xl text-sm leading-relaxed">{tier.tagline}</p>
       </div>
 
       <ol className="mt-5 space-y-2">
