@@ -37,10 +37,10 @@ const { post } = Astro.props as BlogDetailHeaderProperties;
       </p>
       <ol class="mt-3.5 space-y-2.5">
         {post.keyTakeaways.map((takeaway, takeawayIndex) => (
-          <li class="flex gap-3 text-sm leading-description text-ink">
+          <li class="flex items-baseline gap-3 text-sm leading-description text-ink">
             <span
               aria-hidden="true"
-              class="shrink-0 font-mono text-[11px] leading-description text-ink-subtle"
+              class="shrink-0 font-mono text-[11px] text-ink-subtle tabular-nums"
             >
               {String(takeawayIndex + 1).padStart(2, "0")}
             </span>
