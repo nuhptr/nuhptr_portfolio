@@ -45,11 +45,6 @@ const { studyCases } = Astro.props as StudyCaseSectionProperties;
                 {studyCase.scope}
                 {studyCase.role ? ` · ${studyCase.role}` : ""}
               </p>
-              {studyCase.methods.length > 0 && (
-                <p class="font-mono text-[11px] text-ink-muted">
-                  {studyCase.methods.join(" · ")}
-                </p>
-              )}
             </div>
             <span class="shrink-0 font-mono text-xs text-ink-muted">
               {studyCase.year}
