@@ -50,19 +50,19 @@
   }
 }
 
-@layer components {
-  main
-    :is(
-      [class*="border-t"],
-      [class*="border-b"],
-      [class*="border-y"]
-    )[class*="border-hairline"]:not([class~="border"]) {
-    border-style: dashed;
-  }
+main
+  :is(
+    [class*="border-t"],
+    [class*="border-b"],
+    [class*="border-y"]
+  )[class*="border-hairline"]:not([class~="border"], input, textarea) {
+  --tw-border-style: dashed;
+  border-style: dashed;
+}
 
-  main [class*="divide-hairline"] > :not(:last-child) {
-    border-style: dashed;
-  }
+main [class*="divide-hairline"] > :not(:last-child) {
+  --tw-border-style: dashed;
+  border-style: dashed;
 }
 
 .section-defer {
