@@ -7,6 +7,8 @@ export const UI_TRANSLATIONS: Readonly<Record<string, string>> = {
   projects: "Proyek",
   works: "Karya",
   "study case": "Studi Kasus",
+  "case studies": "Studi Kasus",
+  "case study": "Studi Kasus",
   case: "Kasus",
   blog: "Artikel",
   about: "Tentang",
@@ -30,10 +32,13 @@ export const UI_TRANSLATIONS: Readonly<Record<string, string>> = {
 
   // Works toolbar & filters
   "search works...": "Cari karya...",
+  "search projects...": "Cari proyek...",
   "clear search": "Hapus pencarian",
   "all categories": "Semua Kategori",
   "no works match your current search or filter.":
     "Tidak ada karya yang cocok dengan pencarian atau filter saat ini.",
+  "no projects match your current search or filter.":
+    "Tidak ada proyek yang cocok dengan pencarian atau filter saat ini.",
 
   // Pricing controls & section headings
   "startup & enterprise": "Startup & Korporat",
@@ -76,6 +81,7 @@ export const UI_TRANSLATIONS: Readonly<Record<string, string>> = {
   "get in touch": "Hubungi Saya",
   "next project": "Proyek Berikutnya",
   "next study case": "Studi Kasus Berikutnya",
+  "next case study": "Studi Kasus Berikutnya",
   "discuss process": "Diskusikan Proses",
   "continue reading": "Lanjut Membaca",
   "in this briefing": "Daftar Isi",

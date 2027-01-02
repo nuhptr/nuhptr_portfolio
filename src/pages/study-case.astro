@@ -18,8 +18,8 @@ const [siteSettings, studyCases, contactChannels] = await Promise.all([
   profilePresenter.presentContactChannels(),
 ]);
 const pageTitle = siteSettings.brandName
-  ? `Study Case — ${siteSettings.brandName}`
-  : "Study Case";
+  ? `Case Studies — ${siteSettings.brandName}`
+  : "Case Studies";
 ---
 
 <EditorialSplitShell
@@ -31,7 +31,7 @@ const pageTitle = siteSettings.brandName
   activePath="/study-case"
   sidebarBadge="On Improving"
   sidebarSummary="Deep-dive UX research, product flows, and system architecture studies."
-  displayTitle="study case"
+  displayTitle="case studies"
 >
   <StudyCaseSection studyCases={studyCases} />
 </EditorialSplitShell>
