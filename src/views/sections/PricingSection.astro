@@ -1,0 +1,47 @@
+---
+/**
+ * Center-column editorial pricing section combining the lead thesis header,
+ * interactive currency-synced packages & add-ons island, workflow steps, and FAQs.
+ */
+import type {
+  PricingAddonService,
+  PricingFaqItem,
+  PricingProcessStep,
+} from "@models/pricing.model";
+import { PricingPackagesView } from "@views/components/PricingPackagesView";
+import type { PricingTierWithLink } from "@views/components/PricingTierCard";
+import PricingProcessAndFaq from "@views/components/PricingProcessAndFaq.astro";
+
+/**
+ * Presentation props for the freelance pricing editorial section.
+ */
+interface PricingSectionProperties {
+  headline: string;
+  subtext: string;
+  tiers: readonly PricingTierWithLink[];
+  addons: readonly PricingAddonService[];
+  processSteps: readonly PricingProcessStep[];
+  faqs: readonly PricingFaqItem[];
+  availabilityNote: string;
+}
+
+const { headline, subtext, tiers, addons, processSteps, faqs, availabilityNote } =
+  Astro.props as PricingSectionProperties;
+---
+
+<section aria-label="Freelance pricing and engagement options" class="space-y-8">
+  <header class="space-y-4 border-b border-hairline pb-6">
+    <p class="max-w-xl text-xl leading-[1.25] font-medium tracking-tighter text-ink sm:text-2xl">
+      {headline}
+    </p>
+    {subtext && <p class="font-mono text-xs text-ink-muted uppercase">{subtext}</p>}
+  </header>
+
+  <PricingPackagesView client:idle tiers={tiers} addons={addons} />
+
+  <PricingProcessAndFaq
+    processSteps={processSteps}
+    faqs={faqs}
+    availabilityNote={availabilityNote}
+  />
+</section>

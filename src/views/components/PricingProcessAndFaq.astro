@@ -1,0 +1,85 @@
+---
+/**
+ * Renders the freelance engagement workflow steps, frequently asked questions,
+ * and availability footer note below the pricing packages.
+ */
+import type { PricingFaqItem, PricingProcessStep } from "@models/pricing.model";
+
+/**
+ * Presentation props for the process, FAQ, and availability section.
+ */
+interface PricingProcessAndFaqProperties {
+  processSteps: readonly PricingProcessStep[];
+  faqs: readonly PricingFaqItem[];
+  availabilityNote: string;
+}
+
+/**
+ * Formats a zero-based step index into a two-digit monospace numeral.
+ */
+function formatStepNumber(stepIndex: number): string {
+  return String(stepIndex + 1).padStart(2, "0");
+}
+
+const { processSteps, faqs, availabilityNote } =
+  Astro.props as PricingProcessAndFaqProperties;
+---
+
+<div class="space-y-8">
+  {processSteps.length > 0 && (
+    <section
+      aria-label="How we work"
+      class="section-defer space-y-5 border-t border-hairline pt-7"
+    >
+      <h2 class="font-mono text-[11px] font-medium tracking-wider text-ink-muted uppercase">
+        How We Work
+      </h2>
+      <ol class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+        {processSteps.map((processStep, stepIndex) => (
+          <li class="space-y-2 border-t border-hairline/70 pt-4">
+            <span class="block font-mono text-xs text-ink-subtle tabular-nums">
+              {formatStepNumber(stepIndex)}
+            </span>
+            <h3 class="text-sm font-medium text-ink">{processStep.title}</h3>
+            <p class="text-xs leading-relaxed text-ink-muted">{processStep.detail}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )}
+
+  {faqs.length > 0 && (
+    <section
+      aria-label="Frequently asked questions"
+      class="section-defer space-y-4 border-t border-hairline pt-7"
+    >
+      <h2 class="font-mono text-[11px] font-medium tracking-wider text-ink-muted uppercase">
+        Frequently Asked
+      </h2>
+      <dl class="divide-y divide-hairline/70 border-t border-hairline/70">
+        {faqs.map((faqItem) => (
+          <div class="space-y-2 py-5">
+            <dt class="text-sm font-medium text-ink">{faqItem.question}</dt>
+            <dd class="text-xs leading-relaxed text-ink-muted sm:text-sm">
+              {faqItem.answer}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  )}
+
+  {availabilityNote && (
+    <footer class="border-t border-hairline pt-6">
+      <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center sm:gap-6">
+        <p class="text-xs leading-relaxed text-ink-muted">{availabilityNote}</p>
+        <a
+          href="/contact"
+          class="inline-flex shrink-0 items-center font-mono text-xs font-medium tracking-wider text-ink uppercase underline underline-offset-4 transition-opacity hover:opacity-70"
+        >
+          Start a conversation
+        </a>
+      </div>
+    </footer>
+  )}
+</div>
