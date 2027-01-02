@@ -17,14 +17,14 @@ const [siteSettings, studyCases, contactChannels] = await Promise.all([
   studyCasePresenter.presentStudyCases(),
   profilePresenter.presentContactChannels(),
 ]);
-const pageTitle = siteSettings.brandName
-  ? `Case Studies — ${siteSettings.brandName}`
-  : "Case Studies";
+const pageTitle = "UX Research & Product Case Studies — Adi Nugraha Putra (nuhptr)";
+const pageDescription =
+  "In-depth UX research, product strategy, and system flow architecture case studies covering culinary discovery, mental health access, hospitality intranets, and job tech.";
 ---
 
 <EditorialSplitShell
   title={pageTitle}
-  description={siteSettings.defaultDescription}
+  description={pageDescription}
   brandName={siteSettings.brandName}
   navigationColumns={siteSettings.navigationColumns}
   contactChannels={contactChannels}

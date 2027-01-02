@@ -34,6 +34,9 @@ interface EditorialSplitShellProperties {
   breadcrumbs?: readonly BreadcrumbTrailItem[];
   useCenterHeading?: boolean;
   showReadingProgress?: boolean;
+  ogType?: "website" | "article";
+  ogImage?: string;
+  extraSchemas?: readonly Record<string, unknown>[];
 }
 
 const {
@@ -51,6 +54,9 @@ const {
   breadcrumbs = [],
   useCenterHeading = false,
   showReadingProgress = false,
+  ogType = "website",
+  ogImage,
+  extraSchemas = [],
 } = Astro.props as EditorialSplitShellProperties;
 
 const navigationLinks = navigationColumns.flatMap((column) => column.items);
@@ -63,8 +69,11 @@ const externalSameAsUrls = contactChannels
 <BaseLayout
   title={title}
   description={description}
+  ogType={ogType}
+  ogImage={ogImage}
   sameAsUrls={externalSameAsUrls}
   breadcrumbs={breadcrumbs}
+  extraSchemas={extraSchemas}
 >
   {showReadingProgress && <ReadingProgressBar />}
   <EditorialMobileHeader

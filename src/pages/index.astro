@@ -19,14 +19,15 @@ const [categorizedIndex, siteSettings, contactChannels] = await Promise.all([
   profilePresenter.presentContactChannels(),
 ]);
 
-const pageTitle = siteSettings.brandName
-  ? `${siteSettings.brandName} — Projects`
-  : "Projects";
+const pageTitle =
+  "Adi Nugraha Putra (nuhptr) — Senior Product Designer & Software Engineer";
+const pageDescription =
+  "Portfolio of Adi Nugraha Putra (nuhptr): 33+ shipped projects across product design, design systems, brand identity, social decks, and Astro/React engineering.";
 ---
 
 <EditorialSplitShell
   title={pageTitle}
-  description={siteSettings.defaultDescription}
+  description={pageDescription}
   brandName={siteSettings.brandName}
   navigationColumns={siteSettings.navigationColumns}
   contactChannels={contactChannels}

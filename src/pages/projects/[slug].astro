@@ -9,6 +9,7 @@ import type { PortfolioProject } from "@models/portfolio/portfolio";
 import { createPortfolioPresenter } from "@presenters/portfolio/portfolio";
 import { createProfilePresenter } from "@presenters/profile/profile";
 import { presentUnifiedProjectDetail } from "@presenters/portfolio/project-detail";
+import { buildCreativeWorkSchema, normalizeCanonicalUrl } from "@presenters/shared/seo";
 import EditorialSplitShell from "@views/layouts/EditorialSplitShell.astro";
 import type { NextProjectLink } from "@views/components/portfolio/ProjectDetailFooter.astro";
 import UnifiedProjectDetailSection from "@views/sections/UnifiedProjectDetailSection.astro";
@@ -59,23 +60,36 @@ const presentation = presentUnifiedProjectDetail(project);
 const pageTitle = siteSettings.brandName
   ? `${presentation.title} — ${siteSettings.brandName}`
   : presentation.title;
+const siteOrigin =
+  Astro.site?.toString().replace(/\/$/, "") ?? "https://nuhptr.vercel.app";
+const canonicalUrl = normalizeCanonicalUrl(Astro.url.pathname, siteOrigin);
+const projectSchema = buildCreativeWorkSchema(
+  presentation.title,
+  presentation.summary,
+  presentation.coverImageUrl,
+  presentation.year,
+  canonicalUrl,
+  siteOrigin,
+);
 ---
 
 <EditorialSplitShell
   title={pageTitle}
   description={presentation.summary}
+  ogImage={presentation.coverImageUrl || undefined}
+  extraSchemas={[projectSchema]}
   brandName={siteSettings.brandName}
   navigationColumns={siteSettings.navigationColumns}
   contactChannels={contactChannels}
   activePath="/"
   eyebrowIndex={presentation.year}
   sidebarSummary={`${presentation.categoryLabel} · ${presentation.statusLabel}`}
-  displayTitle="work"
+  displayTitle="project"
   useCenterHeading
   showReadingProgress
   metaRows={presentation.metadataRows}
   breadcrumbs={[
-    { label: "Works", href: "/" },
+    { label: "Projects", href: "/" },
     ...(presentation.collectionSlug
       ? [
           {

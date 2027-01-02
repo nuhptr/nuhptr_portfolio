@@ -14,14 +14,14 @@ const [siteSettings, experiences, contactChannels] = await Promise.all([
   profilePresenter.presentExperiences(),
   profilePresenter.presentContactChannels(),
 ]);
-const pageTitle = siteSettings.brandName
-  ? `Experience — ${siteSettings.brandName}`
-  : "Experience";
+const pageTitle = "Experience — Adi Nugraha Putra | 7+ Years in Product Design & Systems";
+const pageDescription =
+  "Career history of Adi Nugraha Putra across Muamalat Bank, Big Browser Paris, Design Elite, Wings, Komo AI, Growbutter, Hyundai Australia, and Uxcel mentorship.";
 ---
 
 <EditorialSplitShell
   title={pageTitle}
-  description={siteSettings.defaultDescription}
+  description={pageDescription}
   brandName={siteSettings.brandName}
   navigationColumns={siteSettings.navigationColumns}
   contactChannels={contactChannels}

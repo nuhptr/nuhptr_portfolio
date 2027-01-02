@@ -23,12 +23,14 @@ const githubChannel = contactChannels.find((channel) =>
 const githubUsername =
   githubChannel?.href.split("github.com/")[1]?.replaceAll("/", "") || "nuhptr";
 const githubSummary = await fetchGitHubContributions(githubUsername);
-const pageTitle = siteSettings.brandName ? `About — ${siteSettings.brandName}` : "About";
+const pageTitle = "About Adi Nugraha Putra — Senior Product & UI/UX Designer in Jakarta";
+const pageDescription =
+  "Learn about Adi Nugraha Putra (nuhptr): 7+ years designing scalable fintech, AI, and marketplace products, design systems, and Astro/Next.js web apps from Jakarta.";
 ---
 
 <EditorialSplitShell
   title={pageTitle}
-  description={siteSettings.defaultDescription}
+  description={pageDescription}
   brandName={siteSettings.brandName}
   navigationColumns={siteSettings.navigationColumns}
   contactChannels={contactChannels}

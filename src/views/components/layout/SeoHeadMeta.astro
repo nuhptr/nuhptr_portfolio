@@ -4,6 +4,7 @@
  * (WebSite, Person with sameAs backlinks, and optional BreadcrumbList) for SEO.
  */
 import type { BreadcrumbTrailItem } from "@models/portfolio/editorial";
+import { normalizeCanonicalUrl } from "@presenters/shared/seo";
 
 /**
  * Presentation props for head SEO metadata and structured data tags.
@@ -15,6 +16,7 @@ interface SeoHeadMetaProperties {
   ogImage?: string;
   sameAsUrls?: readonly string[];
   breadcrumbs?: readonly BreadcrumbTrailItem[];
+  extraSchemas?: readonly Record<string, unknown>[];
 }
 
 const DEFAULT_SAME_AS_URLS = [
@@ -29,11 +31,12 @@ const {
   ogImage = "/openers/product-design.png",
   sameAsUrls = [],
   breadcrumbs = [],
+  extraSchemas = [],
 } = Astro.props as SeoHeadMetaProperties;
 
 const siteOrigin =
   Astro.site?.toString().replace(/\/$/, "") ?? "https://nuhptr.vercel.app";
-const canonicalUrl = new URL(Astro.url.pathname, `${siteOrigin}/`).toString();
+const canonicalUrl = normalizeCanonicalUrl(Astro.url.pathname, siteOrigin);
 const resolvedImageUrl = ogImage.startsWith("http")
   ? ogImage
   : new URL(ogImage, `${siteOrigin}/`).toString();
@@ -74,9 +77,13 @@ if (breadcrumbs.length > 0) {
       "@type": "ListItem",
       position: crumbIndex + 1,
       name: crumb.label,
-      item: crumb.href ? new URL(crumb.href, `${siteOrigin}/`).toString() : canonicalUrl,
+      item: crumb.href ? normalizeCanonicalUrl(crumb.href, siteOrigin) : canonicalUrl,
     })),
   });
+}
+
+for (const extraSchema of extraSchemas) {
+  structuredGraph.push(extraSchema);
 }
 
 const structuredDataJson = JSON.stringify({
@@ -97,6 +104,7 @@ const structuredDataJson = JSON.stringify({
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonicalUrl} />
 <meta property="og:image" content={resolvedImageUrl} />
+<meta property="og:image:alt" content={title} />
 <meta property="og:locale" content="en_US" />
 <meta property="og:locale:alternate" content="id_ID" />
 <meta name="twitter:card" content="summary_large_image" />

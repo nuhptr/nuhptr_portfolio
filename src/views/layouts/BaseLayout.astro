@@ -19,6 +19,7 @@ interface BaseLayoutProperties {
   ogImage?: string;
   sameAsUrls?: readonly string[];
   breadcrumbs?: readonly BreadcrumbTrailItem[];
+  extraSchemas?: readonly Record<string, unknown>[];
 }
 
 const {
@@ -28,6 +29,7 @@ const {
   ogImage,
   sameAsUrls = [],
   breadcrumbs = [],
+  extraSchemas = [],
 } = Astro.props as BaseLayoutProperties;
 ---
 
@@ -44,6 +46,7 @@ const {
       ogImage={ogImage}
       sameAsUrls={sameAsUrls}
       breadcrumbs={breadcrumbs}
+      extraSchemas={extraSchemas}
     />
     <script is:inline>
       try {

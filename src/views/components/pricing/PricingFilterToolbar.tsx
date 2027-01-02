@@ -18,16 +18,16 @@ const SEGMENT_OPTIONS: readonly { value: PricingSegment; label: string }[] = [
 ];
 
 const TRACK_CLASS =
-  "border-hairline/70 bg-row-hover inline-flex w-fit items-center rounded-full border p-1";
+  "border-hairline/80 bg-row-hover/40 inline-flex w-fit items-center border p-0.5";
 
 /**
- * Resolves segmented pill tab button classes matching active and inactive states.
+ * Resolves segmented tab button classes matching sharp formal Swiss editorial states.
  */
 function resolvePillTabClass(isSelected: boolean, horizontalPadding: string): string {
-  const baseClass = `cursor-pointer rounded-full border ${horizontalPadding} py-1.5 font-mono text-[11px] tracking-wider uppercase transition-colors`;
+  const baseClass = `cursor-pointer ${horizontalPadding} py-1.5 font-mono text-[11px] tracking-wider uppercase transition-colors`;
   return isSelected
-    ? `${baseClass} border-hairline/70 bg-canvas text-ink font-medium`
-    : `${baseClass} text-ink-muted hover:text-ink border-transparent`;
+    ? `${baseClass} bg-ink text-canvas font-medium`
+    : `${baseClass} text-ink-muted hover:text-ink`;
 }
 
 /**
