@@ -18,9 +18,25 @@ export interface ContactSubmissionResult {
 }
 
 const WEB3FORMS_API_URL = "https://api.web3forms.com/submit";
+const SUBMIT_COOLDOWN_MS = 15_000;
+const MAX_NAME_LENGTH = 120;
+const MAX_MESSAGE_LENGTH = 4000;
+
+let lastSubmissionTimestamp = 0;
 
 /**
- * Submits a contact inquiry to Web3Forms or Formspree using Varlock-configured public keys.
+ * Validates that an outbound webhook endpoint uses HTTPS before dispatching payloads.
+ */
+function isTrustedHttpsEndpoint(endpointUrl: string): boolean {
+  try {
+    return new URL(endpointUrl).protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Submits a contact inquiry to Web3Forms or Formspree with input bounds and cooldown guard.
  */
 export async function submitContactInquiry(
   payload: ContactSubmissionPayload,
@@ -29,38 +45,52 @@ export async function submitContactInquiry(
     return { succeeded: true };
   }
 
+  const nowTimestamp = Date.now();
+  if (nowTimestamp - lastSubmissionTimestamp < SUBMIT_COOLDOWN_MS) {
+    return {
+      succeeded: false,
+      errorMessage: "Please wait a moment before sending another message.",
+    };
+  }
+
+  const normalizedName = payload.senderName.trim().slice(0, MAX_NAME_LENGTH);
+  const normalizedEmail = payload.senderEmail.trim().slice(0, 254);
+  const normalizedTopic = payload.selectedTopic.trim().slice(0, 100);
+  const normalizedMessage = payload.messageText.trim().slice(0, MAX_MESSAGE_LENGTH);
+
   const web3FormsKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY?.trim();
   const formspreeEndpoint = import.meta.env.PUBLIC_FORMSPREE_ENDPOINT?.trim();
-
-  const subjectLine = `[${payload.selectedTopic}] Portfolio Inquiry from ${payload.senderName}`;
+  const subjectLine = `[${normalizedTopic}] Portfolio Inquiry from ${normalizedName}`;
 
   if (web3FormsKey) {
+    lastSubmissionTimestamp = nowTimestamp;
     return postJsonPayload(WEB3FORMS_API_URL, {
       access_key: web3FormsKey,
       subject: subjectLine,
-      from_name: payload.senderName,
-      name: payload.senderName,
-      email: payload.senderEmail,
-      topic: payload.selectedTopic,
-      message: payload.messageText,
+      from_name: normalizedName,
+      name: normalizedName,
+      email: normalizedEmail,
+      topic: normalizedTopic,
+      message: normalizedMessage,
       botcheck: "",
     });
   }
 
-  if (formspreeEndpoint) {
+  if (formspreeEndpoint && isTrustedHttpsEndpoint(formspreeEndpoint)) {
+    lastSubmissionTimestamp = nowTimestamp;
     return postJsonPayload(formspreeEndpoint, {
-      name: payload.senderName,
-      email: payload.senderEmail,
+      name: normalizedName,
+      email: normalizedEmail,
       _subject: subjectLine,
-      topic: payload.selectedTopic,
-      message: payload.messageText,
+      topic: normalizedTopic,
+      message: normalizedMessage,
     });
   }
 
   return {
     succeeded: false,
     errorMessage:
-      "Form delivery is not configured yet. Set PUBLIC_WEB3FORMS_ACCESS_KEY or PUBLIC_FORMSPREE_ENDPOINT in .env.",
+      "Direct form delivery is temporarily unavailable. Please reach out via email directly.",
   };
 }
 

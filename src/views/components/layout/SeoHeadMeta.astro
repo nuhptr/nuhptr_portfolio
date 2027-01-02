@@ -82,7 +82,10 @@ if (breadcrumbs.length > 0) {
 const structuredDataJson = JSON.stringify({
   "@context": "https://schema.org",
   "@graph": structuredGraph,
-});
+})
+  .replace(/</g, "\\u003c")
+  .replace(/>/g, "\\u003e")
+  .replace(/&/g, "\\u0026");
 ---
 
 <link rel="canonical" href={canonicalUrl} />

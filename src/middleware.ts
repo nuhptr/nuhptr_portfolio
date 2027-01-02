@@ -38,6 +38,10 @@ export const onRequest = defineMiddleware(async (requestContext, nextHandler) =>
   response.headers.set("X-Frame-Options", "DENY");
   response.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
   response.headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+  response.headers.set(
+    "Content-Security-Policy",
+    "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://cdn.sanity.io; font-src 'self' data:; connect-src 'self' https://api.web3forms.com https://formspree.io https://*.api.sanity.io https://*.apicdn.sanity.io; frame-ancestors 'none'; base-uri 'self'; object-src 'none'",
+  );
 
   return response;
 });
