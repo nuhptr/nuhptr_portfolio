@@ -17,8 +17,21 @@ const SEGMENT_OPTIONS: readonly { value: PricingSegment; label: string }[] = [
   { value: "umkm", label: "UMKM / Growing" },
 ];
 
+const TRACK_CLASS =
+  "border-hairline/70 bg-row-hover inline-flex w-fit items-center rounded-full border p-1";
+
 /**
- * Renders the minimalist client-segment toggle alongside the IDR / USD currency selector.
+ * Resolves segmented pill tab button classes matching active and inactive states.
+ */
+function resolvePillTabClass(isSelected: boolean, horizontalPadding: string): string {
+  const baseClass = `cursor-pointer rounded-full border ${horizontalPadding} py-1.5 font-mono text-[11px] tracking-wider uppercase transition-colors`;
+  return isSelected
+    ? `${baseClass} border-hairline/70 bg-canvas text-ink font-medium`
+    : `${baseClass} text-ink-muted hover:text-ink border-transparent`;
+}
+
+/**
+ * Renders segmented pill tab controls for client segment and IDR / USD currency selection.
  */
 export function PricingFilterToolbar({
   selectedSegment,
@@ -28,24 +41,17 @@ export function PricingFilterToolbar({
 }: PricingFilterToolbarProperties) {
   return (
     <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center sm:gap-4">
-      <div
-        role="radiogroup"
-        aria-label="Client segment"
-        className="flex flex-wrap items-center gap-4 font-mono text-[11px] tracking-wider uppercase"
-      >
+      <div role="tablist" aria-label="Client segment" className={TRACK_CLASS}>
         {SEGMENT_OPTIONS.map((segmentOption) => {
           const isSelected = selectedSegment === segmentOption.value;
-          const buttonClass = isSelected
-            ? "cursor-pointer font-medium text-ink uppercase underline underline-offset-4"
-            : "cursor-pointer text-ink-muted uppercase transition-colors hover:text-ink";
           return (
             <button
               key={segmentOption.value}
               type="button"
-              role="radio"
-              aria-checked={isSelected}
+              role="tab"
+              aria-selected={isSelected}
               onClick={() => onSelectSegment(segmentOption.value)}
-              className={buttonClass}
+              className={resolvePillTabClass(isSelected, "px-3.5")}
             >
               {segmentOption.label}
             </button>
@@ -53,24 +59,17 @@ export function PricingFilterToolbar({
         })}
       </div>
 
-      <div
-        role="radiogroup"
-        aria-label="Display currency"
-        className="flex items-center gap-3 font-mono text-[11px] uppercase"
-      >
+      <div role="tablist" aria-label="Display currency" className={TRACK_CLASS}>
         {CURRENCY_OPTIONS.map((currencyOption) => {
           const isSelected = selectedCurrency === currencyOption;
-          const buttonClass = isSelected
-            ? "cursor-pointer font-medium text-ink uppercase underline underline-offset-4"
-            : "cursor-pointer text-ink-muted uppercase transition-colors hover:text-ink";
           return (
             <button
               key={currencyOption}
               type="button"
-              role="radio"
-              aria-checked={isSelected}
+              role="tab"
+              aria-selected={isSelected}
               onClick={() => onSelectCurrency(currencyOption)}
-              className={buttonClass}
+              className={resolvePillTabClass(isSelected, "px-3")}
             >
               {currencyOption}
             </button>
