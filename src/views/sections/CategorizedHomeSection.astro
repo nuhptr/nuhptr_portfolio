@@ -1,10 +1,11 @@
 ---
 /**
- * Renders the categorized portfolio index with a quick anchor strip, architectural
- * Figma category openers, and clean editorial project ledger rows.
+ * Renders the categorized portfolio index with a minimalist Search + Filter icon
+ * toolbar, architectural Figma category openers, and arrow-free editorial rows.
  */
 import type { ProjectCategoryGroup } from "@models/editorial.model";
 import CategoryOpener from "@views/components/CategoryOpener.astro";
+import { WorksFilterToolbar } from "@views/components/WorksFilterToolbar";
 
 /**
  * Presentation props for the categorized home index section.
@@ -15,31 +16,28 @@ interface CategorizedHomeSectionProperties {
 }
 
 const { categories, totalProjects } = Astro.props as CategorizedHomeSectionProperties;
+const filterOptions = categories.map((categoryGroup) => ({
+  slug: categoryGroup.slug,
+  title: categoryGroup.title,
+  count: categoryGroup.projects.length,
+}));
 ---
 
 <section aria-label="Categorized works index">
-  <nav
-    aria-label="Work categories"
-    class="flex flex-wrap items-center justify-between gap-4 border-b border-hairline pb-10"
-  >
-    <div class="flex flex-wrap gap-2.5">
-      {categories.map((categoryGroup) => (
-        <a
-          href={`#${categoryGroup.slug}`}
-          class="border border-hairline/80 px-3.5 py-1.5 font-mono text-[11px] tracking-wider text-ink-muted uppercase transition-colors hover:border-ink hover:text-ink"
-        >
-          {categoryGroup.partLabel} · {categoryGroup.title}
-        </a>
-      ))}
-    </div>
-    <span class="font-mono text-[11px] tracking-wider text-ink-subtle uppercase">
-      {totalProjects} works
-    </span>
-  </nav>
+  <WorksFilterToolbar
+    client:idle
+    categories={filterOptions}
+    totalProjects={totalProjects}
+  />
+
+  <p data-works-empty hidden class="py-16 text-sm text-ink-muted">
+    No works match your current search or filter.
+  </p>
 
   {categories.map((categoryGroup) => (
     <section
       id={categoryGroup.slug}
+      data-category-section={categoryGroup.slug}
       class="border-b border-hairline py-16 first:pt-12 last:border-b-0"
     >
       <CategoryOpener
@@ -57,27 +55,40 @@ const { categories, totalProjects } = Astro.props as CategorizedHomeSectionPrope
 
       {categoryGroup.projects.length > 0 ? (
         <ul class="mt-10 divide-y divide-hairline/70">
-          {categoryGroup.projects.map((project) => (
-            <li>
-              <a
-                href={`/projects/${project.slug}`}
-                class="group -mx-3 flex items-baseline justify-between gap-6 px-3 py-5 transition-colors hover:bg-row-hover/60"
-              >
-                <div class="min-w-0">
-                  <h2 class="text-sm font-medium text-ink transition-opacity group-hover:opacity-75">
-                    {project.title}
-                  </h2>
-                  <p class="mt-1 text-xs text-ink-muted">
-                    {project.role || project.category}
-                    {project.clientLocation ? ` · ${project.clientLocation}` : ""}
-                  </p>
-                </div>
-                <span class="shrink-0 font-mono text-xs text-ink-muted">
-                  {project.year}
-                </span>
-              </a>
-            </li>
-          ))}
+          {categoryGroup.projects.map((project) => {
+            const searchableText = [
+              project.title,
+              project.role,
+              project.category,
+              project.clientLocation,
+              project.year,
+            ]
+              .filter(Boolean)
+              .join(" ")
+              .toLowerCase();
+
+            return (
+              <li data-project-item data-search-text={searchableText}>
+                <a
+                  href={`/projects/${project.slug}`}
+                  class="group -mx-3 flex items-baseline justify-between gap-6 px-3 py-5 transition-colors hover:bg-row-hover/60"
+                >
+                  <div class="min-w-0">
+                    <h2 class="text-sm font-medium text-ink transition-opacity group-hover:opacity-75">
+                      {project.title}
+                    </h2>
+                    <p class="mt-1 text-xs text-ink-muted">
+                      {project.role || project.category}
+                      {project.clientLocation ? ` · ${project.clientLocation}` : ""}
+                    </p>
+                  </div>
+                  <span class="shrink-0 font-mono text-xs text-ink-muted">
+                    {project.year}
+                  </span>
+                </a>
+              </li>
+            );
+          })}
         </ul>
       ) : (
         <p class="mt-8 text-xs text-ink-muted">
