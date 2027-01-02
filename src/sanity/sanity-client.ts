@@ -11,6 +11,7 @@ export function createSanityClient(): SanityClient {
     projectId: configuration.projectId,
     dataset: configuration.dataset,
     apiVersion: configuration.apiVersion,
+    perspective: "published",
     useCdn: !import.meta.env.DEV && !configuration.readToken,
     token: configuration.readToken,
   });
