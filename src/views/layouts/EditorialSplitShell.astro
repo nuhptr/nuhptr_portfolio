@@ -63,9 +63,18 @@ const displayTitleClass =
       <div class="space-y-8">
         <a
           href="/"
-          class="inline-block text-xs font-bold tracking-tight text-ink uppercase"
+          aria-label={resolvedBrandName}
+          class="inline-flex items-center transition-opacity hover:opacity-70"
         >
-          {resolvedBrandName}
+          <img
+            src="/logo.png"
+            alt={resolvedBrandName}
+            width="568"
+            height="402"
+            loading="eager"
+            decoding="sync"
+            class="h-5 w-auto"
+          />
         </a>
         {(eyebrowIndex || sidebarSummary) && (
           <div class="max-w-52 space-y-1.5">
