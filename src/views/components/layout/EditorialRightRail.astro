@@ -44,8 +44,10 @@ const { navigationColumns, contactChannels, activePath } =
     ))}
   </nav>
 
-  <div class="space-y-7">
-    <SitePreferencesToggle client:idle />
+  <div class="space-y-6">
+    <div>
+      <SitePreferencesToggle client:idle />
+    </div>
     <ul class="grid w-full grid-cols-2 gap-x-8 gap-y-2.5 text-[11px] text-ink-muted">
       {contactChannels.map((channel) => (
         <li>

@@ -104,7 +104,7 @@ export function WorksFilterToolbar({
           {isMenuOpen && (
             <div
               role="menu"
-              className="border-hairline bg-canvas absolute right-0 z-30 mt-2 w-60 border py-1.5 shadow-sm"
+              className="border-hairline bg-canvas absolute right-0 z-30 mt-2 w-60 border py-1.5"
             >
               <button
                 type="button"
