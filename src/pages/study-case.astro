@@ -3,10 +3,10 @@
  * Composes the Study Case index route inside the 3-column editorial split shell
  * from StudyCasePresenter and ProfilePresenter.
  */
-import { SanityProfileRepository } from "@data/sanity-profile.repository";
-import { SanityStudyCaseRepository } from "@data/sanity-study-case.repository";
-import { createProfilePresenter } from "@presenters/profile.presenter";
-import { createStudyCasePresenter } from "@presenters/study-case.presenter";
+import { SanityProfileRepository } from "@data/profile/repository";
+import { SanityStudyCaseRepository } from "@data/study-case/repository";
+import { createProfilePresenter } from "@presenters/profile/profile";
+import { createStudyCasePresenter } from "@presenters/study-case/study-case";
 import EditorialSplitShell from "@views/layouts/EditorialSplitShell.astro";
 import StudyCaseSection from "@views/sections/StudyCaseSection.astro";
 

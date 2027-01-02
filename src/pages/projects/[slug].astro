@@ -3,12 +3,12 @@
  * Composes static project detail routes using the unified editorial presentation
  * contract inside the 3-column Swiss/Italian split shell.
  */
-import { SanityProfileRepository } from "@data/sanity-profile.repository";
-import { SanityPortfolioRepository } from "@data/sanity-project.repository";
-import type { PortfolioProject } from "@models/portfolio.model";
-import { createPortfolioPresenter } from "@presenters/portfolio.presenter";
-import { createProfilePresenter } from "@presenters/profile.presenter";
-import { presentUnifiedProjectDetail } from "@presenters/project-detail.presenter";
+import { SanityProfileRepository } from "@data/profile/repository";
+import { SanityPortfolioRepository } from "@data/portfolio/repository";
+import type { PortfolioProject } from "@models/portfolio/portfolio";
+import { createPortfolioPresenter } from "@presenters/portfolio/portfolio";
+import { createProfilePresenter } from "@presenters/profile/profile";
+import { presentUnifiedProjectDetail } from "@presenters/portfolio/project-detail";
 import EditorialSplitShell from "@views/layouts/EditorialSplitShell.astro";
 import UnifiedProjectDetailSection from "@views/sections/UnifiedProjectDetailSection.astro";
 

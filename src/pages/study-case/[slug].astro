@@ -3,12 +3,12 @@
  * Composes individual standalone study case detail routes inside the 3-column
  * editorial split shell.
  */
-import { SanityProfileRepository } from "@data/sanity-profile.repository";
-import { SanityStudyCaseRepository } from "@data/sanity-study-case.repository";
-import type { ProjectMetadataRow } from "@models/editorial.model";
-import type { StudyCase } from "@models/study-case.model";
-import { createProfilePresenter } from "@presenters/profile.presenter";
-import { createStudyCasePresenter } from "@presenters/study-case.presenter";
+import { SanityProfileRepository } from "@data/profile/repository";
+import { SanityStudyCaseRepository } from "@data/study-case/repository";
+import type { ProjectMetadataRow } from "@models/portfolio/editorial";
+import type { StudyCase } from "@models/study-case/study-case";
+import { createProfilePresenter } from "@presenters/profile/profile";
+import { createStudyCasePresenter } from "@presenters/study-case/study-case";
 import EditorialSplitShell from "@views/layouts/EditorialSplitShell.astro";
 import StudyCaseDetailSection from "@views/sections/StudyCaseDetailSection.astro";
 

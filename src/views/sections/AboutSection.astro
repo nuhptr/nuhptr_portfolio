@@ -3,10 +3,10 @@
  * Center-column editorial narrative for the About route featuring lead thesis,
  * biography, grayscale portrait, credentials, and GitHub activity.
  */
-import type { GitHubContributionSummary } from "@models/github-contribution.model";
-import type { AboutProfile } from "@models/profile.model";
-import AboutCredentialsBlock from "@views/components/AboutCredentialsBlock.astro";
-import GitHubContributionWidget from "@views/components/GitHubContributionWidget.astro";
+import type { GitHubContributionSummary } from "@models/profile/github-contribution";
+import type { AboutProfile } from "@models/profile/profile";
+import AboutCredentialsBlock from "@views/components/about/AboutCredentialsBlock.astro";
+import GitHubContributionWidget from "@views/components/about/GitHubContributionWidget.astro";
 
 /**
  * Presentation props for the redesigned editorial About section.

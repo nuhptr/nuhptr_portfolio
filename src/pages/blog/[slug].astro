@@ -3,11 +3,11 @@
  * Composes individual blog article detail routes inside the three-column editorial shell,
  * placing the sticky "In This Briefing" outline in the left sidebar.
  */
-import { SanityBlogRepository } from "@data/sanity-blog.repository";
-import { SanityProfileRepository } from "@data/sanity-profile.repository";
-import type { BlogPost } from "@models/blog.model";
-import { createBlogPresenter } from "@presenters/blog.presenter";
-import { createProfilePresenter } from "@presenters/profile.presenter";
+import { SanityBlogRepository } from "@data/blog/repository";
+import { SanityProfileRepository } from "@data/profile/repository";
+import type { BlogPost } from "@models/blog/blog";
+import { createBlogPresenter } from "@presenters/blog/blog";
+import { createProfilePresenter } from "@presenters/profile/profile";
 import EditorialSplitShell from "@views/layouts/EditorialSplitShell.astro";
 import BlogDetailBody from "@views/sections/BlogDetailBody.astro";
 import BlogDetailHeader from "@views/sections/BlogDetailHeader.astro";

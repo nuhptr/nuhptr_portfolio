@@ -3,10 +3,10 @@
  * Composes the Freelance Pricing route inside the 3-column editorial split shell
  * with currency-synced packages, add-ons, workflow steps, and FAQs.
  */
-import { SanityProfileRepository } from "@data/sanity-profile.repository";
-import { SanityPricingRepository } from "@data/sanity-pricing.repository";
-import { createPricingPresenter } from "@presenters/pricing.presenter";
-import { createProfilePresenter } from "@presenters/profile.presenter";
+import { SanityProfileRepository } from "@data/profile/repository";
+import { SanityPricingRepository } from "@data/pricing/repository";
+import { createPricingPresenter } from "@presenters/pricing/pricing";
+import { createProfilePresenter } from "@presenters/profile/profile";
 import EditorialSplitShell from "@views/layouts/EditorialSplitShell.astro";
 import PricingSection from "@views/sections/PricingSection.astro";
 

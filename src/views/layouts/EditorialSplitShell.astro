@@ -3,11 +3,14 @@
  * Three-column Swiss/Italian editorial shell with sticky left identity/display title,
  * scrollable center narrative column, and sticky right navigation and contact links.
  */
-import type { BreadcrumbTrailItem, ProjectMetadataRow } from "@models/editorial.model";
-import type { NavigationColumn } from "@models/portfolio.model";
-import type { ContactChannel } from "@models/profile.model";
-import EditorialMobileHeader from "@views/components/EditorialMobileHeader.astro";
-import EditorialRightRail from "@views/components/EditorialRightRail.astro";
+import type {
+  BreadcrumbTrailItem,
+  ProjectMetadataRow,
+} from "@models/portfolio/editorial";
+import type { NavigationColumn } from "@models/portfolio/portfolio";
+import type { ContactChannel } from "@models/profile/profile";
+import EditorialMobileHeader from "@views/components/layout/EditorialMobileHeader.astro";
+import EditorialRightRail from "@views/components/layout/EditorialRightRail.astro";
 import BaseLayout from "@views/layouts/BaseLayout.astro";
 
 /**

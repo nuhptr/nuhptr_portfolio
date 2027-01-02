@@ -1,12 +1,12 @@
-import { aboutProfileSchema } from "./about-profile.schema";
-import { blogPostSchema } from "./blog-post.schema";
-import { collectionSchema } from "./collection.schema";
-import { contactChannelSchema } from "./contact-channel.schema";
-import { experienceSchema } from "./experience.schema";
-import { freelancePricingSchema } from "./freelance-pricing.schema";
-import { projectSchema } from "./project.schema";
-import { siteSettingsSchema } from "./site-settings.schema";
-import { studyCaseSchema } from "./study-case.schema";
+import { aboutProfileSchema } from "./profile/about-profile";
+import { blogPostSchema } from "./blog/blog-post";
+import { collectionSchema } from "./portfolio/collection";
+import { contactChannelSchema } from "./profile/contact-channel";
+import { experienceSchema } from "./profile/experience";
+import { freelancePricingSchema } from "./pricing/pricing";
+import { projectSchema } from "./portfolio/project";
+import { siteSettingsSchema } from "./profile/site-settings";
+import { studyCaseSchema } from "./study-case/study-case";
 
 /**
  * Aggregates all Sanity document schemas registered in the embedded Studio.
