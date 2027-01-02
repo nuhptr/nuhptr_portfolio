@@ -8,9 +8,9 @@ export const RESUME_FALLBACK_ABOUT: AboutProfile = {
   headline:
     "Senior Product & UI/UX Designer based in Jakarta, focused on crafting scalable design systems and digital products.",
   location: "Jakarta, Indonesia",
-  experienceYears: "6+ Years",
+  experienceYears: "7+ Years",
   bioParagraphs: [
-    "Product Designer and UI/UX Specialist with 6+ years of experience delivering high-impact digital products across fintech, AI platforms, and multi-sided marketplaces.",
+    "Product Designer and UI/UX Specialist with 7+ years of experience delivering high-impact digital products across fintech, AI platforms, and multi-sided marketplaces.",
     "Focused on reducing user drop-off rates, architecting scalable multi-brand design systems, and streamlining product-to-engineering handoffs for distributed global teams.",
     "Committed to editorial clarity, measurable business outcomes, and mentoring the next generation of designers across international design communities.",
   ],
