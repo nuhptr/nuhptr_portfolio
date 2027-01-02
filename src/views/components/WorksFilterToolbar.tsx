@@ -59,7 +59,9 @@ export function WorksFilterToolbar({
       <label className="text-ink-muted focus-within:text-ink flex flex-1 items-center gap-2.5">
         <Search className="size-4 shrink-0" aria-hidden="true" />
         <input
-          type="search"
+          type="text"
+          inputMode="search"
+          role="searchbox"
           value={searchQuery}
           onChange={(changeEvent) => updateFilter(changeEvent.target.value, selectedSlug)}
           placeholder="Search works..."
