@@ -43,7 +43,7 @@ export function ContactRequestForm({ recipientEmail }: ContactRequestFormPropert
     setMessageText((currentMessage) =>
       currentMessage.length > 0
         ? currentMessage
-        : `Hi Adi, I'd like to discuss the "${planName}" package.\n\nTimeline & product goals:\n`,
+        : `Hi Adi, I'd like to discuss the "${planName}" package.\nTimeline & product goals: `,
     );
   }, []);
 

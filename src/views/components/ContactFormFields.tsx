@@ -93,11 +93,11 @@ export function ContactFormFields({
         </span>
         <textarea
           required
-          rows={4}
+          rows={3}
           value={messageText}
           onChange={(changeEvent) => onChangeMessage(changeEvent.target.value)}
           placeholder="Share timeline, scope, or goals..."
-          className={`${FIELD_CLASS} resize-none`}
+          className={`${FIELD_CLASS} resize-none leading-snug`}
         />
       </label>
     </>
