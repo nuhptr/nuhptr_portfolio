@@ -47,11 +47,10 @@ const {
     <p class="max-w-xl text-xl leading-[1.25] font-medium tracking-section-heading text-ink sm:text-2xl">
       {headline}
     </p>
-    {subtext && <p class="font-mono text-xs text-ink-muted uppercase">{subtext}</p>}
-    {trustBadges.length > 0 && (
-      <p class="flex items-center gap-2 font-mono text-[10px] tracking-wider text-ink-muted uppercase">
+    {(subtext || trustBadges.length > 0) && (
+      <p class="flex items-center gap-2 font-mono text-[11px] tracking-wider text-ink-muted uppercase">
         <span aria-hidden="true" class="size-1.5 shrink-0 rounded-full bg-accent"></span>
-        <span>{trustBadges.join(" · ")}</span>
+        <span>{[subtext, ...trustBadges].filter(Boolean).join(" · ")}</span>
       </p>
     )}
     <ClientLogoMarquee logos={trustedLogos} />

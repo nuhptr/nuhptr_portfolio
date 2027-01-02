@@ -30,9 +30,9 @@ export function PricingTierCard({ tier, currency }: PricingTierCardProperties) {
     <li className="py-6 first:pt-5">
       <div className="space-y-2">
         {badgeText && (
-          <p className="text-accent font-mono text-[10px] font-medium tracking-wider uppercase">
+          <span className="border-accent/25 bg-accent/5 text-accent inline-block border px-2 py-0.5 font-mono text-[10px] tracking-wider uppercase">
             {badgeText}
-          </p>
+          </span>
         )}
         <div className="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline sm:gap-4">
           <h3 className="text-ink min-w-0 text-base font-medium tracking-tight sm:text-lg">

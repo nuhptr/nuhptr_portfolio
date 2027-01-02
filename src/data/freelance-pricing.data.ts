@@ -12,7 +12,7 @@ import { FREELANCE_PRICING_TIERS } from "./freelance-pricing-tiers.data";
 export const FREELANCE_PRICING_DATA: FreelancePricingPageData = {
   headline:
     "Transparent freelance rates built for founders shipping high-trust digital products.",
-  subtext: "FIXED-SCOPE SPRINTS OR EMBEDDED RETAINER · 100% IP TRANSFER",
+  subtext: "Fixed-Scope or Retainer · 100% IP",
   availabilityNote:
     "All prices can be invoiced in IDR or USD. 50% upfront to reserve your sprint slot, 50% upon final handoff.",
   trustedTeams: ["Muamalat Bank", "Wings", "Komo AI", "Big Browser", "WISE Qatar"],
@@ -25,7 +25,7 @@ export const FREELANCE_PRICING_DATA: FreelancePricingPageData = {
     { name: "Big Browser" },
     { name: "WISE Qatar" },
   ],
-  trustBadges: ["6+ Years Experience", "NDA-Ready", "2 Slots Open · Q2"],
+  trustBadges: ["6+ Years", "NDA-Ready", "2 Slots Open · Q2"],
   tiers: FREELANCE_PRICING_TIERS,
   addons: FREELANCE_PRICING_ADDONS,
   processSteps: FREELANCE_PRICING_PROCESS_STEPS,
