@@ -4,6 +4,7 @@ import { SanityPortfolioRepository } from "@data/portfolio/repository";
 import { SanityStudyCaseRepository } from "@data/study-case/repository";
 import { createBlogPresenter } from "@presenters/blog/blog";
 import { createPortfolioPresenter } from "@presenters/portfolio/portfolio";
+import { normalizeCanonicalUrl } from "@presenters/shared/seo";
 import { createStudyCasePresenter } from "@presenters/study-case/study-case";
 
 const STATIC_PUBLIC_PATHS = [
@@ -44,7 +45,7 @@ export const GET: APIRoute = async ({ site }) => {
 
   const urlEntries = allUniquePaths
     .map((routePath) => {
-      const fullUrl = new URL(routePath, `${siteOrigin}/`).toString();
+      const fullUrl = normalizeCanonicalUrl(routePath, siteOrigin);
       const priority =
         routePath === "/" ? "1.0" : routePath.split("/").length === 2 ? "0.8" : "0.7";
       return `  <url>\n    <loc>${fullUrl}</loc>\n    <lastmod>${lastModifiedDate}</lastmod>\n    <priority>${priority}</priority>\n  </url>`;

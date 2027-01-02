@@ -8,6 +8,7 @@ import { SanityProfileRepository } from "@data/profile/repository";
 import type { BlogPost } from "@models/blog/blog";
 import { createBlogPresenter } from "@presenters/blog/blog";
 import { createProfilePresenter } from "@presenters/profile/profile";
+import { buildBlogPostingSchema, normalizeCanonicalUrl } from "@presenters/shared/seo";
 import EditorialSplitShell from "@views/layouts/EditorialSplitShell.astro";
 import BlogDetailBody from "@views/sections/BlogDetailBody.astro";
 import BlogDetailHeader from "@views/sections/BlogDetailHeader.astro";
@@ -56,11 +57,18 @@ const sectionHeadings = post.body
     return { label, anchor };
   })
   .filter((heading) => heading.label.length > 0);
+const siteOrigin =
+  Astro.site?.toString().replace(/\/$/, "") ?? "https://nuhptr.vercel.app";
+const canonicalUrl = normalizeCanonicalUrl(Astro.url.pathname, siteOrigin);
+const articleSchema = buildBlogPostingSchema(post, canonicalUrl, siteOrigin);
 ---
 
 <EditorialSplitShell
   title={pageTitle}
   description={post.excerpt}
+  ogType="article"
+  ogImage={post.coverImageUrl || undefined}
+  extraSchemas={[articleSchema]}
   brandName={siteSettings.brandName}
   navigationColumns={siteSettings.navigationColumns}
   contactChannels={contactChannels}

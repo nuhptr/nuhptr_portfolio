@@ -15,16 +15,16 @@ const [siteSettings, contactChannels] = await Promise.all([
   profilePresenter.presentContactChannels(),
 ]);
 
-const pageTitle = siteSettings.brandName
-  ? `Contact — ${siteSettings.brandName}`
-  : "Contact";
+const pageTitle = "Hire Adi Nugraha Putra — Product Design, Design Systems & Astro";
+const pageDescription =
+  "Start a project brief or reach Adi Nugraha Putra directly via Email, WhatsApp, LinkedIn, or GitHub. Based in Jakarta (WIB / UTC+7), responding within 24 hours.";
 const sidebarSummary =
   "Direct channels & project inquiry for freelance or full-time roles.";
 ---
 
 <EditorialSplitShell
   title={pageTitle}
-  description={siteSettings.defaultDescription}
+  description={pageDescription}
   brandName={siteSettings.brandName}
   navigationColumns={siteSettings.navigationColumns}
   contactChannels={contactChannels}

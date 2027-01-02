@@ -17,12 +17,14 @@ const [siteSettings, posts, contactChannels] = await Promise.all([
   blogPresenter.presentPosts(),
   profilePresenter.presentContactChannels(),
 ]);
-const pageTitle = siteSettings.brandName ? `Blog — ${siteSettings.brandName}` : "Blog";
+const pageTitle = "Product Design, Design Systems & Astro Engineering Blog — nuhptr";
+const pageDescription =
+  "Editorial essays by Adi Nugraha Putra on scaling multi-brand design systems, reducing fintech onboarding drop-off, and architecting clean Astro + Sanity portfolios.";
 ---
 
 <EditorialSplitShell
   title={pageTitle}
-  description={siteSettings.defaultDescription}
+  description={pageDescription}
   brandName={siteSettings.brandName}
   navigationColumns={siteSettings.navigationColumns}
   contactChannels={contactChannels}

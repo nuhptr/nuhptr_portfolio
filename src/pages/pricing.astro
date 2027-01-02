@@ -7,6 +7,7 @@ import { SanityProfileRepository } from "@data/profile/repository";
 import { SanityPricingRepository } from "@data/pricing/repository";
 import { createPricingPresenter } from "@presenters/pricing/pricing";
 import { createProfilePresenter } from "@presenters/profile/profile";
+import { buildFaqPageSchema } from "@presenters/shared/seo";
 import EditorialSplitShell from "@views/layouts/EditorialSplitShell.astro";
 import PricingSection from "@views/sections/PricingSection.astro";
 
@@ -30,16 +31,19 @@ const tiersWithInquiryLinks = pricingPage.tiers.map((tierItem) => ({
 }));
 const mentorshipHref = pricingPresenter.buildBriefHref(pricingPage.mentorship.title);
 
-const pageTitle = siteSettings.brandName
-  ? `Pricing — ${siteSettings.brandName}`
-  : "Pricing";
+const pageTitle =
+  "Freelance Product & UI/UX Design Pricing (IDR / USD) — Adi Nugraha Putra";
+const pageDescription =
+  "Transparent freelance rates for Startup, Enterprise, and UMKM: UX audits, product design systems, brand identity, Astro builds, and 1-on-1 mentorship in IDR or USD.";
+const faqSchema = buildFaqPageSchema(pricingPage.faqs);
 const sidebarSummary =
   "Transparent fixed-scope sprints & monthly product design retainers.";
 ---
 
 <EditorialSplitShell
   title={pageTitle}
-  description={siteSettings.defaultDescription}
+  description={pageDescription}
+  extraSchemas={[faqSchema]}
   brandName={siteSettings.brandName}
   navigationColumns={siteSettings.navigationColumns}
   contactChannels={contactChannels}
