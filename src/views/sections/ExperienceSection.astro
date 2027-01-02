@@ -66,4 +66,24 @@ const { experiences, subtitle } = Astro.props as ExperienceSectionProperties;
       .
     </p>
   )}
+
+  <footer class="space-y-4 border-t border-hairline pt-6">
+    <p class="text-sm leading-relaxed text-ink-muted">
+      Looking for a senior product designer or design system partner?
+    </p>
+    <div class="flex flex-wrap items-center gap-4">
+      <a
+        href="/pricing"
+        class="inline-flex items-center border border-accent bg-accent px-4 py-2 font-mono text-[11px] font-medium tracking-wider text-white uppercase transition-colors hover:border-accent-hover hover:bg-accent-hover"
+      >
+        View Pricing
+      </a>
+      <a
+        href="/contact"
+        class="inline-flex items-center font-mono text-[11px] font-medium tracking-wider text-ink-muted uppercase underline decoration-hairline underline-offset-4 transition-colors hover:text-ink hover:decoration-ink"
+      >
+        Start a Brief
+      </a>
+    </div>
+  </footer>
 </section>

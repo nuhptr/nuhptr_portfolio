@@ -4,11 +4,17 @@
 export type PricingCurrency = "IDR" | "USD";
 
 /**
+ * Supported client segments for filtering freelance engagement packages.
+ */
+export type PricingSegment = "enterprise" | "umkm";
+
+/**
  * Represents a structured freelance engagement package displayed on the pricing page.
  */
 export interface PricingEngagementTier {
   readonly identifier: string;
   readonly indexLabel: string;
+  readonly segment?: PricingSegment;
   readonly name: string;
   readonly tagline: string;
   readonly cadence: string;
@@ -63,6 +69,18 @@ export interface ClientLogoItem {
 }
 
 /**
+ * Represents an affordable 1-on-1 mentorship, portfolio review, or UX critique session offer.
+ */
+export interface PricingMentorshipOffer {
+  readonly title: string;
+  readonly tagline: string;
+  readonly priceIdr: string;
+  readonly priceUsd: string;
+  readonly duration: string;
+  readonly ctaLabel: string;
+}
+
+/**
  * Aggregates all structured content required to render the Freelance Pricing page.
  */
 export interface FreelancePricingPageData {
@@ -74,6 +92,7 @@ export interface FreelancePricingPageData {
   readonly trustBadges: readonly string[];
   readonly tiers: readonly PricingEngagementTier[];
   readonly addons: readonly PricingAddonService[];
+  readonly mentorship: PricingMentorshipOffer;
   readonly processSteps: readonly PricingProcessStep[];
   readonly faqs: readonly PricingFaqItem[];
 }

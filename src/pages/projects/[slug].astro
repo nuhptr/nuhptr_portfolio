@@ -10,6 +10,7 @@ import { createPortfolioPresenter } from "@presenters/portfolio/portfolio";
 import { createProfilePresenter } from "@presenters/profile/profile";
 import { presentUnifiedProjectDetail } from "@presenters/portfolio/project-detail";
 import EditorialSplitShell from "@views/layouts/EditorialSplitShell.astro";
+import type { NextProjectLink } from "@views/components/portfolio/ProjectDetailFooter.astro";
 import UnifiedProjectDetailSection from "@views/sections/UnifiedProjectDetailSection.astro";
 
 /**
@@ -18,10 +19,24 @@ import UnifiedProjectDetailSection from "@views/sections/UnifiedProjectDetailSec
 export async function getStaticPaths() {
   const portfolioPresenter = createPortfolioPresenter(new SanityPortfolioRepository());
   const indexPresentation = await portfolioPresenter.presentIndex();
-  return indexPresentation.projects.map((project) => ({
-    params: { slug: project.slug },
-    props: { project },
-  }));
+  const projects = indexPresentation.projects;
+
+  return projects.map((project, projectIndex) => {
+    const nextCandidate =
+      projects.length > 1 ? projects[(projectIndex + 1) % projects.length] : undefined;
+    const nextProject: NextProjectLink | undefined = nextCandidate
+      ? {
+          slug: nextCandidate.slug,
+          title: nextCandidate.title,
+          category: nextCandidate.category,
+        }
+      : undefined;
+
+    return {
+      params: { slug: project.slug },
+      props: { project, nextProject },
+    };
+  });
 }
 
 /**
@@ -29,9 +44,10 @@ export async function getStaticPaths() {
  */
 interface ProjectDetailProperties {
   project: PortfolioProject;
+  nextProject?: NextProjectLink;
 }
 
-const { project } = Astro.props as ProjectDetailProperties;
+const { project, nextProject } = Astro.props as ProjectDetailProperties;
 const profilePresenter = createProfilePresenter(new SanityProfileRepository());
 
 const [siteSettings, contactChannels] = await Promise.all([
@@ -56,6 +72,7 @@ const pageTitle = siteSettings.brandName
   sidebarSummary={`${presentation.categoryLabel} · ${presentation.statusLabel}`}
   displayTitle="work"
   useCenterHeading
+  showReadingProgress
   metaRows={presentation.metadataRows}
   breadcrumbs={[
     { label: "Works", href: "/" },
@@ -69,5 +86,5 @@ const pageTitle = siteSettings.brandName
       : [{ label: presentation.categoryLabel }]),
   ]}
 >
-  <UnifiedProjectDetailSection presentation={presentation} />
+  <UnifiedProjectDetailSection presentation={presentation} nextProject={nextProject} />
 </EditorialSplitShell>

@@ -28,6 +28,7 @@ const tiersWithInquiryLinks = pricingPage.tiers.map((tierItem) => ({
   briefHref: pricingPresenter.buildBriefHref(tierItem.name),
   whatsappHref: pricingPresenter.buildWhatsappHref(tierItem.name, whatsappChannel?.href),
 }));
+const mentorshipHref = pricingPresenter.buildBriefHref(pricingPage.mentorship.title);
 
 const pageTitle = siteSettings.brandName
   ? `Pricing — ${siteSettings.brandName}`
@@ -52,6 +53,8 @@ const sidebarSummary =
     trustedLogos={pricingPage.trustedLogos}
     tiers={tiersWithInquiryLinks}
     addons={pricingPage.addons}
+    mentorship={pricingPage.mentorship}
+    mentorshipHref={mentorshipHref}
     processSteps={pricingPage.processSteps}
     faqs={pricingPage.faqs}
     availabilityNote={pricingPage.availabilityNote}

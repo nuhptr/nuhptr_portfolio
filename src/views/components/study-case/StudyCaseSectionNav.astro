@@ -1,0 +1,39 @@
+---
+/**
+ * Sidebar anchor navigation listing available sections inside a study case page.
+ */
+
+/**
+ * Anchor target and display label for an in-page study case section.
+ */
+interface StudyCaseSectionAnchor {
+  anchor: string;
+  label: string;
+}
+
+/**
+ * Presentation props for the study case sidebar section navigation.
+ */
+interface StudyCaseSectionNavProperties {
+  sectionLinks: readonly StudyCaseSectionAnchor[];
+}
+
+const { sectionLinks } = Astro.props as StudyCaseSectionNavProperties;
+---
+
+{sectionLinks.length > 0 && (
+  <nav aria-label="In this study" class="space-y-2.5 border-t border-hairline/70 pt-5">
+    <p class="font-mono text-[10px] tracking-wider text-ink-subtle uppercase">
+      In This Study
+    </p>
+    <ul class="space-y-2 border-l border-hairline pl-3 text-xs leading-snug text-ink-muted">
+      {sectionLinks.map((sectionLink) => (
+        <li>
+          <a href={`#${sectionLink.anchor}`} class="transition-colors hover:text-ink">
+            {sectionLink.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}

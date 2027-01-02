@@ -34,30 +34,54 @@ export function mergeAboutWithFallback(sanityAbout: AboutProfile | null): AboutP
 }
 
 /**
- * Normalizes tel: phone contact channels into direct WhatsApp links so clicking
- * opens WhatsApp instead of the operating system Phone dialer.
+ * Normalizes verbose CMS contact channel labels into crisp navigation labels.
+ */
+function normalizeContactLabel(label: string): string {
+  const trimmedLabel = label.trim();
+
+  if (/^work\s+showcase$/i.test(trimmedLabel)) {
+    return "Work";
+  }
+
+  if (/^short\s+resume$/i.test(trimmedLabel)) {
+    return "Resume";
+  }
+
+  return label;
+}
+
+/**
+ * Normalizes tel: phone contact channels into direct WhatsApp links and
+ * standardizes verbose CMS labels for compact editorial rails.
  */
 export function normalizeContactChannel(channel: ContactChannel): ContactChannel {
   const isPhoneLink =
     channel.href.toLowerCase().startsWith("tel:") ||
     /phone|whatsapp/i.test(channel.label);
 
-  if (!isPhoneLink) {
-    return channel;
+  if (isPhoneLink) {
+    const digits = (
+      channel.href.startsWith("tel:") ? channel.href : channel.value
+    ).replaceAll(/\D/g, "");
+
+    if (digits) {
+      return {
+        ...channel,
+        label: "WhatsApp",
+        href: `https://wa.me/${digits}`,
+        isExternal: true,
+      };
+    }
   }
 
-  const digits = (
-    channel.href.startsWith("tel:") ? channel.href : channel.value
-  ).replaceAll(/\D/g, "");
+  const normalizedLabel = normalizeContactLabel(channel.label);
 
-  if (!digits) {
-    return channel;
+  if (normalizedLabel !== channel.label) {
+    return {
+      ...channel,
+      label: normalizedLabel,
+    };
   }
 
-  return {
-    ...channel,
-    label: "WhatsApp",
-    href: `https://wa.me/${digits}`,
-    isExternal: true,
-  };
+  return channel;
 }

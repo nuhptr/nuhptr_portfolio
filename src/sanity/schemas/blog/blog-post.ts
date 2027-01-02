@@ -50,6 +50,8 @@ export const blogPostSchema = defineType({
       title: "Standfirst / Excerpt",
       type: "text",
       rows: 3,
+      description:
+        "Hook the reader in 1-2 sentences by hinting at who is affected, the core tension, and why it matters—woven naturally in prose without literal 5W+1H labels.",
     }),
     defineField({
       name: "keyTakeaways",
@@ -69,6 +71,8 @@ export const blogPostSchema = defineType({
       title: "Article Body",
       type: "array",
       of: [{ type: "block" }],
+      description:
+        "Weave natural 5W+1H storytelling flow seamlessly in prose: set the scene and context (who, when, where) → surface the tension and why it matters → walk through how it was solved. Never print literal 'What/When/Who/How' labels.",
     }),
     defineField({
       name: "featured",

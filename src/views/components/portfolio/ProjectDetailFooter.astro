@@ -1,0 +1,49 @@
+---
+/**
+ * Renders the project detail closing footer pairing a primary contact CTA
+ * with a Zeigarnik next-project momentum link.
+ */
+
+/** Minimal navigation metadata for the next sequential portfolio project. */
+export interface NextProjectLink {
+  slug: string;
+  title: string;
+  category?: string;
+}
+
+/** Presentation props for the project detail closing footer. */
+interface ProjectDetailFooterProperties {
+  nextProject?: NextProjectLink;
+}
+
+const { nextProject } = Astro.props as ProjectDetailFooterProperties;
+---
+
+<footer class="flex flex-col gap-5 border-t border-hairline pt-6 sm:flex-row sm:items-end sm:justify-between">
+  <a
+    href="/contact"
+    class="inline-flex w-fit items-center border border-accent bg-accent px-4 py-2 font-mono text-[11px] font-medium tracking-wider text-white uppercase transition-colors hover:border-accent-hover hover:bg-accent-hover"
+  >
+    Get in Touch
+  </a>
+
+  {nextProject && (
+    <a
+      href={`/projects/${nextProject.slug}`}
+      class="group flex flex-col gap-1 sm:items-end sm:text-right"
+    >
+      <span class="font-mono text-[10px] tracking-wider text-ink-subtle uppercase">
+        Next Project{nextProject.category ? ` · ${nextProject.category}` : ""}
+      </span>
+      <span class="inline-flex items-center gap-1.5 text-sm font-medium text-ink transition-colors group-hover:text-accent">
+        <span>{nextProject.title}</span>
+        <span
+          aria-hidden="true"
+          class="transition-transform duration-200 group-hover:translate-x-0.5"
+        >
+          &rarr;
+        </span>
+      </span>
+    </a>
+  )}
+</footer>

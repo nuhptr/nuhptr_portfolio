@@ -2,9 +2,11 @@ import type { FreelancePricingPageData } from "@models/pricing/pricing";
 import {
   FREELANCE_PRICING_ADDONS,
   FREELANCE_PRICING_FAQS,
+  FREELANCE_PRICING_MENTORSHIP,
   FREELANCE_PRICING_PROCESS_STEPS,
 } from "./fallback-extras";
 import { FREELANCE_PRICING_TIERS } from "./fallback-tiers";
+import { FREELANCE_UMKM_TIERS } from "./fallback-umkm-tiers";
 
 /**
  * Complete static dataset powering the Freelance Pricing page.
@@ -27,8 +29,9 @@ export const FREELANCE_PRICING_DATA: FreelancePricingPageData = {
     { name: "WISE Qatar" },
   ],
   trustBadges: ["6+ Years", "NDA-Ready", "2 Slots Open · Q2"],
-  tiers: FREELANCE_PRICING_TIERS,
+  tiers: [...FREELANCE_PRICING_TIERS, ...FREELANCE_UMKM_TIERS],
   addons: FREELANCE_PRICING_ADDONS,
+  mentorship: FREELANCE_PRICING_MENTORSHIP,
   processSteps: FREELANCE_PRICING_PROCESS_STEPS,
   faqs: FREELANCE_PRICING_FAQS,
 };

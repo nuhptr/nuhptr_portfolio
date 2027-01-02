@@ -1,4 +1,12 @@
-import type { PricingAddonService, PricingCurrency } from "@models/pricing/pricing";
+import type {
+  PricingAddonService,
+  PricingCurrency,
+  PricingMentorshipOffer,
+  PricingSegment,
+} from "@models/pricing/pricing";
+import { PricingAddonsSection } from "@views/components/pricing/PricingAddonsSection";
+import { PricingFilterToolbar } from "@views/components/pricing/PricingFilterToolbar";
+import { PricingMentorshipCard } from "@views/components/pricing/PricingMentorshipCard";
 import {
   PricingTierCard,
   type PricingTierWithLink,
@@ -6,59 +14,46 @@ import {
 import { useState } from "react";
 
 /**
- * Presentation props for the interactive freelance packages and add-on rates view.
+ * Presentation props for the interactive freelance packages, add-ons, and 1-on-1 session view.
  */
 interface PricingPackagesViewProperties {
   tiers: readonly PricingTierWithLink[];
   addons: readonly PricingAddonService[];
+  mentorship: PricingMentorshipOffer;
+  mentorshipHref: string;
 }
 
-const CURRENCY_OPTIONS: readonly PricingCurrency[] = ["IDR", "USD"];
-
 /**
- * Minimalist interactive pricing island displaying engagement tiers and add-on services
- * with a synchronized IDR / USD currency toggle.
+ * Minimalist interactive pricing island with client segment filtering, synchronized
+ * IDR / USD currency toggle, add-on services, and a dedicated 1-on-1 session offer.
  */
-export function PricingPackagesView({ tiers, addons }: PricingPackagesViewProperties) {
+export function PricingPackagesView({
+  tiers,
+  addons,
+  mentorship,
+  mentorshipHref,
+}: PricingPackagesViewProperties) {
+  const [selectedSegment, setSelectedSegment] = useState<PricingSegment>("enterprise");
   const [selectedCurrency, setSelectedCurrency] = useState<PricingCurrency>("IDR");
+
+  const visibleTiers = tiers.filter(
+    (tierItem) => (tierItem.segment ?? "enterprise") === selectedSegment,
+  );
 
   return (
     <div className="space-y-8">
       <section aria-label="Packages and rates" className="space-y-4">
-        <div className="flex items-center justify-between gap-4">
-          <h2 className="text-ink-muted font-mono text-[11px] font-medium tracking-wider uppercase">
-            Packages &amp; Rates
-          </h2>
-          <div
-            role="radiogroup"
-            aria-label="Display currency"
-            className="flex items-center gap-3 font-mono text-[11px] uppercase"
-          >
-            {CURRENCY_OPTIONS.map((currencyOption) => {
-              const isSelected = selectedCurrency === currencyOption;
-              const buttonClass = isSelected
-                ? "cursor-pointer font-medium text-ink underline underline-offset-4"
-                : "cursor-pointer text-ink-muted transition-colors hover:text-ink";
-              return (
-                <button
-                  key={currencyOption}
-                  type="button"
-                  role="radio"
-                  aria-checked={isSelected}
-                  onClick={() => setSelectedCurrency(currencyOption)}
-                  className={buttonClass}
-                >
-                  {currencyOption}
-                </button>
-              );
-            })}
-          </div>
-        </div>
+        <PricingFilterToolbar
+          selectedSegment={selectedSegment}
+          selectedCurrency={selectedCurrency}
+          onSelectSegment={setSelectedSegment}
+          onSelectCurrency={setSelectedCurrency}
+        />
 
         <ul className="divide-hairline/70 border-hairline/70 divide-y border-t">
-          {tiers.map((tierItem) => (
+          {visibleTiers.map((tierItem) => (
             <PricingTierCard
-              key={`${tierItem.indexLabel}-${tierItem.name}`}
+              key={tierItem.identifier}
               tier={tierItem}
               currency={selectedCurrency}
             />
@@ -66,43 +61,13 @@ export function PricingPackagesView({ tiers, addons }: PricingPackagesViewProper
         </ul>
       </section>
 
-      {addons.length > 0 && (
-        <section
-          aria-label="Add-on services"
-          className="border-hairline space-y-4 border-t pt-7"
-        >
-          <h2 className="text-ink-muted font-mono text-[11px] font-medium tracking-wider uppercase">
-            Add-On Services
-          </h2>
-          <ul className="divide-hairline/70 border-hairline/70 divide-y border-t">
-            {addons.map((addonItem) => {
-              const addonPrice =
-                selectedCurrency === "IDR" ? addonItem.priceIdr : addonItem.priceUsd;
-              return (
-                <li
-                  key={addonItem.title}
-                  className="flex flex-col justify-between gap-2 py-4 sm:flex-row sm:items-baseline sm:gap-6"
-                >
-                  <div className="space-y-1">
-                    <h3 className="text-ink text-sm font-medium">{addonItem.title}</h3>
-                    <p className="text-ink-muted text-xs leading-relaxed">
-                      {addonItem.scope}
-                    </p>
-                  </div>
-                  <div className="shrink-0 sm:text-right">
-                    <p className="text-ink text-sm font-medium tabular-nums">
-                      {addonPrice}
-                    </p>
-                    <p className="text-ink-subtle mt-0.5 font-mono text-[11px] uppercase">
-                      {addonItem.turnaround}
-                    </p>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      )}
+      <PricingAddonsSection addons={addons} currency={selectedCurrency} />
+
+      <PricingMentorshipCard
+        mentorship={mentorship}
+        mentorshipHref={mentorshipHref}
+        currency={selectedCurrency}
+      />
     </div>
   );
 }

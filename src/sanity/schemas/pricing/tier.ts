@@ -9,6 +9,19 @@ export const pricingTierObject = defineArrayMember({
   title: "Pricing Tier",
   fields: [
     defineField({
+      name: "segment",
+      title: "Client Segment",
+      type: "string",
+      options: {
+        layout: "radio",
+        list: [
+          { title: "Startup & Enterprise", value: "enterprise" },
+          { title: "UMKM / Growing", value: "umkm" },
+        ],
+      },
+      initialValue: "enterprise",
+    }),
+    defineField({
       name: "name",
       title: "Tier Name",
       type: "string",

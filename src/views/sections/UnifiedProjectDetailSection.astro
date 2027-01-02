@@ -5,6 +5,9 @@
  */
 import type { UnifiedProjectDetailPresentation } from "@models/portfolio/editorial";
 import ProjectBrandSystemStrip from "@views/components/portfolio/ProjectBrandSystemStrip.astro";
+import ProjectDetailFooter, {
+  type NextProjectLink,
+} from "@views/components/portfolio/ProjectDetailFooter.astro";
 import ProjectLiveButton from "@views/components/portfolio/ProjectLiveButton.astro";
 import ProjectMetricsBar from "@views/components/portfolio/ProjectMetricsBar.astro";
 import ProjectNarrativeSectionList from "@views/components/portfolio/ProjectNarrativeSectionList.astro";
@@ -15,9 +18,11 @@ import ProjectVisualGallery from "@views/components/portfolio/ProjectVisualGalle
  */
 interface UnifiedProjectDetailSectionProperties {
   presentation: UnifiedProjectDetailPresentation;
+  nextProject?: NextProjectLink;
 }
 
-const { presentation } = Astro.props as UnifiedProjectDetailSectionProperties;
+const { presentation, nextProject } =
+  Astro.props as UnifiedProjectDetailSectionProperties;
 
 const safeRepositoryUrl =
   presentation.repositoryUrl && /^https?:\/\//i.test(presentation.repositoryUrl.trim())
@@ -90,12 +95,5 @@ const safeRepositoryUrl =
     isVisualHeavy={presentation.isVisualHeavy}
   />
 
-  <footer class="border-t border-hairline pt-6">
-    <a
-      href="/contact"
-      class="inline-flex items-center border border-accent bg-accent px-4 py-2 font-mono text-[11px] font-medium tracking-wider text-white uppercase transition-colors hover:border-accent-hover hover:bg-accent-hover"
-    >
-      Get in Touch
-    </a>
-  </footer>
+  <ProjectDetailFooter nextProject={nextProject} />
 </article>

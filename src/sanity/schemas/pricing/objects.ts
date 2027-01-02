@@ -1,7 +1,11 @@
 import { defineArrayMember, defineField } from "sanity";
 
 export { pricingTierObject } from "./tier";
-export { pricingFaqObject, pricingProcessStepObject } from "./support";
+export {
+  pricingFaqObject,
+  pricingMentorshipField,
+  pricingProcessStepObject,
+} from "./support";
 
 /**
  * Defines the Sanity array-member object for a trusted client logo item.

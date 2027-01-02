@@ -7,6 +7,7 @@ import type {
   ClientLogoItem,
   PricingAddonService,
   PricingFaqItem,
+  PricingMentorshipOffer,
   PricingProcessStep,
 } from "@models/pricing/pricing";
 import ClientLogoMarquee from "@views/components/pricing/ClientLogoMarquee.astro";
@@ -23,6 +24,8 @@ interface PricingSectionProperties {
   trustedLogos: readonly ClientLogoItem[];
   tiers: readonly PricingTierWithLink[];
   addons: readonly PricingAddonService[];
+  mentorship: PricingMentorshipOffer;
+  mentorshipHref: string;
   processSteps: readonly PricingProcessStep[];
   faqs: readonly PricingFaqItem[];
   availabilityNote: string;
@@ -34,6 +37,8 @@ const {
   trustedLogos,
   tiers,
   addons,
+  mentorship,
+  mentorshipHref,
   processSteps,
   faqs,
   availabilityNote,
@@ -49,7 +54,13 @@ const {
     <ClientLogoMarquee logos={trustedLogos} />
   </header>
 
-  <PricingPackagesView client:idle tiers={tiers} addons={addons} />
+  <PricingPackagesView
+    client:idle
+    tiers={tiers}
+    addons={addons}
+    mentorship={mentorship}
+    mentorshipHref={mentorshipHref}
+  />
 
   <PricingProcessAndFaq
     processSteps={processSteps}

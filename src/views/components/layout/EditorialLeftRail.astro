@@ -1,0 +1,92 @@
+---
+/**
+ * Sticky left editorial identity rail displaying brand logo, optional status badge,
+ * eyebrow summary, structured metadata rows, custom sidebar slot, and display title.
+ */
+import type { ProjectMetadataRow } from "@models/portfolio/editorial";
+
+/**
+ * Presentation contract for the sticky left rail inside EditorialSplitShell.
+ */
+interface EditorialLeftRailProperties {
+  brandName: string;
+  sidebarBadge?: string;
+  eyebrowIndex?: string;
+  sidebarSummary?: string;
+  metaRows?: readonly ProjectMetadataRow[];
+  displayTitle: string;
+  useCenterHeading?: boolean;
+}
+
+const {
+  brandName,
+  sidebarBadge,
+  eyebrowIndex,
+  sidebarSummary,
+  metaRows = [],
+  displayTitle,
+  useCenterHeading = false,
+} = Astro.props as EditorialLeftRailProperties;
+
+const displayTitleClass =
+  "text-5xl leading-[0.94] font-medium tracking-tighter text-ink lowercase xl:text-[64px]";
+---
+
+<aside class="hidden p-10 lg:sticky lg:top-0 lg:col-span-3 lg:flex lg:h-dvh lg:flex-col lg:justify-between xl:p-12">
+  <div class="space-y-8">
+    <a
+      href="/"
+      aria-label={brandName}
+      class="inline-flex items-center transition-opacity hover:opacity-70"
+    >
+      <img
+        src="/logo.png"
+        alt={brandName}
+        width="568"
+        height="402"
+        loading="eager"
+        decoding="sync"
+        class="h-5 w-auto"
+      />
+    </a>
+    {sidebarBadge && (
+      <div>
+        <span class="inline-block border border-amber-700/30 bg-amber-50 px-2 py-0.5 font-mono text-[10px] tracking-wider text-amber-900 uppercase">
+          {sidebarBadge}
+        </span>
+      </div>
+    )}
+    {(eyebrowIndex || sidebarSummary) && (
+      <div class="max-w-52 space-y-1.5">
+        {eyebrowIndex && (
+          <p class="font-mono text-[11px] tracking-wider text-ink-subtle uppercase">
+            {eyebrowIndex}
+          </p>
+        )}
+        {sidebarSummary && (
+          <p class="text-xs leading-relaxed text-ink-muted">{sidebarSummary}</p>
+        )}
+      </div>
+    )}
+    {metaRows.length > 0 && (
+      <dl class="space-y-4 border-t border-hairline pt-6">
+        {metaRows.map((metadataRow) => (
+          <div>
+            <dt class="font-mono text-[10px] tracking-wider text-ink-subtle uppercase">
+              {metadataRow.label}
+            </dt>
+            <dd class="mt-1 text-xs leading-relaxed text-ink">{metadataRow.value}</dd>
+          </div>
+        ))}
+      </dl>
+    )}
+    <slot />
+  </div>
+  {useCenterHeading ? (
+    <p aria-hidden="true" class={displayTitleClass}>
+      {displayTitle}
+    </p>
+  ) : (
+    <h1 class={displayTitleClass}>{displayTitle}</h1>
+  )}
+</aside>

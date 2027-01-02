@@ -1,51 +1,13 @@
 import { buildSanityImageUrl } from "@sanity/sanity-client";
-import type {
-  FreelancePricingPageData,
-  PricingEngagementTier,
-} from "@models/pricing/pricing";
+import type { FreelancePricingPageData } from "@models/pricing/pricing";
 import { FREELANCE_PRICING_DATA } from "./fallback";
-import type { SanityFreelancePricingRecord, SanityPricingTierRecord } from "./queries";
-
-/** Formats a zero-based array position into a two-digit editorial index string. */
-function formatEditorialIndex(position: number): string {
-  return String(position + 1).padStart(2, "0");
-}
-
-/** Returns mapped items when non-empty, otherwise falls back to static defaults. */
-function selectNonEmptyList<ItemType>(
-  mappedItems: readonly ItemType[],
-  fallbackItems: readonly ItemType[],
-): readonly ItemType[] {
-  return mappedItems.length > 0 ? mappedItems : fallbackItems;
-}
-
-/**
- * Maps raw Sanity engagement tier records into domain PricingEngagementTier objects.
- */
-function mapPricingTiers(
-  tierRecords?: SanityPricingTierRecord[],
-): PricingEngagementTier[] {
-  return (tierRecords ?? [])
-    .filter((tierRecord) => Boolean(tierRecord.name?.trim()))
-    .map((tierRecord, index) => ({
-      identifier: tierRecord._key || `tier-${index + 1}`,
-      indexLabel: formatEditorialIndex(index),
-      name: tierRecord.name!.trim(),
-      tagline: tierRecord.tagline ?? "",
-      cadence: tierRecord.cadence ?? "",
-      pricePrefix: tierRecord.pricePrefix || undefined,
-      priceIdr: tierRecord.priceIdr ?? "",
-      priceUsd: tierRecord.priceUsd ?? "",
-      turnaround: tierRecord.turnaround ?? "",
-      scopeCap: tierRecord.scopeCap || undefined,
-      idealFor: tierRecord.idealFor ?? "",
-      deliverables: (tierRecord.deliverables ?? []).filter(Boolean),
-      riskReversalNote: tierRecord.riskReversalNote || undefined,
-      badgeLabel: tierRecord.badgeLabel || undefined,
-      isFeatured: Boolean(tierRecord.isFeatured),
-      ctaLabel: tierRecord.ctaLabel || "Start Brief",
-    }));
-}
+import {
+  formatEditorialIndex,
+  mapPricingMentorship,
+  mapPricingTiers,
+  selectNonEmptyList,
+} from "./mapper-helpers";
+import type { SanityFreelancePricingRecord } from "./queries";
 
 /**
  * Maps a raw Sanity freelancePricing document into FreelancePricingPageData with static fallbacks.
@@ -97,6 +59,7 @@ export function mapSanityPricingWithFallback(
     trustBadges: selectNonEmptyList(trustBadges, fallback.trustBadges),
     tiers: selectNonEmptyList(mapPricingTiers(record.tiers), fallback.tiers),
     addons: selectNonEmptyList(addons, fallback.addons),
+    mentorship: mapPricingMentorship(record.mentorship, fallback.mentorship),
     processSteps: selectNonEmptyList(processSteps, fallback.processSteps),
     faqs: selectNonEmptyList(faqs, fallback.faqs),
   };

@@ -3,6 +3,7 @@ import {
   pricingAddonObject,
   pricingClientLogoObject,
   pricingFaqObject,
+  pricingMentorshipField,
   pricingProcessStepObject,
   pricingTierObject,
 } from "./objects";
@@ -52,6 +53,7 @@ export const freelancePricingSchema = defineType({
       type: "array",
       of: [pricingAddonObject],
     }),
+    pricingMentorshipField,
     defineField({
       name: "processSteps",
       title: "Engagement Process Steps",

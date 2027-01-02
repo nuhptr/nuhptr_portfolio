@@ -1,0 +1,56 @@
+---
+/**
+ * Footer block for standalone study case detail pages displaying expected business
+ * impact, primary contact CTA, and a calm Zeigarnik momentum link to the next study.
+ */
+
+/**
+ * Minimal navigation pointer to the subsequent study case.
+ */
+interface NextStudyCasePointer {
+  slug: string;
+  title: string;
+}
+
+/**
+ * Presentation props for the study case detail footer.
+ */
+interface StudyCaseFooterProperties {
+  expectedImpact?: string;
+  nextStudyCase?: NextStudyCasePointer;
+}
+
+const { expectedImpact, nextStudyCase } = Astro.props as StudyCaseFooterProperties;
+---
+
+<footer id="impact" class="scroll-mt-12 space-y-5 border-t border-hairline/70 pt-6">
+  {expectedImpact && (
+    <div class="space-y-2">
+      <h2 class="font-mono text-[11px] font-medium tracking-wider text-ink-muted uppercase">
+        Business Impact
+      </h2>
+      <p class="text-sm leading-relaxed text-ink">{expectedImpact}</p>
+    </div>
+  )}
+  <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+    <a
+      href="/contact"
+      class="inline-block self-start border border-accent bg-accent px-4 py-2 font-mono text-[11px] font-medium tracking-wider text-white uppercase transition-colors hover:border-accent-hover hover:bg-accent-hover"
+    >
+      Discuss Process
+    </a>
+    {nextStudyCase && (
+      <a
+        href={`/study-case/${nextStudyCase.slug}`}
+        class="group space-y-1 text-left transition-colors sm:text-right"
+      >
+        <span class="block font-mono text-[10px] tracking-wider text-ink-subtle uppercase">
+          Next Study Case
+        </span>
+        <span class="block text-sm font-medium text-ink transition-colors group-hover:text-accent">
+          {nextStudyCase.title} →
+        </span>
+      </a>
+    )}
+  </div>
+</footer>

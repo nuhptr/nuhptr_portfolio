@@ -7,6 +7,7 @@ export const FREELANCE_PRICING_TIERS: readonly PricingEngagementTier[] = [
   {
     identifier: "tier-ux-audit-sprint",
     indexLabel: "01",
+    segment: "enterprise",
     name: "UX Audit & Conversion Sprint",
     tagline:
       "1-week fixed diagnostic sprint (up to 5 key flows) to pinpoint where users drop off and recover conversion fast.",
@@ -29,6 +30,7 @@ export const FREELANCE_PRICING_TIERS: readonly PricingEngagementTier[] = [
   {
     identifier: "tier-product-design-system",
     indexLabel: "02",
+    segment: "enterprise",
     name: "Product Design & Design System",
     tagline:
       "3–4 week fixed-scope engagement (up to 15 core screens) delivering end-to-end product UX and a dev-ready Figma component library.",
@@ -52,6 +54,7 @@ export const FREELANCE_PRICING_TIERS: readonly PricingEngagementTier[] = [
   {
     identifier: "tier-brand-identity-system",
     indexLabel: "03",
+    segment: "enterprise",
     name: "Brand Identity & Visual System",
     tagline:
       "2–3 week fixed-scope visual identity system built for startups preparing to launch, reposition, or fundraise.",
@@ -73,6 +76,7 @@ export const FREELANCE_PRICING_TIERS: readonly PricingEngagementTier[] = [
   {
     identifier: "tier-monthly-design-partner",
     indexLabel: "04",
+    segment: "enterprise",
     name: "Monthly Design Partner",
     tagline:
       "Ongoing monthly async partner (pause anytime) for continuous senior product design, systems governance, and Astro / Next.js polish.",
