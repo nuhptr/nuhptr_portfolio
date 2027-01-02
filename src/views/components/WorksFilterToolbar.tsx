@@ -55,7 +55,7 @@ export function WorksFilterToolbar({
   };
 
   return (
-    <div className="bg-canvas sticky top-0 z-20 -mt-3 flex items-center justify-between gap-4 py-3">
+    <div className="bg-canvas sticky top-0 z-20 -mx-3 -mt-10 flex items-center justify-between gap-4 px-3 pt-10 pb-4 xl:-mt-12 xl:pt-12">
       <label className="text-ink-muted focus-within:text-ink flex flex-1 items-center gap-2.5">
         <Search className="size-4 shrink-0" aria-hidden="true" />
         <input
@@ -89,7 +89,7 @@ export function WorksFilterToolbar({
             onClick={() => setIsMenuOpen((previousState) => !previousState)}
             aria-label="Filter works by category"
             aria-expanded={isMenuOpen}
-            className="text-ink-muted hover:text-ink relative flex size-8 items-center justify-center transition-colors"
+            className="text-ink-muted hover:text-ink relative -my-1.5 flex size-8 items-center justify-center transition-colors"
           >
             <SlidersHorizontal className="size-4" aria-hidden="true" />
             {selectedSlug !== "all" && (
