@@ -106,7 +106,7 @@ export function ContactRequestForm({ recipientEmail }: ContactRequestFormPropert
       <button
         type="submit"
         disabled={isSubmitting}
-        className="border-ink bg-ink text-canvas border px-5 py-2.5 font-mono text-xs uppercase transition-opacity hover:opacity-80 disabled:opacity-50"
+        className="border-accent bg-accent hover:border-accent-hover hover:bg-accent-hover border px-5 py-2.5 font-mono text-xs font-medium tracking-wider text-white uppercase transition-colors disabled:opacity-50"
       >
         {isSubmitting ? "Sending..." : "Send Request →"}
       </button>
