@@ -1,52 +1,60 @@
 ---
 /**
- * Right sticky editorial rail rendering primary navigation links at top-right
- * and social/contact channels at bottom-right on desktop viewports.
+ * Right sticky editorial rail rendering primary navigation in two aligned columns
+ * at top-right and contact/social links in a matching two-column grid at bottom-right.
  */
-import type { NavigationLinkItem } from "@models/portfolio.model";
+import type { NavigationColumn } from "@models/portfolio.model";
 import type { ContactChannel } from "@models/profile.model";
 
 /**
  * Presentation props for the right sticky rail of EditorialSplitShell.
  */
 interface EditorialRightRailProperties {
-  navigationLinks: readonly NavigationLinkItem[];
+  navigationColumns: readonly NavigationColumn[];
   contactChannels: readonly ContactChannel[];
   activePath: string;
 }
 
-const { navigationLinks, contactChannels, activePath } =
+const { navigationColumns, contactChannels, activePath } =
   Astro.props as EditorialRightRailProperties;
 ---
 
-<aside class="hidden p-10 lg:sticky lg:top-0 lg:col-span-3 lg:flex lg:h-dvh lg:flex-col lg:items-end lg:justify-between xl:p-12">
-  <nav
-    aria-label="Primary navigation"
-    class="flex flex-wrap justify-end gap-x-6 gap-y-3 text-xs leading-relaxed"
-  >
-    {navigationLinks.map((linkItem) => (
-      <a
-        href={linkItem.href}
-        class={
-          linkItem.href === activePath
-            ? "font-medium text-ink underline underline-offset-4"
-            : "text-ink-muted transition-colors hover:text-ink"
-        }
-      >
-        {linkItem.label}
-      </a>
+<aside class="hidden p-10 lg:sticky lg:top-0 lg:col-span-3 lg:flex lg:h-dvh lg:flex-col lg:justify-between xl:p-12">
+  <nav aria-label="Primary navigation" class="grid w-full grid-cols-2 gap-x-8 text-xs">
+    {navigationColumns.map((column) => (
+      <ul class="space-y-2.5">
+        {column.items.map((linkItem) => (
+          <li>
+            <a
+              href={linkItem.href}
+              target={linkItem.href.startsWith("http") ? "_blank" : undefined}
+              rel={linkItem.href.startsWith("http") ? "noopener noreferrer" : undefined}
+              class={
+                linkItem.href === activePath
+                  ? "font-medium text-ink underline underline-offset-4"
+                  : "text-ink-muted transition-colors hover:text-ink"
+              }
+            >
+              {linkItem.label}
+            </a>
+          </li>
+        ))}
+      </ul>
     ))}
   </nav>
-  <div class="flex flex-wrap justify-end gap-x-6 gap-y-2.5 text-[11px] leading-relaxed text-ink-muted">
+
+  <ul class="grid w-full grid-cols-2 gap-x-8 gap-y-2.5 text-[11px] text-ink-muted">
     {contactChannels.map((channel) => (
-      <a
-        href={channel.href}
-        target={channel.isExternal ? "_blank" : undefined}
-        rel={channel.isExternal ? "noopener noreferrer" : undefined}
-        class="transition-colors hover:text-ink"
-      >
-        {channel.label}
-      </a>
+      <li>
+        <a
+          href={channel.href}
+          target={channel.isExternal ? "_blank" : undefined}
+          rel={channel.isExternal ? "noopener noreferrer" : undefined}
+          class="transition-colors hover:text-ink"
+        >
+          {channel.label}
+        </a>
+      </li>
     ))}
-  </div>
+  </ul>
 </aside>
