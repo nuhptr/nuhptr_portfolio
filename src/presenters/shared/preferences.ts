@@ -1,116 +1,92 @@
 /**
- * Client-side presenter helpers for persisting and applying site theme
- * and locale preferences across synchronized desktop and mobile controls.
+ * Nano Stores state management for synchronized theme and locale preferences
+ * across desktop, mobile, and interactive React islands.
  */
-import {
-  INDONESIAN_UI_TRANSLATIONS,
-  type SiteLocale,
-  type SiteTheme,
-} from "@data/shared/translations";
+import type { SiteLocale, SiteTheme } from "@data/shared/translations";
+import { atom } from "nanostores";
+import { translateDomSubtree } from "./dom-translator";
 
 const THEME_STORAGE_KEY = "nuhptr-theme";
 const LOCALE_STORAGE_KEY = "nuhptr-locale";
 
-/**
- * Custom DOM event dispatched whenever theme or locale preferences change.
- */
-export const PREFERENCES_CHANGED_EVENT = "nuhptr:preferences-changed";
+/** Reactive store holding the active site color theme (defaults strictly to light). */
+export const themeStore = atom<SiteTheme>("light");
 
-const originalTextNodeCache = new WeakMap<Node, string>();
+/** Reactive store holding the active interface locale ("en" | "id"). */
+export const localeStore = atom<SiteLocale>("en");
 
-/**
- * Reads the persisted theme preference from localStorage, falling back to
- * the document dataset or the default light theme.
- */
-export function readStoredTheme(): SiteTheme {
-  if (typeof window === "undefined") return "light";
+let isStoreInitialized = false;
+let activeLocaleObserver: MutationObserver | null = null;
+
+/** Reads persisted storage safely without throwing in restricted contexts. */
+function readStorageValue(storageKey: string): string | null {
   try {
-    const storedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
-    if (storedTheme === "dark" || storedTheme === "light") return storedTheme;
+    return window.localStorage.getItem(storageKey);
   } catch {
-    // Ignore storage access failures in restricted browsing contexts.
+    return null;
   }
-  return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
 }
 
-/**
- * Applies the selected color theme to the document root, persists it,
- * and notifies all preference toggles to synchronize.
- */
-export function applyThemePreference(nextTheme: SiteTheme): void {
-  if (typeof document === "undefined") return;
-  document.documentElement.dataset.theme = nextTheme;
+/** Persists a preference value safely to localStorage. */
+function writeStorageValue(storageKey: string, value: string): void {
   try {
-    window.localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+    window.localStorage.setItem(storageKey, value);
   } catch {
     // Ignore storage write failures in restricted browsing contexts.
   }
-  window.dispatchEvent(new CustomEvent(PREFERENCES_CHANGED_EVENT));
 }
 
-/**
- * Reads the persisted locale preference from localStorage, defaulting to English.
- */
-export function readStoredLocale(): SiteLocale {
-  if (typeof window === "undefined") return "en";
-  try {
-    const storedLocale = window.localStorage.getItem(LOCALE_STORAGE_KEY);
-    if (storedLocale === "id" || storedLocale === "en") return storedLocale;
-  } catch {
-    // Ignore storage access failures in restricted browsing contexts.
-  }
-  return "en";
-}
-
-/**
- * Applies the selected locale to the document root, translates matching UI
- * text nodes and field placeholders losslessly, and notifies listeners.
- */
-export function applyLocalePreference(nextLocale: SiteLocale): void {
-  if (typeof document === "undefined") return;
+/** Synchronizes DOM translation and dynamic island observation for the active locale. */
+function syncDocumentLocale(nextLocale: SiteLocale): void {
   document.documentElement.dataset.locale = nextLocale;
   document.documentElement.lang = nextLocale;
-  try {
-    window.localStorage.setItem(LOCALE_STORAGE_KEY, nextLocale);
-  } catch {
-    // Ignore storage write failures in restricted browsing contexts.
-  }
+  activeLocaleObserver?.disconnect();
+  activeLocaleObserver = null;
+  translateDomSubtree(document.body, nextLocale);
 
-  const textWalker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-  let currentNode = textWalker.nextNode();
-  while (currentNode) {
-    const parentElement = currentNode.parentElement;
-    if (parentElement && !parentElement.closest("script, style, code, pre")) {
-      const originalText = originalTextNodeCache.get(currentNode) ?? currentNode.nodeValue ?? "";
-      const trimmedText = originalText.trim();
-      const translatedText = INDONESIAN_UI_TRANSLATIONS[trimmedText.toLowerCase()];
-      if (translatedText) {
-        if (!originalTextNodeCache.has(currentNode)) {
-          originalTextNodeCache.set(currentNode, originalText);
+  if (nextLocale === "id") {
+    activeLocaleObserver = new MutationObserver((mutationList) => {
+      for (const mutationRecord of mutationList) {
+        for (const addedNode of mutationRecord.addedNodes) {
+          translateDomSubtree(addedNode, "id");
         }
-        currentNode.nodeValue =
-          nextLocale === "id" ? originalText.replace(trimmedText, translatedText) : originalText;
       }
-    }
-    currentNode = textWalker.nextNode();
+    });
+    activeLocaleObserver.observe(document.body, { childList: true, subtree: true });
   }
+}
 
-  const placeholderFields = document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
-    "input[placeholder], textarea[placeholder]",
-  );
-  for (const fieldElement of placeholderFields) {
-    const originalPlaceholder =
-      fieldElement.dataset.i18nOrigPlaceholder ?? fieldElement.placeholder;
-    const translatedPlaceholder =
-      INDONESIAN_UI_TRANSLATIONS[originalPlaceholder.trim().toLowerCase()];
-    if (translatedPlaceholder) {
-      if (!fieldElement.dataset.i18nOrigPlaceholder) {
-        fieldElement.dataset.i18nOrigPlaceholder = originalPlaceholder;
-      }
-      fieldElement.placeholder =
-        nextLocale === "id" ? translatedPlaceholder : originalPlaceholder;
-    }
+/** Hydrates both Nano Stores once on client mount from persisted preferences. */
+export function initializePreferencesStore(): void {
+  if (typeof window === "undefined" || isStoreInitialized) return;
+  isStoreInitialized = true;
+
+  const storedTheme = readStorageValue(THEME_STORAGE_KEY);
+  const resolvedTheme: SiteTheme = storedTheme === "dark" ? "dark" : "light";
+  themeStore.set(resolvedTheme);
+  document.documentElement.dataset.theme = resolvedTheme;
+
+  const storedLocale = readStorageValue(LOCALE_STORAGE_KEY);
+  const resolvedLocale: SiteLocale = storedLocale === "id" ? "id" : "en";
+  localeStore.set(resolvedLocale);
+  if (resolvedLocale === "id") {
+    syncDocumentLocale("id");
   }
+}
 
-  window.dispatchEvent(new CustomEvent(PREFERENCES_CHANGED_EVENT));
+/** Updates and persists the active locale across all islands and DOM content. */
+export function setLocalePreference(nextLocale: SiteLocale): void {
+  localeStore.set(nextLocale);
+  if (typeof window === "undefined") return;
+  writeStorageValue(LOCALE_STORAGE_KEY, nextLocale);
+  syncDocumentLocale(nextLocale);
+}
+
+/** Toggles between light and dark color themes and persists the choice. */
+export function toggleThemePreference(): void {
+  const nextTheme: SiteTheme = themeStore.get() === "dark" ? "light" : "dark";
+  themeStore.set(nextTheme);
+  if (typeof window === "undefined") return;
+  document.documentElement.dataset.theme = nextTheme;
+  writeStorageValue(THEME_STORAGE_KEY, nextTheme);
 }

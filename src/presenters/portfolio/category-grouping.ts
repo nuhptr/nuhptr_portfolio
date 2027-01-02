@@ -1,15 +1,9 @@
-import type {
-  CategoryOpenerVariant,
-  ProjectCategoryGroup,
-} from "@models/portfolio/editorial";
+import type { ProjectCategoryGroup } from "@models/portfolio/editorial";
 import type { PortfolioProject } from "@models/portfolio/portfolio";
 
 interface CategoryChapterDefinition {
   readonly slug: string;
   readonly title: string;
-  readonly titleLines: readonly string[];
-  readonly partLabel: string;
-  readonly openerVariant: CategoryOpenerVariant;
   readonly description: string;
 }
 
@@ -17,45 +11,30 @@ const CATEGORY_CHAPTER_DEFINITIONS: readonly CategoryChapterDefinition[] = [
   {
     slug: "product-design",
     title: "Product Design",
-    titleLines: ["PRODUCT", "DESIGN"],
-    partLabel: "PART 1",
-    openerVariant: "product",
     description:
       "End-to-end digital products, fintech platforms, and scalable design systems.",
   },
   {
     slug: "ui-ux",
     title: "UI / UX",
-    titleLines: ["UI / UX", "SYSTEMS"],
-    partLabel: "PART 2",
-    openerVariant: "product",
     description:
       "Interface architecture, onboarding flows, and usability-focused redesigns.",
   },
   {
     slug: "social-media",
     title: "Social Media & Decks",
-    titleLines: ["SOCIAL MEDIA", "& DECKS"],
-    partLabel: "PART 3",
-    openerVariant: "social",
     description:
       "Editorial campaign visuals, investor pitch decks, and storytelling systems.",
   },
   {
     slug: "art-direction",
     title: "Art Direction & Branding",
-    titleLines: ["ART DIRECTION", "& BRANDING"],
-    partLabel: "PART 4",
-    openerVariant: "art",
     description:
       "Brand identity systems, typography hierarchies, and visual art direction.",
   },
   {
     slug: "engineering",
     title: "Engineering",
-    titleLines: ["CODING &", "ENGINEERING"],
-    partLabel: "PART 5",
-    openerVariant: "engineering",
     description:
       "Production web applications, architecture blueprints, and shipped software.",
   },

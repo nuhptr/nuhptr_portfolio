@@ -63,10 +63,10 @@ const bulletSections = [
       </h2>
       <ol class="space-y-2.5 text-sm leading-description text-ink">
         {bulletSection.items.map((itemText, itemIndex) => (
-          <li class="flex gap-3">
+          <li class="flex items-baseline gap-3">
             <span
               aria-hidden="true"
-              class="shrink-0 font-mono text-[11px] leading-description text-ink-subtle"
+              class="shrink-0 font-mono text-[11px] text-ink-subtle tabular-nums"
             >
               {String(itemIndex + 1).padStart(2, "0")}
             </span>

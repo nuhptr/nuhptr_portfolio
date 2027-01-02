@@ -34,12 +34,11 @@ const { profile, githubSummary } = Astro.props as AboutSectionProperties;
       </header>
 
       {profile.portraitImageUrl && (
-        <figure class="mt-8 aspect-4/5 max-w-sm overflow-hidden bg-neutral-100">
+        <figure class="mt-8 aspect-4/5 max-w-56 overflow-hidden bg-neutral-100 sm:max-w-64">
           <img
             src={profile.portraitImageUrl}
             alt={profile.portraitImageAlt || profile.fullName}
-            loading="eager"
-            fetchpriority="high"
+            loading="lazy"
             decoding="async"
             class="size-full object-cover grayscale transition-all duration-500 hover:grayscale-0"
           />

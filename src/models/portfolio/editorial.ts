@@ -3,19 +3,11 @@ import type { CaseStudyGalleryItem } from "./case-study";
 import type { PortfolioProject, ProjectMetric } from "./portfolio";
 
 /**
- * Visual theme variant for an editorial category chapter opener.
- */
-export type CategoryOpenerVariant = "product" | "social" | "art" | "engineering";
-
-/**
  * Represents a grouped editorial chapter of portfolio projects on the home index.
  */
 export interface ProjectCategoryGroup {
   readonly slug: string;
   readonly title: string;
-  readonly titleLines: readonly string[];
-  readonly partLabel: string;
-  readonly openerVariant: CategoryOpenerVariant;
   readonly description: string;
   readonly projects: readonly PortfolioProject[];
 }
