@@ -36,9 +36,14 @@ const recipientEmail = emailChannel ? emailChannel.href.replace("mailto:", "") :
   )}
 
   <div class="space-y-5">
-    <h2 class="font-mono text-[11px] font-medium tracking-wider text-ink-muted uppercase">
-      Project / Inquiry Request
-    </h2>
+    <div class="space-y-1.5">
+      <h2 class="font-mono text-[11px] font-medium tracking-wider text-ink-muted uppercase">
+        Project / Inquiry Request
+      </h2>
+      <p class="text-xs leading-description text-ink-subtle">
+        Based in Jakarta (WIB / UTC+7) · Typical response within 24 hours.
+      </p>
+    </div>
     <ContactRequestForm client:visible recipientEmail={recipientEmail} />
   </div>
 

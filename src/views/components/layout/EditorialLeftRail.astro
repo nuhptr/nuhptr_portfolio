@@ -49,15 +49,15 @@ const displayTitleClass =
         class="theme-invert h-5 w-auto"
       />
     </a>
-    {sidebarBadge && (
-      <div>
-        <span class="inline-block border border-amber-700/30 bg-amber-50 px-2 py-0.5 font-mono text-[10px] tracking-wider text-amber-900 uppercase">
-          {sidebarBadge}
-        </span>
-      </div>
-    )}
-    {(eyebrowIndex || sidebarSummary) && (
-      <div class="max-w-52 space-y-1.5">
+    {(sidebarBadge || eyebrowIndex || sidebarSummary) && (
+      <div class="max-w-52 space-y-2.5">
+        {sidebarBadge && (
+          <p>
+            <span class="inline-block border border-amber-700/30 bg-amber-50 px-2 py-0.5 font-mono text-[10px] tracking-wider text-amber-900 uppercase">
+              {sidebarBadge}
+            </span>
+          </p>
+        )}
         {eyebrowIndex && (
           <p class="font-mono text-[11px] tracking-wider text-ink-subtle uppercase">
             {eyebrowIndex}

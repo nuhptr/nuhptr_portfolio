@@ -16,6 +16,7 @@ export const UI_TRANSLATIONS: Readonly<Record<string, string>> = {
   pricing: "Harga",
   contact: "Kontak",
   work: "Karya",
+  "showcase deck": "Deck Karya",
   resume: "CV",
 
   // Sidebar summaries
@@ -23,8 +24,8 @@ export const UI_TRANSLATIONS: Readonly<Record<string, string>> = {
     "Desain minimalis, diperkuat oleh detail, sistem, dan kode.",
   "selected design systems, digital products, brand identities, and engineering.":
     "Pilihan sistem desain, produk digital, identitas merek, dan rekayasa web.",
-  "6+ years shipping fintech, ai, and marketplace products globally.":
-    "6+ tahun merilis produk fintech, AI, dan marketplace secara global.",
+  "7+ years shipping fintech, ai, and marketplace products globally.":
+    "7+ tahun merilis produk fintech, AI, dan marketplace secara global.",
   "deep-dive ux research, product flows, and system architecture studies.":
     "Studi mendalam riset UX, alur produk, dan arsitektur sistem.",
   "notes on product design, scalable design systems, and frontend craft.":
@@ -86,6 +87,7 @@ export const UI_TRANSLATIONS: Readonly<Record<string, string>> = {
   "continue reading": "Lanjut Membaca",
   "in this briefing": "Daftar Isi",
   "in this study": "Daftar Bagian",
+  "in progress · expanding": "Dalam Pengembangan",
   "on improving": "Sedang Disempurnakan",
   "business & user problem": "Masalah Bisnis & Pengguna",
   "validated research insights": "Temuan Riset Tervalidasi",

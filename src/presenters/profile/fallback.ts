@@ -40,7 +40,7 @@ function normalizeContactLabel(label: string): string {
   const trimmedLabel = label.trim();
 
   if (/^work\s+showcase$/i.test(trimmedLabel)) {
-    return "Work";
+    return "Showcase Deck";
   }
 
   if (/^short\s+resume$/i.test(trimmedLabel)) {

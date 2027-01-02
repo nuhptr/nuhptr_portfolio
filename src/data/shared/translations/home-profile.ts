@@ -33,14 +33,12 @@ export const HOME_PROFILE_TRANSLATIONS: Readonly<Record<string, string>> = {
   "education:": "Pendidikan:",
   "languages:": "Bahasa:",
   certifications: "Sertifikasi",
-  "diploma in computer science · uxcel & lab.thethinker.design":
-    "Diploma Ilmu Komputer · Uxcel & Lab.thethinker.design",
+  "diploma in computer science — lampung university · ux coursework at uxcel & lab.thethinker.design":
+    "Diploma Ilmu Komputer — Universitas Lampung · Kursus UX di Uxcel & Lab.thethinker.design",
   "indonesian (native) · english (business)":
     "Indonesia (Penutur Asli) · Inggris (Bisnis)",
-  "ui, ux, ui/ux & product designer certification — uxcel":
-    "Sertifikasi UI, UX, UI/UX & Product Designer — Uxcel",
-  "design mentor — uxcel & the design thinker":
-    "Mentor Desain — Uxcel & The Design Thinker",
+  "product & ui/ux designer certification — uxcel":
+    "Sertifikasi Product & UI/UX Designer — Uxcel",
   "user experience fundamentals — udemy": "Dasar-Dasar User Experience — Udemy",
   "github contributions": "Kontribusi GitHub",
   "contributions in the last year": "kontribusi dalam setahun terakhir",
@@ -52,6 +50,8 @@ export const HOME_PROFILE_TRANSLATIONS: Readonly<Record<string, string>> = {
     "Tersedia untuk peluang kolaborasi Senior Product, UI/UX, Sistem Desain, dan Frontend Engineering.",
   "based in jakarta selatan, indonesia · open to remote & hybrid":
     "Berbasis di Jakarta Selatan, Indonesia · Terbuka untuk Remote & Hybrid",
+  "based in jakarta (wib / utc+7) · typical response within 24 hours.":
+    "Berbasis di Jakarta (WIB / UTC+7) · Rata-rata balasan dalam 24 jam.",
 
   // Shared prompts & index headers
   "notes on product design, design systems, visual craft, and frontend engineering.":

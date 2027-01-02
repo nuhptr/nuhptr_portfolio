@@ -15,24 +15,35 @@ const ENRICHED_STORIES_BY_SLUG: Record<string, EnrichedBlogStory> = {
 };
 
 const MINIMUM_FULL_STORY_BLOCK_COUNT = 12;
+const WORDS_PER_MINUTE = 200;
 
 /**
- * Enriches short Sanity placeholder articles with full-length 5W+1H storytelling
- * narratives while deferring automatically once a longer body is published in Sanity.
+ * Estimates article reading time dynamically from the total word count of its Portable Text blocks.
+ */
+function calculateReadingTime(blocks: readonly PortableTextBlock[]): string {
+  const totalWords = blocks.reduce((wordSum, block) => {
+    const blockText = (block.children ?? []).map((span) => span.text).join(" ");
+    const wordsInBlock = blockText.trim().split(/\s+/).filter(Boolean).length;
+    return wordSum + wordsInBlock;
+  }, 0);
+
+  const estimatedMinutes = Math.max(1, Math.ceil(totalWords / WORDS_PER_MINUTE));
+  return `${estimatedMinutes} min read`;
+}
+
+/**
+ * Enriches short Sanity placeholder articles with full-length 5W+1H narratives
+ * and always computes reading time dynamically from the final article body.
  */
 export function enrichBlogStoryIfShort(post: BlogPost): BlogPost {
-  if (post.body.length >= MINIMUM_FULL_STORY_BLOCK_COUNT) {
-    return post;
-  }
-
-  const enrichedStory = ENRICHED_STORIES_BY_SLUG[post.slug];
-  if (!enrichedStory) {
-    return post;
-  }
+  const resolvedBody =
+    post.body.length >= MINIMUM_FULL_STORY_BLOCK_COUNT
+      ? post.body
+      : (ENRICHED_STORIES_BY_SLUG[post.slug]?.body ?? post.body);
 
   return {
     ...post,
-    readingTime: enrichedStory.readingTime,
-    body: enrichedStory.body,
+    body: resolvedBody,
+    readingTime: calculateReadingTime(resolvedBody),
   };
 }

@@ -15,9 +15,10 @@ function resolveIndonesianText(trimmedText: string): string | undefined {
   const exactMatch = INDONESIAN_UI_TRANSLATIONS[normalizedKey];
   if (exactMatch) return exactMatch;
 
-  const countMatch = /^(\d+)\s+(works?|projects?|roles?|articles?|stud(?:y|ies))$/i.exec(
-    normalizedKey,
-  );
+  const countMatch =
+    /^(\d+)\s+(works?|projects?|roles?|articles?|case\s+stud(?:y|ies)|stud(?:y|ies))$/i.exec(
+      normalizedKey,
+    );
   if (!countMatch) return undefined;
 
   const rawUnit = countMatch[2].toLowerCase();
@@ -27,8 +28,8 @@ function resolveIndonesianText(trimmedText: string): string | undefined {
       ? "proyek"
       : rawUnit.startsWith("article")
         ? "artikel"
-        : rawUnit.startsWith("stud")
-          ? "studi"
+        : rawUnit.includes("stud")
+          ? "studi kasus"
           : "peran";
   return `${countMatch[1]} ${countUnit}`;
 }

@@ -20,8 +20,8 @@ export const EDITORIAL_INDEX_TRANSLATIONS: Readonly<Record<string, string>> = {
   "makanlek — culinary discovery ux research": "MakanLek — Riset UX Eksplorasi Kuliner",
   "end-to-end discovery research mapping local dining habits, persona motivations, and information architecture for a culinary discovery product.":
     "Riset eksplorasi menyeluruh yang memetakan kebiasaan makan lokal, motivasi persona, dan arsitektur informasi untuk produk eksplorasi kuliner.",
-  "psikologi — mental health access ux research":
-    "Psikologi — Riset UX Akses Kesehatan Mental",
+  "digital psychology — mental health access ux research":
+    "Psikologi Digital — Riset UX Akses Kesehatan Mental",
   "behavioral research addressing hesitation, privacy anxiety, and onboarding drop-off for first-time digital psychology consultation users.":
     "Riset perilaku untuk mengatasi keraguan, kecemasan privasi, dan drop-off onboarding bagi pengguna konsultasi psikologi digital pertama kali.",
   "ayana — hospitality operational flow architecture":
