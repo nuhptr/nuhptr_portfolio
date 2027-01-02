@@ -25,12 +25,17 @@ function extractBlockText(block: PortableTextBlock): string {
 }
 
 let hasRenderedLeadParagraph = false;
+let bulletIndex = 0;
 ---
 
 <div class="max-w-prose space-y-4 text-base leading-relaxed text-ink">
   {blocks.map((block) => {
     const textContent = extractBlockText(block);
     if (!textContent.trim()) return null;
+
+    if (block.listItem !== "bullet") {
+      bulletIndex = 0;
+    }
 
     if (block.style === "h2") {
       return (
@@ -53,16 +58,23 @@ let hasRenderedLeadParagraph = false;
 
     if (block.style === "blockquote") {
       return (
-        <blockquote class="my-8 border-l-2 border-ink py-1 pl-6 text-lg leading-relaxed font-normal tracking-heading text-ink sm:text-xl">
+        <blockquote class="my-6 border-l border-ink-subtle/50 py-1 pl-5 text-base leading-relaxed font-normal text-ink-muted sm:text-lg">
           {textContent}
         </blockquote>
       );
     }
 
     if (block.listItem === "bullet") {
+      bulletIndex += 1;
+      const formattedIndex = String(bulletIndex).padStart(2, "0");
       return (
-        <p class="flex gap-3 pl-1 text-[15px] leading-normal text-ink">
-          <span class="font-mono text-ink-muted">—</span>
+        <p class="flex gap-3 pl-1 text-[15px] leading-relaxed text-ink">
+          <span
+            aria-hidden="true"
+            class="shrink-0 font-mono text-[11px] leading-relaxed text-ink-subtle"
+          >
+            {formattedIndex}
+          </span>
           <span>{textContent}</span>
         </p>
       );

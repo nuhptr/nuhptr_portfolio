@@ -15,40 +15,37 @@ interface BlogDetailHeaderProperties {
 const { post } = Astro.props as BlogDetailHeaderProperties;
 ---
 
-<header class="space-y-6 border-b border-hairline pb-8">
-  <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] tracking-wider text-ink-muted uppercase">
-    <span>
-      {post.category}
-      {post.readingTime ? ` · ${post.readingTime}` : ""}
-    </span>
-    <span>
-      {post.authorName} · {post.publishedAt}
-    </span>
-  </div>
-
+<header class="space-y-5 border-b border-hairline pb-7">
   <h1 class="max-w-xl text-2xl leading-[1.25] font-semibold tracking-section-heading text-ink sm:text-3xl">
     {post.title}
   </h1>
+
+  <p class="font-mono text-[11px] tracking-wider text-ink-muted uppercase">
+    {[post.authorName, post.publishedAt, post.readingTime].filter(Boolean).join(" · ")}
+  </p>
 
   {post.excerpt && (
     <p class="text-base leading-relaxed text-ink-muted sm:text-lg">{post.excerpt}</p>
   )}
 
   {post.keyTakeaways.length > 0 && (
-    <div class="border-y border-ink/15 bg-neutral-50/80 px-5 py-6 sm:px-6">
-      <p class="font-mono text-[11px] font-medium tracking-wider text-ink uppercase">
+    <div class="border-t border-hairline pt-6">
+      <p class="font-mono text-[11px] font-medium tracking-wider text-ink-muted uppercase">
         Executive Summary · Key Takeaways
       </p>
-      <ul class="mt-4 space-y-3.5">
+      <ol class="mt-3.5 space-y-2.5">
         {post.keyTakeaways.map((takeaway, takeawayIndex) => (
           <li class="flex gap-3 text-sm leading-relaxed text-ink">
-            <span class="shrink-0 font-mono text-[11px] text-ink-muted">
-              0{takeawayIndex + 1}
+            <span
+              aria-hidden="true"
+              class="shrink-0 font-mono text-[11px] leading-relaxed text-ink-subtle"
+            >
+              {String(takeawayIndex + 1).padStart(2, "0")}
             </span>
             <span>{takeaway}</span>
           </li>
         ))}
-      </ul>
+      </ol>
     </div>
   )}
 </header>
