@@ -56,13 +56,15 @@ const {
     <ClientLogoMarquee logos={trustedLogos} />
   </header>
 
-  <PricingPackagesView
-    client:idle
-    tiers={tiers}
-    addons={addons}
-    mentorship={mentorship}
-    mentorshipHref={mentorshipHref}
-  />
+  <div>
+    <PricingPackagesView
+      client:idle
+      tiers={tiers}
+      addons={addons}
+      mentorship={mentorship}
+      mentorshipHref={mentorshipHref}
+    />
+  </div>
 
   <PricingProcessAndFaq
     processSteps={processSteps}
