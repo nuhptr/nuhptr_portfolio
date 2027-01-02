@@ -38,7 +38,7 @@ const filterOptions = categories.map((categoryGroup) => ({
     <section
       id={categoryGroup.slug}
       data-category-section={categoryGroup.slug}
-      class="py-16 first:pt-12 last:pb-0"
+      class="py-8 first:pt-7 last:pb-0"
     >
       <CategoryOpener
         variant={categoryGroup.openerVariant}
@@ -48,13 +48,13 @@ const filterOptions = categories.map((categoryGroup) => ({
       />
 
       {categoryGroup.description && (
-        <p class="mt-6 text-sm leading-relaxed text-ink-muted">
+        <p class="mt-5 text-sm leading-relaxed text-ink-muted">
           {categoryGroup.description}
         </p>
       )}
 
       {categoryGroup.projects.length > 0 ? (
-        <ul class="mt-10 divide-y divide-hairline/70">
+        <ul class="mt-6 divide-y divide-hairline/70">
           {categoryGroup.projects.map((project) => {
             const searchableText = [
               project.title,
