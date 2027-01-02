@@ -13,6 +13,10 @@ export const PRICING_EXTRA_TRANSLATIONS: Readonly<Record<string, string>> = {
   "clickable fundraising prototype": "Prototipe Interaktif Fundraising",
   "interactive figma prototype of your core product vision built to win seed or series a investor conviction.":
     "Prototipe Figma interaktif dari visi produk inti Anda untuk meyakinkan investor tahap Seed maupun Series A.",
+  "1–2 weeks": "1–2 Minggu",
+  "5–7 days": "5–7 Hari",
+  "3–5 days": "3–5 Hari",
+  "1 week": "1 Minggu",
 
   // 1-on-1 session
   "1-on-1 ux, portfolio & career session": "Sesi 1-on-1 UX, Portofolio & Karier",

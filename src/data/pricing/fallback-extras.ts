@@ -15,8 +15,8 @@ export const FREELANCE_PRICING_ADDONS: readonly PricingAddonService[] = [
     title: "Landing Page Design & Astro Build",
     scope:
       "High-converting responsive landing page designed in Figma and shipped in production-ready Astro + Tailwind CSS.",
-    priceIdr: "Rp 9.000.000",
-    priceUsd: "$1,100",
+    priceIdr: "Rp 5.500.000",
+    priceUsd: "$650",
     turnaround: "1–2 Weeks",
   },
   {
@@ -24,8 +24,8 @@ export const FREELANCE_PRICING_ADDONS: readonly PricingAddonService[] = [
     title: "Investor Pitch Deck Design",
     scope:
       "Narrative restructuring and cohesive visual slide system (12–16 slides) tailored for seed or Series A fundraising.",
-    priceIdr: "Rp 6.500.000",
-    priceUsd: "$750",
+    priceIdr: "Rp 3.500.000",
+    priceUsd: "$400",
     turnaround: "5–7 Days",
   },
   {
@@ -33,9 +33,9 @@ export const FREELANCE_PRICING_ADDONS: readonly PricingAddonService[] = [
     title: "Clickable Fundraising Prototype",
     scope:
       "Interactive Figma prototype of your core product vision built to win seed or Series A investor conviction.",
-    priceIdr: "Rp 8.500.000",
-    priceUsd: "$900",
-    turnaround: "1 Week",
+    priceIdr: "Rp 3.000.000",
+    priceUsd: "$350",
+    turnaround: "3–5 Days",
   },
 ];
 
