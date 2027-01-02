@@ -55,6 +55,14 @@ export interface PricingFaqItem {
 }
 
 /**
+ * Represents a client brand logo rendered inside the editorial trust marquee.
+ */
+export interface ClientLogoItem {
+  readonly name: string;
+  readonly src: string;
+}
+
+/**
  * Aggregates all structured content required to render the Freelance Pricing page.
  */
 export interface FreelancePricingPageData {
@@ -62,6 +70,7 @@ export interface FreelancePricingPageData {
   readonly subtext: string;
   readonly availabilityNote: string;
   readonly trustedTeams: readonly string[];
+  readonly trustedLogos: readonly ClientLogoItem[];
   readonly trustBadges: readonly string[];
   readonly tiers: readonly PricingEngagementTier[];
   readonly addons: readonly PricingAddonService[];

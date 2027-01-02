@@ -16,6 +16,8 @@
   --color-ink-subtle: #a3a3a3;
   --color-row-hover: #e5e5e5;
   --color-hairline: #ebebeb;
+  --color-accent: #0047ff;
+  --color-accent-hover: #0038cc;
 }
 
 @layer base {
@@ -69,4 +71,46 @@
 .section-defer {
   content-visibility: auto;
   contain-intrinsic-size: auto 600px;
+}
+
+@keyframes client-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.client-marquee-mask {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 10%,
+    black 90%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 10%,
+    black 90%,
+    transparent 100%
+  );
+}
+
+.client-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: client-marquee 26s linear infinite;
+}
+
+.client-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .client-marquee-track {
+    animation: none;
+  }
 }

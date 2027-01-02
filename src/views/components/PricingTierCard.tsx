@@ -23,12 +23,13 @@ export function PricingTierCard({ tier, currency }: PricingTierCardProperties) {
   const badgeText = tier.badgeLabel ?? (tier.isFeatured ? "Recommended" : undefined);
   const metadataParts = [tier.cadence, tier.turnaround, tier.scopeCap].filter(Boolean);
   const primaryCtaClass = tier.isFeatured
-    ? "border border-ink bg-ink px-4 py-2 font-mono text-[11px] font-medium tracking-wider text-canvas uppercase transition-opacity hover:opacity-80"
+    ? "border border-accent bg-accent px-4 py-2 font-mono text-[11px] font-medium tracking-wider text-white uppercase transition-colors hover:border-accent-hover hover:bg-accent-hover"
     : "border border-hairline px-3.5 py-2 font-mono text-[11px] font-medium tracking-wider text-ink uppercase transition-colors hover:border-ink";
+  const footerNote = tier.riskReversalNote || tier.idealFor;
 
   return (
-    <li className="py-7 first:pt-6">
-      <div className="space-y-2.5">
+    <li className="py-6 first:pt-5">
+      <div className="space-y-2">
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
           <div className="flex min-w-0 flex-wrap items-center gap-2.5">
             <span className="text-ink-subtle font-mono text-xs tabular-nums">
@@ -38,7 +39,7 @@ export function PricingTierCard({ tier, currency }: PricingTierCardProperties) {
               {tier.name}
             </h3>
             {badgeText && (
-              <span className="border-hairline text-ink-muted border px-2 py-0.5 font-mono text-[10px] tracking-wider uppercase">
+              <span className="border-accent/25 bg-accent/5 text-accent border px-2 py-0.5 font-mono text-[10px] tracking-wider uppercase">
                 {badgeText}
               </span>
             )}
@@ -61,7 +62,7 @@ export function PricingTierCard({ tier, currency }: PricingTierCardProperties) {
         <p className="text-ink-muted max-w-xl text-sm leading-relaxed">{tier.tagline}</p>
       </div>
 
-      <ol className="mt-5 space-y-2">
+      <ol className="mt-4 space-y-1.5">
         {tier.deliverables.map((deliverableText, deliverableIndex) => (
           <li
             key={`${tier.indexLabel}-${deliverableIndex}`}
@@ -75,17 +76,8 @@ export function PricingTierCard({ tier, currency }: PricingTierCardProperties) {
         ))}
       </ol>
 
-      {tier.riskReversalNote && (
-        <p className="text-ink-muted mt-4 text-xs">{tier.riskReversalNote}</p>
-      )}
-
-      <div className="mt-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-center sm:gap-6">
-        <p className="text-ink-muted text-xs leading-relaxed">
-          <span className="text-ink-subtle font-mono text-[11px] uppercase">
-            Ideal for:
-          </span>{" "}
-          {tier.idealFor}
-        </p>
+      <div className="mt-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-center sm:gap-6">
+        <p className="text-ink-muted max-w-sm text-xs leading-relaxed">{footerNote}</p>
 
         <div className="flex shrink-0 flex-wrap items-center gap-4">
           <a href={tier.briefHref} className={primaryCtaClass}>

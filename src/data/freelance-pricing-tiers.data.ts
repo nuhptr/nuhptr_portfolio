@@ -19,12 +19,11 @@ export const FREELANCE_PRICING_TIERS: readonly PricingEngagementTier[] = [
     idealFor: "Live SaaS products or MVPs looking to unblock activation and conversion.",
     deliverables: [
       "Pinpoint conversion leaks & onboarding friction",
-      "Prioritized UX & revenue-impact roadmap in FigJam",
       "3–5 redesigned high-impact screens ready to ship",
-      "Recorded executive walkthrough for product & eng",
+      "Prioritized FigJam roadmap & executive walkthrough",
     ],
     riskReversalNote:
-      "50% credited toward a full Product Design Sprint if booked within 30 days.",
+      "50% credited toward a full Product Sprint if booked within 30 days.",
     ctaLabel: "Start Brief",
   },
   {
@@ -41,12 +40,11 @@ export const FREELANCE_PRICING_TIERS: readonly PricingEngagementTier[] = [
     scopeCap: "Up to 15 core screens",
     idealFor: "Seed to Series B teams shipping a new product or overhauling core flows.",
     deliverables: [
-      "Conversion-focused user flows & information architecture",
-      "High-fidelity responsive UI across up to 15 core screens",
+      "Conversion-focused flows & responsive UI (up to 15 screens)",
       "Dev-ready Figma tokens & reusable component library",
       "Interactive prototype & clean engineering handoff spec",
     ],
-    riskReversalNote: "Two structured revision cycles per milestone · 100% IP transfer.",
+    riskReversalNote: "Two revision cycles per milestone · 100% IP transfer.",
     badgeLabel: "Most Chosen",
     isFeatured: true,
     ctaLabel: "Start Brief",
@@ -65,11 +63,11 @@ export const FREELANCE_PRICING_TIERS: readonly PricingEngagementTier[] = [
     scopeCap: "Full visual kit",
     idealFor: "Founders launching a new product brand or repositioning for growth.",
     deliverables: [
-      "Distinctive logo system & visual positioning",
-      "Scalable typography, color & UI brand tokens",
+      "Distinctive logo system, typography & color tokens",
       "Concise brand guidelines built for product & marketing",
       "Investor pitch deck & social launch templates",
     ],
+    riskReversalNote: "Full vector source files & usage rights transferred.",
     ctaLabel: "Start Brief",
   },
   {
@@ -86,9 +84,8 @@ export const FREELANCE_PRICING_TIERS: readonly PricingEngagementTier[] = [
     scopeCap: "Async senior partner",
     idealFor: "Product teams needing continuous senior UX and Astro / Next.js execution.",
     deliverables: [
-      "Continuous async product UX & feature iteration",
-      "Ongoing design system governance & QA reviews",
-      "Production Astro / Next.js frontend polish",
+      "Continuous async product UX & design system governance",
+      "Production Astro / Next.js frontend polish & QA",
       "Weekly sync integrated into Slack & Linear",
     ],
     riskReversalNote: "Fraction of a full-time senior hire — pause or cancel anytime.",

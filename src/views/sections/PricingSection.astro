@@ -4,10 +4,12 @@
  * interactive currency-synced packages & add-ons island, workflow steps, and FAQs.
  */
 import type {
+  ClientLogoItem,
   PricingAddonService,
   PricingFaqItem,
   PricingProcessStep,
 } from "@models/pricing.model";
+import ClientLogoMarquee from "@views/components/ClientLogoMarquee.astro";
 import { PricingPackagesView } from "@views/components/PricingPackagesView";
 import type { PricingTierWithLink } from "@views/components/PricingTierCard";
 import PricingProcessAndFaq from "@views/components/PricingProcessAndFaq.astro";
@@ -18,7 +20,7 @@ import PricingProcessAndFaq from "@views/components/PricingProcessAndFaq.astro";
 interface PricingSectionProperties {
   headline: string;
   subtext: string;
-  trustedTeams: readonly string[];
+  trustedLogos: readonly ClientLogoItem[];
   trustBadges: readonly string[];
   tiers: readonly PricingTierWithLink[];
   addons: readonly PricingAddonService[];
@@ -30,7 +32,7 @@ interface PricingSectionProperties {
 const {
   headline,
   subtext,
-  trustedTeams,
+  trustedLogos,
   trustBadges,
   tiers,
   addons,
@@ -38,7 +40,6 @@ const {
   faqs,
   availabilityNote,
 } = Astro.props as PricingSectionProperties;
-const hasCredibilityStrip = trustedTeams.length > 0 || trustBadges.length > 0;
 ---
 
 <section aria-label="Freelance pricing and engagement options" class="space-y-8">
@@ -47,21 +48,13 @@ const hasCredibilityStrip = trustedTeams.length > 0 || trustBadges.length > 0;
       {headline}
     </p>
     {subtext && <p class="font-mono text-xs text-ink-muted uppercase">{subtext}</p>}
-    {hasCredibilityStrip && (
-      <div class="space-y-1.5 border-t border-hairline/70 pt-4">
-        {trustedTeams.length > 0 && (
-          <p class="font-mono text-[10px] tracking-wider text-ink-subtle uppercase">
-            Trusted by teams at{" "}
-            <span class="text-ink-muted">{trustedTeams.join(" · ")}</span>
-          </p>
-        )}
-        {trustBadges.length > 0 && (
-          <p class="font-mono text-[10px] tracking-wider text-ink-muted uppercase">
-            {trustBadges.join(" · ")}
-          </p>
-        )}
-      </div>
+    {trustBadges.length > 0 && (
+      <p class="flex items-center gap-2 font-mono text-[10px] tracking-wider text-ink-muted uppercase">
+        <span aria-hidden="true" class="size-1.5 shrink-0 rounded-full bg-accent"></span>
+        <span>{trustBadges.join(" · ")}</span>
+      </p>
     )}
+    <ClientLogoMarquee logos={trustedLogos} />
   </header>
 
   <PricingPackagesView client:idle tiers={tiers} addons={addons} />
