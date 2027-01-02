@@ -101,8 +101,8 @@ const artworkLayers = OPENER_ARTWORK_LAYERS[variant];
     <img
       src={layer.assetPath}
       alt=""
-      loading="lazy"
-      decoding="async"
+      loading="eager"
+      decoding="sync"
       class:list={["pointer-events-none absolute", layer.positionClass]}
     />
   ))}

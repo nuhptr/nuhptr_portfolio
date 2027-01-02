@@ -43,15 +43,14 @@ export function WorksFilterToolbar({
     return () => document.removeEventListener("mousedown", handleOutsideClick);
   }, []);
 
-  useEffect(() => {
-    setVisibleCount(applyWorksFilter(searchQuery, selectedSlug));
-  }, [searchQuery, selectedSlug]);
-
-  const activeCategoryLabel =
-    categories.find((option) => option.slug === selectedSlug)?.title ?? "";
+  const updateFilter = (nextQuery: string, nextSlug: string) => {
+    setSearchQuery(nextQuery);
+    setSelectedSlug(nextSlug);
+    setVisibleCount(applyWorksFilter(nextQuery, nextSlug));
+  };
 
   const selectCategory = (slug: string) => {
-    setSelectedSlug(slug);
+    updateFilter(searchQuery, slug);
     setIsMenuOpen(false);
   };
 
@@ -62,7 +61,7 @@ export function WorksFilterToolbar({
         <input
           type="search"
           value={searchQuery}
-          onChange={(changeEvent) => setSearchQuery(changeEvent.target.value)}
+          onChange={(changeEvent) => updateFilter(changeEvent.target.value, selectedSlug)}
           placeholder="Search works..."
           aria-label="Search works"
           className="text-ink placeholder:text-ink-subtle w-full bg-transparent text-sm focus:outline-none"
@@ -70,7 +69,7 @@ export function WorksFilterToolbar({
         {searchQuery && (
           <button
             type="button"
-            onClick={() => setSearchQuery("")}
+            onClick={() => updateFilter("", selectedSlug)}
             aria-label="Clear search"
             className="text-ink-subtle hover:text-ink transition-colors"
           >
@@ -79,9 +78,8 @@ export function WorksFilterToolbar({
         )}
       </label>
 
-      <div className="flex shrink-0 items-center gap-4">
-        <span className="text-ink-subtle font-mono text-[11px] tracking-wider uppercase">
-          {activeCategoryLabel ? `${activeCategoryLabel} · ` : ""}
+      <div className="flex shrink-0 items-center gap-3">
+        <span className="text-ink-subtle font-mono text-[11px] tracking-wider uppercase tabular-nums">
           {visibleCount} works
         </span>
 

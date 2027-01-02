@@ -23,6 +23,7 @@
     color: var(--color-ink);
     font-family: var(--font-sans);
     letter-spacing: var(--tracking-body);
+    scrollbar-gutter: stable;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
