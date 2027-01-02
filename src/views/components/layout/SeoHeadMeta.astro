@@ -1,0 +1,103 @@
+---
+/**
+ * Emits canonical URL, Open Graph, Twitter Card, and JSON-LD structured data
+ * (WebSite, Person with sameAs backlinks, and optional BreadcrumbList) for SEO.
+ */
+import type { BreadcrumbTrailItem } from "@models/portfolio/editorial";
+
+/**
+ * Presentation props for head SEO metadata and structured data tags.
+ */
+interface SeoHeadMetaProperties {
+  title: string;
+  description: string;
+  ogType?: "website" | "article";
+  ogImage?: string;
+  sameAsUrls?: readonly string[];
+  breadcrumbs?: readonly BreadcrumbTrailItem[];
+}
+
+const DEFAULT_SAME_AS_URLS = [
+  "https://github.com/nuhptr",
+  "https://linkedin.com/in/adikuhaku/",
+];
+
+const {
+  title,
+  description,
+  ogType = "website",
+  ogImage = "/openers/about-hero.png",
+  sameAsUrls = [],
+  breadcrumbs = [],
+} = Astro.props as SeoHeadMetaProperties;
+
+const siteOrigin =
+  Astro.site?.toString().replace(/\/$/, "") ?? "https://nuhptr.vercel.app";
+const canonicalUrl = new URL(Astro.url.pathname, `${siteOrigin}/`).toString();
+const resolvedImageUrl = ogImage.startsWith("http")
+  ? ogImage
+  : new URL(ogImage, `${siteOrigin}/`).toString();
+
+const mergedSameAsUrls = Array.from(
+  new Set(
+    [...sameAsUrls, ...DEFAULT_SAME_AS_URLS].filter((candidateUrl) =>
+      candidateUrl.startsWith("https://"),
+    ),
+  ),
+);
+
+const structuredGraph: Record<string, unknown>[] = [
+  {
+    "@type": "WebSite",
+    "@id": `${siteOrigin}/#website`,
+    url: `${siteOrigin}/`,
+    name: "nuhptr — Adi Nugraha Putra",
+    description,
+    inLanguage: ["en", "id"],
+  },
+  {
+    "@type": "Person",
+    "@id": `${siteOrigin}/#person`,
+    name: "Adi Nugraha Putra",
+    alternateName: "nuhptr",
+    url: `${siteOrigin}/`,
+    jobTitle: "Senior Product & UI/UX Designer",
+    image: `${siteOrigin}/logo.png`,
+    sameAs: mergedSameAsUrls,
+  },
+];
+
+if (breadcrumbs.length > 0) {
+  structuredGraph.push({
+    "@type": "BreadcrumbList",
+    itemListElement: breadcrumbs.map((crumb, crumbIndex) => ({
+      "@type": "ListItem",
+      position: crumbIndex + 1,
+      name: crumb.label,
+      item: crumb.href ? new URL(crumb.href, `${siteOrigin}/`).toString() : canonicalUrl,
+    })),
+  });
+}
+
+const structuredDataJson = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": structuredGraph,
+});
+---
+
+<link rel="canonical" href={canonicalUrl} />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="author" content="Adi Nugraha Putra" />
+<meta property="og:type" content={ogType} />
+<meta property="og:site_name" content="nuhptr" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:image" content={resolvedImageUrl} />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="id_ID" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={resolvedImageUrl} />
+<script type="application/ld+json" set:html={structuredDataJson} />

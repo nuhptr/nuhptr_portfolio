@@ -6,6 +6,8 @@
 import "@fontsource-variable/geist";
 import "@fontsource-variable/geist-mono";
 import "@styles/global.css";
+import type { BreadcrumbTrailItem } from "@models/portfolio/editorial";
+import SeoHeadMeta from "@views/components/layout/SeoHeadMeta.astro";
 
 /**
  * Presentation contract for the base document shell.
@@ -13,11 +15,19 @@ import "@styles/global.css";
 interface BaseLayoutProperties {
   title: string;
   description?: string;
+  ogType?: "website" | "article";
+  ogImage?: string;
+  sameAsUrls?: readonly string[];
+  breadcrumbs?: readonly BreadcrumbTrailItem[];
 }
 
 const {
   title,
   description = "Minimalist portfolio of Adi Nugraha Putra — Senior Product & UI/UX Designer.",
+  ogType = "website",
+  ogImage,
+  sameAsUrls = [],
+  breadcrumbs = [],
 } = Astro.props as BaseLayoutProperties;
 ---
 
@@ -27,16 +37,19 @@ const {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    <SeoHeadMeta
+      title={title}
+      description={description}
+      ogType={ogType}
+      ogImage={ogImage}
+      sameAsUrls={sameAsUrls}
+      breadcrumbs={breadcrumbs}
+    />
     <script is:inline>
       try {
         const rootElement = document.documentElement;
         const storedTheme = localStorage.getItem("nuhptr-theme");
-        const resolvedTheme =
-          storedTheme === "dark" || storedTheme === "light"
-            ? storedTheme
-            : window.matchMedia("(prefers-color-scheme: dark)").matches
-              ? "dark"
-              : "light";
+        const resolvedTheme = storedTheme === "dark" ? "dark" : "light";
         rootElement.dataset.theme = resolvedTheme;
 
         const storedLocale = localStorage.getItem("nuhptr-locale");

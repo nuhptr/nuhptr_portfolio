@@ -52,7 +52,7 @@ const { navigationColumns, contactChannels, activePath } =
           <a
             href={channel.href}
             target={channel.isExternal ? "_blank" : undefined}
-            rel={channel.isExternal ? "noopener noreferrer" : undefined}
+            rel={channel.isExternal ? "me noopener noreferrer" : undefined}
             class="transition-colors hover:text-ink"
           >
             {channel.label}

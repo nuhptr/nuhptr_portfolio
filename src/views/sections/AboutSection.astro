@@ -26,6 +26,18 @@ const { profile, githubSummary } = Astro.props as AboutSectionProperties;
         <p class="max-w-xl text-xl leading-[1.25] font-medium tracking-section-heading text-ink sm:text-2xl">
           {profile.headline}
         </p>
+        <figure class="mt-6 overflow-hidden border border-hairline/70">
+          <img
+            src="/openers/about-hero.png"
+            alt="Adi Nugraha Putra — For your company, catch me"
+            width="1142"
+            height="1002"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+            class="theme-invert block h-auto w-full"
+          />
+        </figure>
         <div class="mt-6 space-y-4 text-sm leading-description text-ink-muted">
           {(profile.bioParagraphs ?? []).map((paragraphText) => (
             <p>{paragraphText}</p>
@@ -34,12 +46,11 @@ const { profile, githubSummary } = Astro.props as AboutSectionProperties;
       </header>
 
       {profile.portraitImageUrl && (
-        <figure class="mt-8 aspect-4/5 max-w-sm overflow-hidden bg-neutral-100">
+        <figure class="mt-8 aspect-4/5 max-w-56 overflow-hidden bg-neutral-100 sm:max-w-64">
           <img
             src={profile.portraitImageUrl}
             alt={profile.portraitImageAlt || profile.fullName}
-            loading="eager"
-            fetchpriority="high"
+            loading="lazy"
             decoding="async"
             class="size-full object-cover grayscale transition-all duration-500 hover:grayscale-0"
           />

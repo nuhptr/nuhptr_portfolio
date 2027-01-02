@@ -11,6 +11,7 @@ import type { NavigationColumn } from "@models/portfolio/portfolio";
 import type { ContactChannel } from "@models/profile/profile";
 import EditorialBreadcrumbs from "@views/components/layout/EditorialBreadcrumbs.astro";
 import EditorialLeftRail from "@views/components/layout/EditorialLeftRail.astro";
+import EditorialMobileFooter from "@views/components/layout/EditorialMobileFooter.astro";
 import EditorialMobileHeader from "@views/components/layout/EditorialMobileHeader.astro";
 import EditorialRightRail from "@views/components/layout/EditorialRightRail.astro";
 import ReadingProgressBar from "@views/components/layout/ReadingProgressBar.astro";
@@ -55,9 +56,17 @@ const {
 
 const navigationLinks = navigationColumns.flatMap((column) => column.items);
 const resolvedBrandName = brandName || "nuhptr";
+const externalSameAsUrls = contactChannels
+  .filter((channel) => channel.isExternal && channel.href.startsWith("https://"))
+  .map((channel) => channel.href);
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout
+  title={title}
+  description={description}
+  sameAsUrls={externalSameAsUrls}
+  breadcrumbs={breadcrumbs}
+>
   {showReadingProgress && <ReadingProgressBar />}
   <EditorialMobileHeader
     brandName={resolvedBrandName}
@@ -67,7 +76,7 @@ const resolvedBrandName = brandName || "nuhptr";
     useCenterHeading={useCenterHeading}
   />
 
-  <div class="grid min-h-dvh grid-cols-1 lg:grid-cols-12">
+  <div class="grid min-h-dvh grid-cols-1 overflow-x-clip lg:grid-cols-12">
     <EditorialLeftRail
       brandName={resolvedBrandName}
       sidebarBadge={sidebarBadge}
@@ -80,7 +89,7 @@ const resolvedBrandName = brandName || "nuhptr";
       <slot name="sidebar" />
     </EditorialLeftRail>
 
-    <main class="px-6 py-10 sm:px-10 lg:col-span-6 lg:px-14 lg:py-10 xl:px-20 xl:py-12">
+    <main class="px-6 py-8 sm:px-10 sm:py-10 lg:col-span-6 lg:px-14 lg:py-10 xl:px-20 xl:py-12">
       <EditorialBreadcrumbs breadcrumbs={breadcrumbs} />
       <slot />
     </main>
@@ -91,4 +100,6 @@ const resolvedBrandName = brandName || "nuhptr";
       activePath={activePath}
     />
   </div>
+
+  <EditorialMobileFooter contactChannels={contactChannels} />
 </BaseLayout>

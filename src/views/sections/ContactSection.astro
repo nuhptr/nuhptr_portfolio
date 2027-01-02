@@ -46,7 +46,7 @@ const recipientEmail = emailChannel ? emailChannel.href.replace("mailto:", "") :
             <a
               href={channel.href}
               target={channel.isExternal ? "_blank" : undefined}
-              rel={channel.isExternal ? "noopener noreferrer" : undefined}
+              rel={channel.isExternal ? "me noopener noreferrer" : undefined}
               class="group -mx-3 flex flex-col justify-between gap-1 px-3 py-5 transition-colors hover:bg-row-hover/60 sm:flex-row sm:items-baseline sm:gap-6"
             >
               <span class="shrink-0 font-mono text-xs text-ink-muted uppercase">

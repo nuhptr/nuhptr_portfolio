@@ -55,8 +55,8 @@ export function WorksFilterToolbar({
   };
 
   return (
-    <div className="bg-canvas sticky top-0 z-20 -mx-3 -mt-10 flex items-center justify-between gap-4 px-3 pt-10 pb-4 xl:-mt-12 xl:pt-12">
-      <label className="text-ink-muted focus-within:text-ink flex flex-1 items-center gap-2.5">
+    <div className="bg-canvas sticky top-0 z-20 -mx-6 -mt-6 flex items-center justify-between gap-3 px-6 pt-4 pb-4 sm:-mx-10 sm:-mt-8 sm:px-10 sm:pt-6 lg:-mx-3 lg:-mt-10 lg:gap-4 lg:px-3 lg:pt-10 xl:-mt-12 xl:pt-12">
+      <label className="text-ink-muted focus-within:text-ink flex min-w-0 flex-1 items-center gap-2.5">
         <Search className="size-4 shrink-0" aria-hidden="true" />
         <input
           type="text"

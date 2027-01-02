@@ -50,12 +50,16 @@ export default function SitePreferencesToggle() {
     applyThemePreference(nextTheme);
   };
 
-  const activeLocaleClass = "font-medium text-ink underline underline-offset-4";
-  const inactiveLocaleClass = "text-ink-muted transition-colors hover:text-ink";
+  const activeLocaleClass = "font-medium text-ink uppercase underline underline-offset-4";
+  const inactiveLocaleClass = "text-ink-muted uppercase transition-colors hover:text-ink";
 
   return (
     <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase">
-      <div className="inline-flex items-center gap-1.5" role="group" aria-label="Language switcher">
+      <div
+        className="inline-flex items-center gap-1.5"
+        role="group"
+        aria-label="Language switcher"
+      >
         <button
           type="button"
           onClick={() => handleLocaleChange("en")}
@@ -88,10 +92,16 @@ export default function SitePreferencesToggle() {
       <button
         type="button"
         onClick={handleThemeToggle}
-        aria-label={activeTheme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-        className="inline-flex cursor-pointer items-center text-ink-muted transition-colors hover:text-ink"
+        aria-label={
+          activeTheme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+        }
+        className="text-ink-muted hover:text-ink inline-flex cursor-pointer items-center transition-colors"
       >
-        {activeTheme === "dark" ? <Sun className="size-3.5" /> : <Moon className="size-3.5" />}
+        {activeTheme === "dark" ? (
+          <Sun className="size-3.5" />
+        ) : (
+          <Moon className="size-3.5" />
+        )}
       </button>
     </div>
   );

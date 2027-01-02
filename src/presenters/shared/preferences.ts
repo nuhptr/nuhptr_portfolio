@@ -81,7 +81,8 @@ export function applyLocalePreference(nextLocale: SiteLocale): void {
   while (currentNode) {
     const parentElement = currentNode.parentElement;
     if (parentElement && !parentElement.closest("script, style, code, pre")) {
-      const originalText = originalTextNodeCache.get(currentNode) ?? currentNode.nodeValue ?? "";
+      const originalText =
+        originalTextNodeCache.get(currentNode) ?? currentNode.nodeValue ?? "";
       const trimmedText = originalText.trim();
       const translatedText = INDONESIAN_UI_TRANSLATIONS[trimmedText.toLowerCase()];
       if (translatedText) {
@@ -89,15 +90,17 @@ export function applyLocalePreference(nextLocale: SiteLocale): void {
           originalTextNodeCache.set(currentNode, originalText);
         }
         currentNode.nodeValue =
-          nextLocale === "id" ? originalText.replace(trimmedText, translatedText) : originalText;
+          nextLocale === "id"
+            ? originalText.replace(trimmedText, translatedText)
+            : originalText;
       }
     }
     currentNode = textWalker.nextNode();
   }
 
-  const placeholderFields = document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
-    "input[placeholder], textarea[placeholder]",
-  );
+  const placeholderFields = document.querySelectorAll<
+    HTMLInputElement | HTMLTextAreaElement
+  >("input[placeholder], textarea[placeholder]");
   for (const fieldElement of placeholderFields) {
     const originalPlaceholder =
       fieldElement.dataset.i18nOrigPlaceholder ?? fieldElement.placeholder;

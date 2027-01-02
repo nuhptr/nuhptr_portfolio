@@ -34,17 +34,17 @@ const filterOptions = categories.map((categoryGroup) => ({
     No works match your current search or filter.
   </p>
 
-  {categories.map((categoryGroup) => (
+  {categories.map((categoryGroup, categoryIndex) => (
     <section
       id={categoryGroup.slug}
       data-category-section={categoryGroup.slug}
       class="pt-7 pb-8 last:pb-0"
     >
       <CategoryOpener
-        variant={categoryGroup.openerVariant}
-        titleLines={categoryGroup.titleLines}
-        partLabel={categoryGroup.partLabel}
+        slug={categoryGroup.slug}
+        title={categoryGroup.title}
         projectCount={categoryGroup.projects.length}
+        isPrimary={categoryIndex === 0}
       />
 
       {categoryGroup.description && (

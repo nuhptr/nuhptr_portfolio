@@ -29,3 +29,5 @@ Disallow: /api/
 User-agent: *
 Disallow: /studio
 Disallow: /api/
+
+Sitemap: https://nuhptr.vercel.app/sitemap.xml
