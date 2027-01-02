@@ -36,8 +36,8 @@ export function PricingFilterToolbar({
         {SEGMENT_OPTIONS.map((segmentOption) => {
           const isSelected = selectedSegment === segmentOption.value;
           const buttonClass = isSelected
-            ? "cursor-pointer font-medium text-ink underline underline-offset-4"
-            : "cursor-pointer text-ink-muted transition-colors hover:text-ink";
+            ? "cursor-pointer font-medium text-ink uppercase underline underline-offset-4"
+            : "cursor-pointer text-ink-muted uppercase transition-colors hover:text-ink";
           return (
             <button
               key={segmentOption.value}
@@ -61,8 +61,8 @@ export function PricingFilterToolbar({
         {CURRENCY_OPTIONS.map((currencyOption) => {
           const isSelected = selectedCurrency === currencyOption;
           const buttonClass = isSelected
-            ? "cursor-pointer font-medium text-ink underline underline-offset-4"
-            : "cursor-pointer text-ink-muted transition-colors hover:text-ink";
+            ? "cursor-pointer font-medium text-ink uppercase underline underline-offset-4"
+            : "cursor-pointer text-ink-muted uppercase transition-colors hover:text-ink";
           return (
             <button
               key={currencyOption}
