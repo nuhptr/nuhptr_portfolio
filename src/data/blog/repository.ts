@@ -2,6 +2,7 @@ import { createSanityClient } from "@sanity/sanity-client";
 import { isSanityConfigured } from "@sanity/sanity-config";
 import type { BlogPost } from "@models/blog/blog";
 import type { BlogRepository } from "@models/blog/repository";
+import { enrichBlogStoryIfShort } from "./editorial-stories";
 import {
   BLOG_POSTS_GROQ_QUERY,
   mapSanityBlogPost,
@@ -10,7 +11,8 @@ import {
 } from "./queries";
 
 /**
- * Loads published blog articles exclusively from Sanity CMS.
+ * Loads published blog articles from Sanity CMS, enriching short placeholder bodies
+ * with full-length 5W+1H storytelling narratives until expanded in Sanity Studio.
  */
 export class SanityBlogRepository implements BlogRepository {
   /**
@@ -21,7 +23,9 @@ export class SanityBlogRepository implements BlogRepository {
     try {
       const records =
         await createSanityClient().fetch<SanityBlogPostRecord[]>(BLOG_POSTS_GROQ_QUERY);
-      return (records ?? []).map(mapSanityBlogPost);
+      return (records ?? []).map((record) =>
+        enrichBlogStoryIfShort(mapSanityBlogPost(record)),
+      );
     } catch {
       return [];
     }
@@ -37,7 +41,7 @@ export class SanityBlogRepository implements BlogRepository {
         SINGLE_BLOG_POST_GROQ_QUERY,
         { slug },
       );
-      return record ? mapSanityBlogPost(record) : null;
+      return record ? enrichBlogStoryIfShort(mapSanityBlogPost(record)) : null;
     } catch {
       return null;
     }
