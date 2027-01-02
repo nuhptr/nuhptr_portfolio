@@ -41,6 +41,30 @@ function mergeAboutWithFallback(sanityAbout: AboutProfile | null): AboutProfile 
 }
 
 /**
+ * Normalizes tel: phone contact channels into direct WhatsApp links so clicking
+ * opens WhatsApp instead of the operating system Phone dialer.
+ */
+function normalizeContactChannel(channel: ContactChannel): ContactChannel {
+  const isPhoneLink =
+    channel.href.toLowerCase().startsWith("tel:") ||
+    /phone|whatsapp/i.test(channel.label);
+
+  if (!isPhoneLink) return channel;
+
+  const digits = (
+    channel.href.startsWith("tel:") ? channel.href : channel.value
+  ).replaceAll(/\D/g, "");
+  if (!digits) return channel;
+
+  return {
+    ...channel,
+    label: "WhatsApp",
+    href: `https://wa.me/${digits}`,
+    isExternal: true,
+  };
+}
+
+/**
  * Coordinates global site settings and profile presentation via an injected ProfileRepository.
  */
 export class ProfilePresenter {
@@ -73,10 +97,12 @@ export class ProfilePresenter {
   }
 
   /**
-   * Loads contact channels for the Contact view.
+   * Loads contact channels for the Contact view and sidebar, converting tel: links to WhatsApp.
    */
   public async presentContactChannels(): Promise<ContactChannel[]> {
-    return this.profileRepository.getContactChannels();
+    const channels = await this.profileRepository.getContactChannels();
+
+    return channels.map(normalizeContactChannel);
   }
 }
 
