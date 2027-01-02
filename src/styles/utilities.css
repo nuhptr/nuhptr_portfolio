@@ -1,0 +1,65 @@
+/**
+ * Editorial hairline dividers, below-the-fold deferred rendering,
+ * and infinite horizontal client logo marquee styles.
+ */
+:is(main, aside)
+  :is(
+    [class*="border-t"],
+    [class*="border-b"],
+    [class*="border-y"]
+  )[class*="border-hairline"]:not([class~="border"], input, textarea) {
+  --tw-border-style: dashed;
+  border-style: dashed;
+}
+
+:is(main, aside) [class*="divide-hairline"] > :not(:last-child) {
+  --tw-border-style: dashed;
+  border-style: dashed;
+}
+
+.section-defer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}
+
+@keyframes client-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.client-marquee-mask {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 10%,
+    black 90%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 10%,
+    black 90%,
+    transparent 100%
+  );
+}
+
+.client-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: client-marquee 26s linear infinite;
+}
+
+.client-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .client-marquee-track {
+    animation: none;
+  }
+}

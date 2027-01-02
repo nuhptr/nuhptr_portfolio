@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./utilities.css";
 @source "../";
 
 @theme {
@@ -21,6 +22,33 @@
   --color-hairline: #ebebeb;
   --color-accent: #0047ff;
   --color-accent-hover: #0038cc;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --color-canvas: #0a0a0a;
+  --color-ink: #f5f5f5;
+  --color-ink-muted: #a3a3a3;
+  --color-ink-subtle: #737373;
+  --color-row-hover: #1a1a1a;
+  --color-hairline: #262626;
+  --color-accent: #3b82f6;
+  --color-accent-hover: #2563eb;
+}
+
+html[data-theme="dark"] .theme-invert {
+  filter: invert(1);
+}
+
+html[data-theme="dark"] .bg-amber-50 {
+  background-color: rgba(245, 158, 11, 0.14);
+  color: #fcd34d;
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+html[data-theme="dark"] .bg-neutral-100 {
+  background-color: #1f1f1f;
+  color: #e5e5e5;
 }
 
 @layer base {
@@ -61,67 +89,5 @@
   h5,
   h6 {
     font-weight: 500;
-  }
-}
-
-:is(main, aside)
-  :is(
-    [class*="border-t"],
-    [class*="border-b"],
-    [class*="border-y"]
-  )[class*="border-hairline"]:not([class~="border"], input, textarea) {
-  --tw-border-style: dashed;
-  border-style: dashed;
-}
-
-:is(main, aside) [class*="divide-hairline"] > :not(:last-child) {
-  --tw-border-style: dashed;
-  border-style: dashed;
-}
-
-.section-defer {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 600px;
-}
-
-@keyframes client-marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.client-marquee-mask {
-  mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    black 10%,
-    black 90%,
-    transparent 100%
-  );
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    black 10%,
-    black 90%,
-    transparent 100%
-  );
-}
-
-.client-marquee-track {
-  display: flex;
-  width: max-content;
-  animation: client-marquee 26s linear infinite;
-}
-
-.client-marquee-track:hover {
-  animation-play-state: paused;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .client-marquee-track {
-    animation: none;
   }
 }

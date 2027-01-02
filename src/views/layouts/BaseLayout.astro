@@ -1,8 +1,15 @@
 ---
+/**
+ * Root HTML layout providing shared typography, metadata, dark-mode and locale
+ * anti-FOUC initialization, and global theme styling for every page.
+ */
 import "@fontsource-variable/geist";
 import "@fontsource-variable/geist-mono";
 import "@styles/global.css";
 
+/**
+ * Presentation contract for the base document shell.
+ */
 interface BaseLayoutProperties {
   title: string;
   description?: string;
@@ -20,6 +27,25 @@ const {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    <script is:inline>
+      try {
+        const rootElement = document.documentElement;
+        const storedTheme = localStorage.getItem("nuhptr-theme");
+        const resolvedTheme =
+          storedTheme === "dark" || storedTheme === "light"
+            ? storedTheme
+            : window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+        rootElement.dataset.theme = resolvedTheme;
+
+        const storedLocale = localStorage.getItem("nuhptr-locale");
+        const resolvedLocale =
+          storedLocale === "id" || storedLocale === "en" ? storedLocale : "en";
+        rootElement.dataset.locale = resolvedLocale;
+        rootElement.lang = resolvedLocale;
+      } catch {}
+    </script>
     <link
       rel="icon"
       type="image/png"

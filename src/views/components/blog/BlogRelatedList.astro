@@ -33,14 +33,8 @@ const { relatedPosts } = Astro.props as BlogRelatedListProperties;
             <p class="font-mono text-[11px] text-ink-muted uppercase">
               {relatedPost.category} · {relatedPost.publishedAt}
             </p>
-            <h3 class="mt-1.5 flex items-baseline justify-between gap-3 text-base font-medium text-ink transition-colors group-hover:text-accent">
-              <span>{relatedPost.title}</span>
-              <span
-                aria-hidden="true"
-                class="shrink-0 font-mono text-xs text-ink-subtle transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-accent"
-              >
-                &rarr;
-              </span>
+            <h3 class="mt-1.5 text-base font-medium text-ink transition-opacity group-hover:opacity-75">
+              {relatedPost.title}
             </h3>
             <p class="mt-1 text-xs leading-description text-ink-muted">
               {relatedPost.excerpt}
