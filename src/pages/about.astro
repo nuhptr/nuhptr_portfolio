@@ -1,7 +1,7 @@
 ---
 /**
  * Composes the redesigned About route inside the 3-column editorial split shell
- * with biography, work experience, credentials, and GitHub contribution activity.
+ * with biography, credentials, and GitHub contribution activity.
  */
 import { fetchGitHubContributions } from "@data/github-contribution.service";
 import { SanityProfileRepository } from "@data/sanity-profile.repository";
@@ -11,10 +11,9 @@ import AboutSection from "@views/sections/AboutSection.astro";
 
 const profilePresenter = createProfilePresenter(new SanityProfileRepository());
 
-const [siteSettings, aboutProfile, experiences, contactChannels] = await Promise.all([
+const [siteSettings, aboutProfile, contactChannels] = await Promise.all([
   profilePresenter.presentSiteSettings(),
   profilePresenter.presentAbout(),
-  profilePresenter.presentExperiences(),
   profilePresenter.presentContactChannels(),
 ]);
 
@@ -37,9 +36,5 @@ const pageTitle = siteSettings.brandName ? `About — ${siteSettings.brandName}`
   sidebarSummary="Minimal design, enhanced by details, systems, and code."
   displayTitle="about"
 >
-  <AboutSection
-    profile={aboutProfile}
-    experiences={experiences}
-    githubSummary={githubSummary}
-  />
+  <AboutSection profile={aboutProfile} githubSummary={githubSummary} />
 </EditorialSplitShell>

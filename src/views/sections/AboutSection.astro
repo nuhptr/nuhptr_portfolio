@@ -1,10 +1,10 @@
 ---
 /**
  * Center-column editorial narrative for the About route featuring lead thesis,
- * biography, grayscale portrait, work experience timeline, credentials, and GitHub activity.
+ * biography, grayscale portrait, credentials, and GitHub activity.
  */
 import type { GitHubContributionSummary } from "@models/github-contribution.model";
-import type { AboutProfile, ExperienceEntry } from "@models/profile.model";
+import type { AboutProfile } from "@models/profile.model";
 import AboutCredentialsBlock from "@views/components/AboutCredentialsBlock.astro";
 import GitHubContributionWidget from "@views/components/GitHubContributionWidget.astro";
 
@@ -13,11 +13,10 @@ import GitHubContributionWidget from "@views/components/GitHubContributionWidget
  */
 interface AboutSectionProperties {
   profile: AboutProfile | null;
-  experiences: readonly ExperienceEntry[];
   githubSummary?: GitHubContributionSummary | null;
 }
 
-const { profile, experiences, githubSummary } = Astro.props as AboutSectionProperties;
+const { profile, githubSummary } = Astro.props as AboutSectionProperties;
 ---
 
 <article aria-label="About biography and experience" class="space-y-14">
@@ -45,30 +44,6 @@ const { profile, experiences, githubSummary } = Astro.props as AboutSectionPrope
             class="size-full object-cover grayscale transition-all duration-500 hover:grayscale-0"
           />
         </figure>
-      )}
-
-      {experiences.length > 0 && (
-        <section class="section-defer mt-14 border-t border-hairline pt-10">
-          <h2 class="font-mono text-[11px] font-medium tracking-wider text-ink-muted uppercase">
-            Work Experience
-          </h2>
-          <ul class="mt-6 divide-y divide-hairline/70">
-            {experiences.map((experience) => (
-              <li class="py-5 first:pt-0 last:pb-0">
-                <h3 class="text-sm font-medium text-ink">{experience.role}</h3>
-                <p class="mt-0.5 font-mono text-[11px] text-ink-muted">
-                  {experience.period} &middot; {experience.company}
-                  {experience.location ? ` · ${experience.location}` : ""}
-                </p>
-                {experience.summary && (
-                  <p class="mt-2 text-xs leading-relaxed text-ink-muted">
-                    {experience.summary}
-                  </p>
-                )}
-              </li>
-            ))}
-          </ul>
-        </section>
       )}
 
       <AboutCredentialsBlock profile={profile} />
