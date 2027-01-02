@@ -1,14 +1,16 @@
 ---
 /**
- * Composes individual standalone study case detail routes.
+ * Composes individual standalone study case detail routes inside the 3-column
+ * editorial split shell.
  */
-import { SanityProfileRepository } from "@data/sanity-profile.repository";
-import { SanityStudyCaseRepository } from "@data/sanity-study-case.repository";
-import type { StudyCase } from "@models/study-case.model";
-import { createProfilePresenter } from "@presenters/profile.presenter";
-import { createStudyCasePresenter } from "@presenters/study-case.presenter";
-import { SiteHeader } from "@views/components/SiteHeader";
-import BaseLayout from "@views/layouts/BaseLayout.astro";
+import { SanityProfileRepository } from "@data/profile/repository";
+import { SanityStudyCaseRepository } from "@data/study-case/repository";
+import type { ProjectMetadataRow } from "@models/portfolio/editorial";
+import type { StudyCase } from "@models/study-case/study-case";
+import { createProfilePresenter } from "@presenters/profile/profile";
+import { createStudyCasePresenter } from "@presenters/study-case/study-case";
+import StudyCaseSectionNav from "@views/components/study-case/StudyCaseSectionNav.astro";
+import EditorialSplitShell from "@views/layouts/EditorialSplitShell.astro";
 import StudyCaseDetailSection from "@views/sections/StudyCaseDetailSection.astro";
 
 /**
@@ -18,30 +20,79 @@ export async function getStaticPaths() {
   const studyCasePresenter = createStudyCasePresenter(new SanityStudyCaseRepository());
   const studyCases = await studyCasePresenter.presentStudyCases();
 
-  return studyCases.map((studyCase) => ({
-    params: { slug: studyCase.slug },
-    props: { studyCase },
-  }));
+  return studyCases.map((studyCase, studyCaseIndex) => {
+    const nextItem =
+      studyCases.length > 1
+        ? studyCases[(studyCaseIndex + 1) % studyCases.length]
+        : undefined;
+    const nextStudyCase = nextItem
+      ? { slug: nextItem.slug, title: nextItem.title }
+      : undefined;
+
+    return {
+      params: { slug: studyCase.slug },
+      props: { studyCase, nextStudyCase },
+    };
+  });
 }
 
+/**
+ * Route props for rendering a standalone study case detail page.
+ */
 interface StudyCaseDetailPageProperties {
   studyCase: StudyCase;
+  nextStudyCase?: { slug: string; title: string };
 }
 
-const { studyCase } = Astro.props as StudyCaseDetailPageProperties;
+const { studyCase, nextStudyCase } = Astro.props as StudyCaseDetailPageProperties;
 const profilePresenter = createProfilePresenter(new SanityProfileRepository());
-const siteSettings = await profilePresenter.presentSiteSettings();
+const [siteSettings, contactChannels] = await Promise.all([
+  profilePresenter.presentSiteSettings(),
+  profilePresenter.presentContactChannels(),
+]);
 const pageTitle = siteSettings.brandName
   ? `${studyCase.title} — ${siteSettings.brandName}`
   : studyCase.title;
+
+const metadataRows: ProjectMetadataRow[] = [
+  ...(studyCase.scope ? [{ label: "Scope", value: studyCase.scope }] : []),
+  ...(studyCase.role ? [{ label: "Role", value: studyCase.role }] : []),
+  ...(studyCase.year ? [{ label: "Year", value: studyCase.year }] : []),
+];
+
+const sectionLinks = [
+  studyCase.businessProblem && { anchor: "problem", label: "Business & User Problem" },
+  studyCase.researchInsights.length > 0 && {
+    anchor: "insights",
+    label: "Validated Research Insights",
+  },
+  studyCase.decisions.length > 0 && {
+    anchor: "decisions",
+    label: "UX, Business & Technical Decisions",
+  },
+  studyCase.expectedImpact && { anchor: "impact", label: "Business Impact" },
+].filter((sectionLink): sectionLink is { anchor: string; label: string } =>
+  Boolean(sectionLink),
+);
 ---
 
-<BaseLayout title={pageTitle} description={studyCase.summary}>
-  <SiteHeader
-    client:idle
-    brandName={siteSettings.brandName}
-    columns={siteSettings.navigationColumns}
-    activePath="/study-case"
-  />
-  <StudyCaseDetailSection studyCase={studyCase} />
-</BaseLayout>
+<EditorialSplitShell
+  title={pageTitle}
+  description={studyCase.summary}
+  brandName={siteSettings.brandName}
+  navigationColumns={siteSettings.navigationColumns}
+  contactChannels={contactChannels}
+  activePath="/study-case"
+  sidebarBadge="On Improving"
+  displayTitle="case"
+  useCenterHeading
+  showReadingProgress
+  metaRows={metadataRows}
+  breadcrumbs={[
+    { label: "Study Case", href: "/study-case" },
+    { label: studyCase.year || "Case" },
+  ]}
+>
+  <StudyCaseSectionNav slot="sidebar" sectionLinks={sectionLinks} />
+  <StudyCaseDetailSection studyCase={studyCase} nextStudyCase={nextStudyCase} />
+</EditorialSplitShell>

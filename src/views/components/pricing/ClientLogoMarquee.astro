@@ -1,0 +1,52 @@
+---
+/**
+ * Renders a smooth, infinite horizontal marquee of monochrome client logos
+ * exported from Figma with soft edge masking and hover-pause behavior.
+ */
+import type { ClientLogoItem } from "@models/pricing/pricing";
+
+/**
+ * Presentation props for the client logo marquee strip.
+ */
+interface ClientLogoMarqueeProperties {
+  logos: readonly ClientLogoItem[];
+  label?: string;
+}
+
+const { logos, label = "Selected Clients & Brands" } =
+  Astro.props as ClientLogoMarqueeProperties;
+---
+
+{logos.length > 0 && (
+  <div class="space-y-3 border-t border-hairline/70 pt-4">
+    <p class="font-mono text-[10px] tracking-wider text-ink-subtle uppercase">{label}</p>
+    <div class="client-marquee-mask overflow-hidden py-1" aria-label="Client brand logos">
+      <div class="client-marquee-track items-center">
+        {[0, 1].map((passIndex) => (
+          <ul
+            aria-hidden={passIndex === 1 ? "true" : undefined}
+            class="flex shrink-0 items-center gap-10 pr-10"
+          >
+            {logos.map((logo) => (
+              <li class="shrink-0">
+                {logo.src ? (
+                  <img
+                    src={logo.src}
+                    alt={passIndex === 0 ? logo.name : ""}
+                    loading="eager"
+                    decoding="async"
+                    class="theme-invert h-5 w-auto opacity-55 transition-opacity duration-300 hover:opacity-100"
+                  />
+                ) : (
+                  <span class="text-sm font-semibold tracking-tight text-ink opacity-50 transition-opacity duration-300 hover:opacity-100">
+                    {logo.name}
+                  </span>
+                )}
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+  </div>
+)}

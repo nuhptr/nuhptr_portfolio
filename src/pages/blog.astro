@@ -1,30 +1,34 @@
 ---
 /**
- * Composes the Blog index route by wiring BlogPresenter and ProfilePresenter to BlogSection.
+ * Composes the Blog index route inside the 3-column editorial split shell
+ * by wiring BlogPresenter and ProfilePresenter to BlogSection.
  */
-import { SanityBlogRepository } from "@data/sanity-blog.repository";
-import { SanityProfileRepository } from "@data/sanity-profile.repository";
-import { createBlogPresenter } from "@presenters/blog.presenter";
-import { createProfilePresenter } from "@presenters/profile.presenter";
-import { SiteHeader } from "@views/components/SiteHeader";
-import BaseLayout from "@views/layouts/BaseLayout.astro";
+import { SanityBlogRepository } from "@data/blog/repository";
+import { SanityProfileRepository } from "@data/profile/repository";
+import { createBlogPresenter } from "@presenters/blog/blog";
+import { createProfilePresenter } from "@presenters/profile/profile";
+import EditorialSplitShell from "@views/layouts/EditorialSplitShell.astro";
 import BlogSection from "@views/sections/BlogSection.astro";
 
 const profilePresenter = createProfilePresenter(new SanityProfileRepository());
 const blogPresenter = createBlogPresenter(new SanityBlogRepository());
-const [siteSettings, posts] = await Promise.all([
+const [siteSettings, posts, contactChannels] = await Promise.all([
   profilePresenter.presentSiteSettings(),
   blogPresenter.presentPosts(),
+  profilePresenter.presentContactChannels(),
 ]);
 const pageTitle = siteSettings.brandName ? `Blog — ${siteSettings.brandName}` : "Blog";
 ---
 
-<BaseLayout title={pageTitle} description={siteSettings.defaultDescription}>
-  <SiteHeader
-    client:idle
-    brandName={siteSettings.brandName}
-    columns={siteSettings.navigationColumns}
-    activePath="/blog"
-  />
+<EditorialSplitShell
+  title={pageTitle}
+  description={siteSettings.defaultDescription}
+  brandName={siteSettings.brandName}
+  navigationColumns={siteSettings.navigationColumns}
+  contactChannels={contactChannels}
+  activePath="/blog"
+  sidebarSummary="Notes on product design, scalable design systems, and frontend craft."
+  displayTitle="blog"
+>
   <BlogSection posts={posts} />
-</BaseLayout>
+</EditorialSplitShell>

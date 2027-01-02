@@ -1,7 +1,13 @@
 ---
-import type { BlogPost } from "@models/blog.model";
-import Breadcrumb from "@views/components/Breadcrumb.astro";
+/**
+ * Center-column header for an individual blog article displaying metadata,
+ * editorial lead excerpt, and key takeaways without duplicating the shell heading.
+ */
+import type { BlogPost } from "@models/blog/blog";
 
+/**
+ * Presentation props for the blog detail header section.
+ */
 interface BlogDetailHeaderProperties {
   post: BlogPost;
 }
@@ -9,55 +15,39 @@ interface BlogDetailHeaderProperties {
 const { post } = Astro.props as BlogDetailHeaderProperties;
 ---
 
-<header class="px-5 pt-10 pb-12 sm:px-8 sm:pt-14 lg:px-10 lg:pt-20">
-  <div class="flex flex-wrap items-center justify-between gap-4 border-b border-hairline pb-5">
-    <Breadcrumb
-      items={[
-        { label: "Blog", href: "/blog" },
-        { label: post.category },
-        { label: post.title },
-      ]}
-    />
-    <span class="font-mono text-[11px] tracking-wider text-ink-muted uppercase">
-      {post.publishedAt}
-      {post.readingTime ? ` · ${post.readingTime}` : ""}
-    </span>
-  </div>
+<header class="space-y-5 border-b border-hairline pb-7">
+  <h1 class="max-w-xl text-2xl leading-[1.25] font-semibold tracking-section-heading text-ink sm:text-3xl">
+    {post.title}
+  </h1>
 
-  <div class="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
-    <div class="lg:col-span-9">
-      <h1 class="text-4xl leading-[1.06] font-normal tracking-heading text-ink sm:text-6xl lg:text-[64px]">
-        {post.title}
-      </h1>
-      {post.excerpt && (
-        <p class="mt-6 max-w-3xl text-lg leading-relaxed text-ink-muted sm:text-xl">
-          {post.excerpt}
-        </p>
-      )}
-    </div>
+  <p class="font-mono text-[11px] tracking-wider text-ink-muted uppercase">
+    {[post.authorName, post.publishedAt, post.readingTime].filter(Boolean).join(" · ")}
+  </p>
 
-    <div class="flex flex-col justify-end gap-1 lg:col-span-3 lg:items-end lg:text-right">
-      <p class="font-mono text-[10px] tracking-wider text-ink-muted uppercase">
-        Written By
-      </p>
-      <p class="text-sm font-medium text-ink">{post.authorName}</p>
-      <p class="font-mono text-[11px] text-ink-muted">Design & Engineering Desk</p>
-    </div>
-  </div>
+  {post.excerpt && (
+    <p class="max-w-xl text-sm leading-description text-ink-muted sm:text-base">
+      {post.excerpt}
+    </p>
+  )}
 
   {post.keyTakeaways.length > 0 && (
-    <div class="mt-12 border-y border-ink/20 bg-neutral-50/80 px-6 py-7 sm:px-8">
-      <p class="font-mono text-[11px] font-medium tracking-wider text-ink uppercase">
+    <div class="border-t border-hairline pt-6">
+      <p class="font-mono text-[11px] font-medium tracking-wider text-ink-muted uppercase">
         Executive Summary · Key Takeaways
       </p>
-      <ul class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-8">
+      <ol class="mt-3.5 space-y-2.5">
         {post.keyTakeaways.map((takeaway, takeawayIndex) => (
-          <li class="space-y-1.5">
-            <span class="font-mono text-[11px] text-ink-muted">0{takeawayIndex + 1}</span>
-            <p class="text-sm leading-relaxed text-ink">{takeaway}</p>
+          <li class="flex gap-3 text-sm leading-description text-ink">
+            <span
+              aria-hidden="true"
+              class="shrink-0 font-mono text-[11px] leading-description text-ink-subtle"
+            >
+              {String(takeawayIndex + 1).padStart(2, "0")}
+            </span>
+            <span>{takeaway}</span>
           </li>
         ))}
-      </ul>
+      </ol>
     </div>
   )}
 </header>

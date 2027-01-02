@@ -1,11 +1,11 @@
 ---
 /**
- * Composes the Contact route with direct channels and inquiry form.
+ * Composes the Contact route inside the 3-column editorial split shell
+ * with direct channels and inquiry form.
  */
-import { SanityProfileRepository } from "@data/sanity-profile.repository";
-import { createProfilePresenter } from "@presenters/profile.presenter";
-import { SiteHeader } from "@views/components/SiteHeader";
-import BaseLayout from "@views/layouts/BaseLayout.astro";
+import { SanityProfileRepository } from "@data/profile/repository";
+import { createProfilePresenter } from "@presenters/profile/profile";
+import EditorialSplitShell from "@views/layouts/EditorialSplitShell.astro";
 import ContactSection from "@views/sections/ContactSection.astro";
 
 const profilePresenter = createProfilePresenter(new SanityProfileRepository());
@@ -18,18 +18,23 @@ const [siteSettings, contactChannels] = await Promise.all([
 const pageTitle = siteSettings.brandName
   ? `Contact — ${siteSettings.brandName}`
   : "Contact";
+const sidebarSummary =
+  "Direct channels & project inquiry for freelance or full-time roles.";
 ---
 
-<BaseLayout title={pageTitle} description={siteSettings.defaultDescription}>
-  <SiteHeader
-    client:idle
-    brandName={siteSettings.brandName}
-    columns={siteSettings.navigationColumns}
-    activePath="/contact"
-  />
+<EditorialSplitShell
+  title={pageTitle}
+  description={siteSettings.defaultDescription}
+  brandName={siteSettings.brandName}
+  navigationColumns={siteSettings.navigationColumns}
+  contactChannels={contactChannels}
+  activePath="/contact"
+  sidebarSummary={sidebarSummary}
+  displayTitle="contact"
+>
   <ContactSection
     channels={contactChannels}
     availabilityHeadline={siteSettings.availabilityHeadline}
     availabilitySubtext={siteSettings.availabilitySubtext}
   />
-</BaseLayout>
+</EditorialSplitShell>

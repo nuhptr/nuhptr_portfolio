@@ -1,0 +1,56 @@
+---
+/**
+ * Header block for standalone study case detail pages displaying title, summary,
+ * research methods, mobile scope/role metadata, and optional FigJam board link.
+ */
+import type { StudyCase } from "@models/study-case/study-case";
+
+/**
+ * Presentation props for the study case detail header.
+ */
+interface StudyCaseHeaderProperties {
+  studyCase: StudyCase;
+}
+
+const { studyCase } = Astro.props as StudyCaseHeaderProperties;
+---
+
+<header class="space-y-4 border-b border-hairline pb-6">
+  <h1 class="max-w-xl text-2xl leading-[1.25] font-semibold tracking-section-heading text-ink sm:text-3xl">
+    {studyCase.title}
+  </h1>
+  {(studyCase.summary || studyCase.methods.length > 0) && (
+    <div class="space-y-2.5">
+      {studyCase.summary && (
+        <p class="max-w-xl text-sm leading-description text-ink-muted sm:text-base">
+          {studyCase.summary}
+        </p>
+      )}
+      {studyCase.methods.length > 0 && (
+        <p class="text-xs leading-description text-ink-subtle">
+          {studyCase.methods.join(" · ")}
+        </p>
+      )}
+    </div>
+  )}
+  <dl class="grid grid-cols-2 gap-4 border-y border-hairline/70 py-4 lg:hidden">
+    <div>
+      <dt class="font-mono text-[10px] tracking-wider text-ink-muted uppercase">Scope</dt>
+      <dd class="mt-0.5 text-xs text-ink">{studyCase.scope}</dd>
+    </div>
+    <div>
+      <dt class="font-mono text-[10px] tracking-wider text-ink-muted uppercase">Role</dt>
+      <dd class="mt-0.5 text-xs text-ink">{studyCase.role}</dd>
+    </div>
+  </dl>
+  {studyCase.figjamUrl && (
+    <a
+      href={studyCase.figjamUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-block border border-accent bg-accent px-4 py-2.5 font-mono text-xs font-medium tracking-wider text-white uppercase transition-colors hover:border-accent-hover hover:bg-accent-hover"
+    >
+      Open FigJam Board ↗
+    </a>
+  )}
+</header>

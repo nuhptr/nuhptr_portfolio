@@ -1,15 +1,16 @@
 ---
 /**
- * Composes the About route with profile content and GitHub contribution summary.
+ * Composes the redesigned About route inside the 3-column editorial split shell
+ * with biography, credentials, and GitHub contribution activity.
  */
-import { fetchGitHubContributions } from "@data/github-contribution.service";
-import { SanityProfileRepository } from "@data/sanity-profile.repository";
-import { createProfilePresenter } from "@presenters/profile.presenter";
-import { SiteHeader } from "@views/components/SiteHeader";
-import BaseLayout from "@views/layouts/BaseLayout.astro";
+import { fetchGitHubContributions } from "@data/profile/github-contribution";
+import { SanityProfileRepository } from "@data/profile/repository";
+import { createProfilePresenter } from "@presenters/profile/profile";
+import EditorialSplitShell from "@views/layouts/EditorialSplitShell.astro";
 import AboutSection from "@views/sections/AboutSection.astro";
 
 const profilePresenter = createProfilePresenter(new SanityProfileRepository());
+
 const [siteSettings, aboutProfile, contactChannels] = await Promise.all([
   profilePresenter.presentSiteSettings(),
   profilePresenter.presentAbout(),
@@ -25,12 +26,15 @@ const githubSummary = await fetchGitHubContributions(githubUsername);
 const pageTitle = siteSettings.brandName ? `About — ${siteSettings.brandName}` : "About";
 ---
 
-<BaseLayout title={pageTitle} description={siteSettings.defaultDescription}>
-  <SiteHeader
-    client:idle
-    brandName={siteSettings.brandName}
-    columns={siteSettings.navigationColumns}
-    activePath="/about"
-  />
+<EditorialSplitShell
+  title={pageTitle}
+  description={siteSettings.defaultDescription}
+  brandName={siteSettings.brandName}
+  navigationColumns={siteSettings.navigationColumns}
+  contactChannels={contactChannels}
+  activePath="/about"
+  sidebarSummary="Minimal design, enhanced by details, systems, and code."
+  displayTitle="about"
+>
   <AboutSection profile={aboutProfile} githubSummary={githubSummary} />
-</BaseLayout>
+</EditorialSplitShell>

@@ -1,18 +1,18 @@
 ---
 /**
- * Composes static collection archive routes for level-2 breadcrumb navigation.
+ * Composes static collection archive routes inside the 3-column editorial
+ * split shell for curated work groupings.
  */
-import { SanityProfileRepository } from "@data/sanity-profile.repository";
-import { SanityPortfolioRepository } from "@data/sanity-project.repository";
-import type { PortfolioCollection, PortfolioProject } from "@models/portfolio.model";
-import { createPortfolioPresenter } from "@presenters/portfolio.presenter";
-import { createProfilePresenter } from "@presenters/profile.presenter";
-import { SiteHeader } from "@views/components/SiteHeader";
-import BaseLayout from "@views/layouts/BaseLayout.astro";
+import { SanityProfileRepository } from "@data/profile/repository";
+import { SanityPortfolioRepository } from "@data/portfolio/repository";
+import type { PortfolioCollection, PortfolioProject } from "@models/portfolio/portfolio";
+import { createPortfolioPresenter } from "@presenters/portfolio/portfolio";
+import { createProfilePresenter } from "@presenters/profile/profile";
+import EditorialSplitShell from "@views/layouts/EditorialSplitShell.astro";
 import CollectionDetailSection from "@views/sections/CollectionDetailSection.astro";
 
 /**
- * Generates static collection archive routes for structural level-2 breadcrumb navigation.
+ * Generates static collection archive routes for curated project groupings.
  */
 export async function getStaticPaths() {
   const portfolioPresenter = createPortfolioPresenter(new SanityPortfolioRepository());
@@ -29,6 +29,9 @@ export async function getStaticPaths() {
   }));
 }
 
+/**
+ * Route props for rendering a collection archive page.
+ */
 interface CollectionPageProperties {
   collection: PortfolioCollection;
   projects: PortfolioProject[];
@@ -36,18 +39,25 @@ interface CollectionPageProperties {
 
 const { collection, projects } = Astro.props as CollectionPageProperties;
 const profilePresenter = createProfilePresenter(new SanityProfileRepository());
-const siteSettings = await profilePresenter.presentSiteSettings();
+const [siteSettings, contactChannels] = await Promise.all([
+  profilePresenter.presentSiteSettings(),
+  profilePresenter.presentContactChannels(),
+]);
 const pageTitle = siteSettings.brandName
   ? `${collection.title} — ${siteSettings.brandName}`
   : collection.title;
 ---
 
-<BaseLayout title={pageTitle} description={collection.description}>
-  <SiteHeader
-    client:idle
-    brandName={siteSettings.brandName}
-    columns={siteSettings.navigationColumns}
-    activePath="/"
-  />
+<EditorialSplitShell
+  title={pageTitle}
+  description={collection.description}
+  brandName={siteSettings.brandName}
+  navigationColumns={siteSettings.navigationColumns}
+  contactChannels={contactChannels}
+  activePath="/"
+  sidebarSummary={`Curated ${collection.title.toLowerCase()} archive.`}
+  displayTitle="works"
+  breadcrumbs={[{ label: "Works", href: "/" }, { label: collection.title }]}
+>
   <CollectionDetailSection collection={collection} projects={projects} />
-</BaseLayout>
+</EditorialSplitShell>

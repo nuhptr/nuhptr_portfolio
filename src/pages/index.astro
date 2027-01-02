@@ -1,34 +1,39 @@
 ---
 /**
- * Composes the portfolio index route by wiring PortfolioPresenter and ProfilePresenter to Views.
+ * Composes the categorized portfolio home route inside the 3-column Swiss/Italian
+ * editorial shell by wiring PortfolioPresenter and ProfilePresenter to passive Views.
  */
-import { SanityProfileRepository } from "@data/sanity-profile.repository";
-import { SanityPortfolioRepository } from "@data/sanity-project.repository";
-import { createPortfolioPresenter } from "@presenters/portfolio.presenter";
-import { createProfilePresenter } from "@presenters/profile.presenter";
-import BaseLayout from "@views/layouts/BaseLayout.astro";
-import { PortfolioIndexSection } from "@views/sections/PortfolioIndexSection";
+import { SanityProfileRepository } from "@data/profile/repository";
+import { SanityPortfolioRepository } from "@data/portfolio/repository";
+import { createPortfolioPresenter } from "@presenters/portfolio/portfolio";
+import { createProfilePresenter } from "@presenters/profile/profile";
+import EditorialSplitShell from "@views/layouts/EditorialSplitShell.astro";
+import CategorizedHomeSection from "@views/sections/CategorizedHomeSection.astro";
 
 const portfolioPresenter = createPortfolioPresenter(new SanityPortfolioRepository());
 const profilePresenter = createProfilePresenter(new SanityProfileRepository());
 
-const [indexPresentation, siteSettings] = await Promise.all([
-  portfolioPresenter.presentIndex(),
+const [categorizedIndex, siteSettings, contactChannels] = await Promise.all([
+  portfolioPresenter.presentCategorizedIndex(),
   profilePresenter.presentSiteSettings(),
+  profilePresenter.presentContactChannels(),
 ]);
 
-const pageTitle = siteSettings.brandName
-  ? `${siteSettings.brandName} — Projects`
-  : "Projects";
+const pageTitle = siteSettings.brandName ? `${siteSettings.brandName} — Works` : "Works";
 ---
 
-<BaseLayout title={pageTitle} description={siteSettings.defaultDescription}>
-  <PortfolioIndexSection
-    client:idle
-    brandName={siteSettings.brandName}
-    navigationColumns={siteSettings.navigationColumns}
-    projects={indexPresentation.projects}
-    collections={indexPresentation.collections}
-    years={indexPresentation.years}
+<EditorialSplitShell
+  title={pageTitle}
+  description={siteSettings.defaultDescription}
+  brandName={siteSettings.brandName}
+  navigationColumns={siteSettings.navigationColumns}
+  contactChannels={contactChannels}
+  activePath="/"
+  sidebarSummary="Selected design systems, digital products, brand identities, and engineering."
+  displayTitle="works"
+>
+  <CategorizedHomeSection
+    categories={categorizedIndex.categories}
+    totalProjects={categorizedIndex.totalProjects}
   />
-</BaseLayout>
+</EditorialSplitShell>

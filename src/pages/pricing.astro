@@ -1,0 +1,62 @@
+---
+/**
+ * Composes the Freelance Pricing route inside the 3-column editorial split shell
+ * with currency-synced packages, add-ons, workflow steps, and FAQs.
+ */
+import { SanityProfileRepository } from "@data/profile/repository";
+import { SanityPricingRepository } from "@data/pricing/repository";
+import { createPricingPresenter } from "@presenters/pricing/pricing";
+import { createProfilePresenter } from "@presenters/profile/profile";
+import EditorialSplitShell from "@views/layouts/EditorialSplitShell.astro";
+import PricingSection from "@views/sections/PricingSection.astro";
+
+const profilePresenter = createProfilePresenter(new SanityProfileRepository());
+const pricingPresenter = createPricingPresenter(new SanityPricingRepository());
+
+const [siteSettings, contactChannels, pricingPage] = await Promise.all([
+  profilePresenter.presentSiteSettings(),
+  profilePresenter.presentContactChannels(),
+  pricingPresenter.presentPricingPage(),
+]);
+
+const whatsappChannel = contactChannels.find((channel) =>
+  channel.href.startsWith("https://wa.me/"),
+);
+
+const tiersWithInquiryLinks = pricingPage.tiers.map((tierItem) => ({
+  ...tierItem,
+  briefHref: pricingPresenter.buildBriefHref(tierItem.name),
+  whatsappHref: pricingPresenter.buildWhatsappHref(tierItem.name, whatsappChannel?.href),
+}));
+const mentorshipHref = pricingPresenter.buildBriefHref(pricingPage.mentorship.title);
+
+const pageTitle = siteSettings.brandName
+  ? `Pricing — ${siteSettings.brandName}`
+  : "Pricing";
+const sidebarSummary =
+  "Transparent fixed-scope sprints & monthly product design retainers.";
+---
+
+<EditorialSplitShell
+  title={pageTitle}
+  description={siteSettings.defaultDescription}
+  brandName={siteSettings.brandName}
+  navigationColumns={siteSettings.navigationColumns}
+  contactChannels={contactChannels}
+  activePath="/pricing"
+  sidebarSummary={sidebarSummary}
+  displayTitle="pricing"
+>
+  <PricingSection
+    headline={pricingPage.headline}
+    subtext={pricingPage.subtext}
+    trustedLogos={pricingPage.trustedLogos}
+    tiers={tiersWithInquiryLinks}
+    addons={pricingPage.addons}
+    mentorship={pricingPage.mentorship}
+    mentorshipHref={mentorshipHref}
+    processSteps={pricingPage.processSteps}
+    faqs={pricingPage.faqs}
+    availabilityNote={pricingPage.availabilityNote}
+  />
+</EditorialSplitShell>

@@ -1,0 +1,100 @@
+---
+/**
+ * Renders the categorized portfolio index with a minimalist Search + Filter icon
+ * toolbar, architectural Figma category openers, and arrow-free editorial rows.
+ */
+import type { ProjectCategoryGroup } from "@models/portfolio/editorial";
+import CategoryOpener from "@views/components/portfolio/CategoryOpener.astro";
+import { WorksFilterToolbar } from "@views/components/portfolio/WorksFilterToolbar";
+
+/**
+ * Presentation props for the categorized home index section.
+ */
+interface CategorizedHomeSectionProperties {
+  categories: readonly ProjectCategoryGroup[];
+  totalProjects: number;
+}
+
+const { categories, totalProjects } = Astro.props as CategorizedHomeSectionProperties;
+const filterOptions = categories.map((categoryGroup) => ({
+  slug: categoryGroup.slug,
+  title: categoryGroup.title,
+  count: categoryGroup.projects.length,
+}));
+---
+
+<section aria-label="Categorized works index">
+  <WorksFilterToolbar
+    client:idle
+    categories={filterOptions}
+    totalProjects={totalProjects}
+  />
+
+  <p data-works-empty hidden class="py-16 text-sm text-ink-muted">
+    No works match your current search or filter.
+  </p>
+
+  {categories.map((categoryGroup) => (
+    <section
+      id={categoryGroup.slug}
+      data-category-section={categoryGroup.slug}
+      class="pt-7 pb-8 last:pb-0"
+    >
+      <CategoryOpener
+        variant={categoryGroup.openerVariant}
+        titleLines={categoryGroup.titleLines}
+        partLabel={categoryGroup.partLabel}
+        projectCount={categoryGroup.projects.length}
+      />
+
+      {categoryGroup.description && (
+        <p class="mt-5 text-sm leading-description text-ink-muted">
+          {categoryGroup.description}
+        </p>
+      )}
+
+      {categoryGroup.projects.length > 0 ? (
+        <ul class="mt-6 divide-y divide-hairline/70">
+          {categoryGroup.projects.map((project) => {
+            const searchableText = [
+              project.title,
+              project.role,
+              project.category,
+              project.clientLocation,
+              project.year,
+            ]
+              .filter(Boolean)
+              .join(" ")
+              .toLowerCase();
+
+            return (
+              <li data-project-item data-search-text={searchableText}>
+                <a
+                  href={`/projects/${project.slug}`}
+                  class="group -mx-3 flex items-baseline justify-between gap-6 px-3 py-5 transition-colors hover:bg-row-hover/60"
+                >
+                  <div class="min-w-0">
+                    <h2 class="text-sm font-medium text-ink transition-opacity group-hover:opacity-75">
+                      {project.title}
+                    </h2>
+                    <p class="mt-1 text-xs text-ink-muted">
+                      {project.role || project.category}
+                      {project.clientLocation ? ` · ${project.clientLocation}` : ""}
+                    </p>
+                  </div>
+                  <span class="shrink-0 font-mono text-xs text-ink-muted">
+                    {project.year}
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      ) : (
+        <p class="mt-8 text-xs text-ink-muted">
+          No published projects in this category yet.
+        </p>
+      )}
+    </section>
+  ))}
+</section>

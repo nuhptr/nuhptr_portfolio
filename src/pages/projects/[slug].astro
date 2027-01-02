@@ -1,23 +1,17 @@
 ---
 /**
- * Composes static project detail routes dispatched by discipline.
+ * Composes static project detail routes using the unified editorial presentation
+ * contract inside the 3-column Swiss/Italian split shell.
  */
-import { SanityProfileRepository } from "@data/sanity-profile.repository";
-import { SanityPortfolioRepository } from "@data/sanity-project.repository";
-import type { PortfolioProject } from "@models/portfolio.model";
-import { createPortfolioPresenter } from "@presenters/portfolio.presenter";
-import { createProfilePresenter } from "@presenters/profile.presenter";
-import Breadcrumb from "@views/components/Breadcrumb.astro";
-import { SiteHeader } from "@views/components/SiteHeader";
-import BaseLayout from "@views/layouts/BaseLayout.astro";
-import BrandHeroSection from "@views/sections/BrandHeroSection.astro";
-import BrandNarrativeSection from "@views/sections/BrandNarrativeSection.astro";
-import BrandSystemSection from "@views/sections/BrandSystemSection.astro";
-import EngineeringDiligenceSection from "@views/sections/EngineeringDiligenceSection.astro";
-import EngineeringHeroSection from "@views/sections/EngineeringHeroSection.astro";
-import ProductDesignDetailSection from "@views/sections/ProductDesignDetailSection.astro";
-import SocialMediaDetailSection from "@views/sections/SocialMediaDetailSection.astro";
-import UiUxDetailSection from "@views/sections/UiUxDetailSection.astro";
+import { SanityProfileRepository } from "@data/profile/repository";
+import { SanityPortfolioRepository } from "@data/portfolio/repository";
+import type { PortfolioProject } from "@models/portfolio/portfolio";
+import { createPortfolioPresenter } from "@presenters/portfolio/portfolio";
+import { createProfilePresenter } from "@presenters/profile/profile";
+import { presentUnifiedProjectDetail } from "@presenters/portfolio/project-detail";
+import EditorialSplitShell from "@views/layouts/EditorialSplitShell.astro";
+import type { NextProjectLink } from "@views/components/portfolio/ProjectDetailFooter.astro";
+import UnifiedProjectDetailSection from "@views/sections/UnifiedProjectDetailSection.astro";
 
 /**
  * Generates static detail routes for all published Sanity portfolio projects.
@@ -25,71 +19,72 @@ import UiUxDetailSection from "@views/sections/UiUxDetailSection.astro";
 export async function getStaticPaths() {
   const portfolioPresenter = createPortfolioPresenter(new SanityPortfolioRepository());
   const indexPresentation = await portfolioPresenter.presentIndex();
-  return indexPresentation.projects.map((project) => ({
-    params: { slug: project.slug },
-    props: { project },
-  }));
+  const projects = indexPresentation.projects;
+
+  return projects.map((project, projectIndex) => {
+    const nextCandidate =
+      projects.length > 1 ? projects[(projectIndex + 1) % projects.length] : undefined;
+    const nextProject: NextProjectLink | undefined = nextCandidate
+      ? {
+          slug: nextCandidate.slug,
+          title: nextCandidate.title,
+          category: nextCandidate.category,
+        }
+      : undefined;
+
+    return {
+      params: { slug: project.slug },
+      props: { project, nextProject },
+    };
+  });
 }
 
+/**
+ * Route props supplied by getStaticPaths for each published project.
+ */
 interface ProjectDetailProperties {
   project: PortfolioProject;
+  nextProject?: NextProjectLink;
 }
 
-const { project } = Astro.props as ProjectDetailProperties;
+const { project, nextProject } = Astro.props as ProjectDetailProperties;
 const profilePresenter = createProfilePresenter(new SanityProfileRepository());
-const siteSettings = await profilePresenter.presentSiteSettings();
+
+const [siteSettings, contactChannels] = await Promise.all([
+  profilePresenter.presentSiteSettings(),
+  profilePresenter.presentContactChannels(),
+]);
+
+const presentation = presentUnifiedProjectDetail(project);
 const pageTitle = siteSettings.brandName
-  ? `${project.title} — ${siteSettings.brandName}`
-  : project.title;
-const statusLabel =
-  project.status === "deprecated-migration"
-    ? "DEPRECATED · ON-MIGRATION"
-    : project.status === "in-progress"
-      ? "IN DEVELOPMENT"
-      : project.discipline === "engineering"
-        ? "LIVE IN PRODUCTION"
-        : "COMPLETED";
-const breadcrumbItems = [
-  { label: "Projects", href: "/" },
-  {
-    label: project.collectionTitle || project.category,
-    href: project.collectionSlug ? `/collections/${project.collectionSlug}` : undefined,
-  },
-  { label: project.title },
-];
+  ? `${presentation.title} — ${siteSettings.brandName}`
+  : presentation.title;
 ---
 
-<BaseLayout title={pageTitle} description={project.summary}>
-  <SiteHeader
-    client:idle
-    brandName={siteSettings.brandName}
-    columns={siteSettings.navigationColumns}
-    activePath="/"
-  />
-  <main class="px-5 pt-10 pb-24 sm:px-8 sm:pt-14 lg:px-10 lg:pt-20">
-    <div class="flex flex-wrap items-center justify-between gap-4 pb-10">
-      <Breadcrumb items={breadcrumbItems} />
-      <span class="font-mono text-[11px] tracking-wider text-ink-muted uppercase">
-        {statusLabel} · {project.year}
-      </span>
-    </div>
-    {project.discipline === "engineering" ? (
-      <div class="grid grid-cols-1 gap-12 lg:grid-cols-12">
-        <EngineeringHeroSection project={project} />
-        <EngineeringDiligenceSection project={project} />
-      </div>
-    ) : project.discipline === "art-direction" ? (
-      <>
-        <BrandHeroSection project={project} />
-        <BrandSystemSection detail={project.brandDetail} />
-        <BrandNarrativeSection project={project} />
-      </>
-    ) : project.discipline === "social-media" ? (
-      <SocialMediaDetailSection project={project} />
-    ) : project.collectionSlug === "ui-ux" ? (
-      <UiUxDetailSection project={project} />
-    ) : (
-      <ProductDesignDetailSection project={project} />
-    )}
-  </main>
-</BaseLayout>
+<EditorialSplitShell
+  title={pageTitle}
+  description={presentation.summary}
+  brandName={siteSettings.brandName}
+  navigationColumns={siteSettings.navigationColumns}
+  contactChannels={contactChannels}
+  activePath="/"
+  eyebrowIndex={presentation.year}
+  sidebarSummary={`${presentation.categoryLabel} · ${presentation.statusLabel}`}
+  displayTitle="work"
+  useCenterHeading
+  showReadingProgress
+  metaRows={presentation.metadataRows}
+  breadcrumbs={[
+    { label: "Works", href: "/" },
+    ...(presentation.collectionSlug
+      ? [
+          {
+            label: presentation.categoryLabel,
+            href: `/collections/${presentation.collectionSlug}`,
+          },
+        ]
+      : [{ label: presentation.categoryLabel }]),
+  ]}
+>
+  <UnifiedProjectDetailSection presentation={presentation} nextProject={nextProject} />
+</EditorialSplitShell>
