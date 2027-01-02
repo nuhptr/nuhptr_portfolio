@@ -29,6 +29,14 @@ export interface ProjectMetadataRow {
 }
 
 /**
+ * Single crumb item inside an editorial breadcrumb navigation trail.
+ */
+export interface BreadcrumbTrailItem {
+  readonly label: string;
+  readonly href?: string;
+}
+
+/**
  * Represents one normalized editorial narrative section with optional bullets and images.
  */
 export interface ProjectEditorialSection {

@@ -57,8 +57,17 @@ const pageTitle = siteSettings.brandName
   displayTitle="work"
   useCenterHeading
   metaRows={presentation.metadataRows}
-  backHref="/"
-  backLabel="All Works"
+  breadcrumbs={[
+    { label: "Works", href: "/" },
+    ...(presentation.collectionSlug
+      ? [
+          {
+            label: presentation.categoryLabel,
+            href: `/collections/${presentation.collectionSlug}`,
+          },
+        ]
+      : [{ label: presentation.categoryLabel }]),
+  ]}
 >
   <UnifiedProjectDetailSection presentation={presentation} />
 </EditorialSplitShell>

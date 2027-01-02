@@ -1,8 +1,9 @@
 ---
 /**
  * Mobile header bar rendered above the center editorial column on viewports below lg,
- * displaying brand wordmark, compact navigation links, optional back link, and page title.
+ * displaying brand wordmark, compact navigation links, optional breadcrumb trail, and title.
  */
+import type { BreadcrumbTrailItem } from "@models/editorial.model";
 import type { NavigationLinkItem } from "@models/portfolio.model";
 
 /**
@@ -13,15 +14,21 @@ interface EditorialMobileHeaderProperties {
   navigationLinks: readonly NavigationLinkItem[];
   activePath: string;
   displayTitle: string;
-  backHref?: string;
-  backLabel?: string;
+  breadcrumbs?: readonly BreadcrumbTrailItem[];
+  useCenterHeading?: boolean;
 }
 
-const { brandName, navigationLinks, activePath, displayTitle, backHref, backLabel } =
-  Astro.props as EditorialMobileHeaderProperties;
+const {
+  brandName,
+  navigationLinks,
+  activePath,
+  displayTitle,
+  breadcrumbs = [],
+  useCenterHeading = false,
+} = Astro.props as EditorialMobileHeaderProperties;
 ---
 
-<header class="border-b border-hairline/70 px-5 py-4 sm:px-8 lg:hidden">
+<header class="border-b border-hairline px-5 py-4 sm:px-8 lg:hidden">
   <div class="flex flex-wrap items-center justify-between gap-3">
     <a href="/" class="text-xs font-bold tracking-tight text-ink uppercase">
       {brandName}
@@ -41,17 +48,30 @@ const { brandName, navigationLinks, activePath, displayTitle, backHref, backLabe
       ))}
     </nav>
   </div>
-  <div class="mt-6">
-    {backHref && backLabel && (
-      <a
-        href={backHref}
-        class="inline-block font-mono text-[11px] text-ink-muted uppercase hover:text-ink"
+  <div class="mt-6 space-y-2">
+    {breadcrumbs.length > 0 && (
+      <nav
+        aria-label="Breadcrumb"
+        class="flex flex-wrap items-center gap-1.5 font-mono text-[11px] tracking-wider text-ink-muted uppercase"
       >
-        &larr; {backLabel}
-      </a>
+        {breadcrumbs.map((crumb, crumbIndex) => (
+          <>
+            {crumbIndex > 0 && <span class="text-ink-subtle">/</span>}
+            {crumb.href ? (
+              <a href={crumb.href} class="transition-colors hover:text-ink">
+                {crumb.label}
+              </a>
+            ) : (
+              <span class="text-ink">{crumb.label}</span>
+            )}
+          </>
+        ))}
+      </nav>
     )}
-    <h1 class="mt-1 text-4xl leading-[0.94] font-bold tracking-tighter text-ink lowercase wrap-break-word sm:text-5xl">
-      {displayTitle}
-    </h1>
+    {!useCenterHeading && (
+      <h1 class="text-4xl leading-[0.94] font-bold tracking-tighter text-ink lowercase sm:text-5xl">
+        {displayTitle}
+      </h1>
+    )}
   </div>
 </header>

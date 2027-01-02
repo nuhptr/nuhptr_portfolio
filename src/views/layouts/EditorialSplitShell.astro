@@ -3,7 +3,7 @@
  * Three-column Swiss/Italian editorial shell with sticky left identity/display title,
  * scrollable center narrative column, and sticky right navigation and contact links.
  */
-import type { ProjectMetadataRow } from "@models/editorial.model";
+import type { BreadcrumbTrailItem, ProjectMetadataRow } from "@models/editorial.model";
 import type { NavigationColumn } from "@models/portfolio.model";
 import type { ContactChannel } from "@models/profile.model";
 import EditorialMobileHeader from "@views/components/EditorialMobileHeader.astro";
@@ -24,8 +24,7 @@ interface EditorialSplitShellProperties {
   sidebarSummary?: string;
   displayTitle: string;
   metaRows?: readonly ProjectMetadataRow[];
-  backHref?: string;
-  backLabel?: string;
+  breadcrumbs?: readonly BreadcrumbTrailItem[];
   useCenterHeading?: boolean;
 }
 
@@ -40,8 +39,7 @@ const {
   sidebarSummary,
   displayTitle,
   metaRows = [],
-  backHref,
-  backLabel,
+  breadcrumbs = [],
   useCenterHeading = false,
 } = Astro.props as EditorialSplitShellProperties;
 
@@ -57,8 +55,8 @@ const displayTitleClass =
     navigationLinks={navigationLinks}
     activePath={activePath}
     displayTitle={displayTitle}
-    backHref={backHref}
-    backLabel={backLabel}
+    breadcrumbs={breadcrumbs}
+    useCenterHeading={useCenterHeading}
   />
 
   <div class="grid min-h-dvh grid-cols-1 lg:grid-cols-12">
@@ -70,15 +68,24 @@ const displayTitleClass =
         >
           {resolvedBrandName}
         </a>
-        {backHref && backLabel && (
-          <div>
-            <a
-              href={backHref}
-              class="font-mono text-[11px] text-ink-muted uppercase transition-colors hover:text-ink"
-            >
-              &larr; {backLabel}
-            </a>
-          </div>
+        {breadcrumbs.length > 0 && (
+          <nav
+            aria-label="Breadcrumb"
+            class="flex flex-wrap items-center gap-1.5 font-mono text-[11px] tracking-wider text-ink-muted uppercase"
+          >
+            {breadcrumbs.map((crumb, crumbIndex) => (
+              <>
+                {crumbIndex > 0 && <span class="text-ink-subtle">/</span>}
+                {crumb.href ? (
+                  <a href={crumb.href} class="transition-colors hover:text-ink">
+                    {crumb.label}
+                  </a>
+                ) : (
+                  <span class="text-ink">{crumb.label}</span>
+                )}
+              </>
+            ))}
+          </nav>
         )}
         {(eyebrowIndex || sidebarSummary) && (
           <div class="max-w-52 space-y-1.5">
@@ -99,9 +106,7 @@ const displayTitleClass =
                 <dt class="font-mono text-[10px] tracking-wider text-ink-subtle uppercase">
                   {metadataRow.label}
                 </dt>
-                <dd class="mt-1 text-xs leading-relaxed text-ink">
-                  {metadataRow.value}
-                </dd>
+                <dd class="mt-1 text-xs leading-relaxed text-ink">{metadataRow.value}</dd>
               </div>
             ))}
           </dl>

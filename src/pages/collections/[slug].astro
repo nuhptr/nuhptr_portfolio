@@ -55,11 +55,9 @@ const pageTitle = siteSettings.brandName
   navigationColumns={siteSettings.navigationColumns}
   contactChannels={contactChannels}
   activePath="/"
-  eyebrowIndex="collection"
   sidebarSummary={collection.description}
-  displayTitle={collection.title}
-  backHref="/"
-  backLabel="All Works"
+  displayTitle="works"
+  breadcrumbs={[{ label: "Works", href: "/" }, { label: collection.title }]}
 >
   <CollectionDetailSection collection={collection} projects={projects} />
 </EditorialSplitShell>

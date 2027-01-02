@@ -69,8 +69,7 @@ const sectionHeadings = post.body
   sidebarSummary={post.category}
   displayTitle="blog"
   useCenterHeading
-  backHref="/blog"
-  backLabel="All Articles"
+  breadcrumbs={[{ label: "Blog", href: "/blog" }, { label: post.category || "Article" }]}
 >
   {sectionHeadings.length > 0 && (
     <nav
