@@ -47,22 +47,41 @@ function resolvePricingInsertionIndex(items: NavigationLinkItem[]): number {
 }
 
 /**
- * Ensures the Pricing link exists in the second navigation column without duplicating an existing entry.
+ * Determines whether a navigation link duplicates the Resume channel already listed in contact links.
+ */
+function isDuplicateResumeLink(item: NavigationLinkItem): boolean {
+  const normalizedLabel = item.label.trim().toLowerCase();
+  const normalizedHref = normalizeNavigationHref(item.href);
+
+  return (
+    normalizedLabel === "resume" ||
+    normalizedLabel === "short resume" ||
+    normalizedHref.includes("short-resume")
+  );
+}
+
+/**
+ * Removes duplicate Resume links from top navigation and ensures Pricing exists in column two.
  */
 export function ensurePricingNavigationLink(
   navigationColumns: NavigationColumn[],
 ): NavigationColumn[] {
-  if (hasPricingLink(navigationColumns)) {
-    return navigationColumns;
+  const cleanedColumns = navigationColumns.map((column) => ({
+    ...column,
+    items: column.items.filter((item) => !isDuplicateResumeLink(item)),
+  }));
+
+  if (hasPricingLink(cleanedColumns)) {
+    return cleanedColumns;
   }
 
-  if (navigationColumns.length === 0) {
+  if (cleanedColumns.length === 0) {
     return [{ identifier: "primary-navigation", items: [PRICING_LINK_ITEM] }];
   }
 
-  const targetColumnIndex = navigationColumns.length > 1 ? 1 : 0;
+  const targetColumnIndex = cleanedColumns.length > 1 ? 1 : 0;
 
-  return navigationColumns.map((column, columnIndex) => {
+  return cleanedColumns.map((column, columnIndex) => {
     if (columnIndex !== targetColumnIndex) {
       return column;
     }
