@@ -1,7 +1,7 @@
 ---
 /**
- * Composes individual blog article detail routes inside the 3-column editorial
- * split shell from Sanity CMS posts.
+ * Composes individual blog article detail routes inside the three-column editorial shell,
+ * placing the sticky "In This Briefing" outline in the left sidebar.
  */
 import { SanityBlogRepository } from "@data/sanity-blog.repository";
 import { SanityProfileRepository } from "@data/sanity-profile.repository";
@@ -12,9 +12,7 @@ import EditorialSplitShell from "@views/layouts/EditorialSplitShell.astro";
 import BlogDetailBody from "@views/sections/BlogDetailBody.astro";
 import BlogDetailHeader from "@views/sections/BlogDetailHeader.astro";
 
-/**
- * Generates static editorial article routes for all published Sanity blog posts.
- */
+/** Generates static editorial article routes for all published Sanity blog posts. */
 export async function getStaticPaths() {
   const blogPresenter = createBlogPresenter(new SanityBlogRepository());
   const posts = await blogPresenter.presentPosts();
@@ -28,9 +26,6 @@ export async function getStaticPaths() {
   }));
 }
 
-/**
- * Route props for rendering an individual blog article detail page.
- */
 interface BlogDetailPageProperties {
   post: BlogPost;
   relatedPosts: BlogPost[];
@@ -42,9 +37,25 @@ const [siteSettings, contactChannels] = await Promise.all([
   profilePresenter.presentSiteSettings(),
   profilePresenter.presentContactChannels(),
 ]);
+
 const pageTitle = siteSettings.brandName
   ? `${post.title} — ${siteSettings.brandName}`
   : post.title;
+
+const sectionHeadings = post.body
+  .filter((block) => block.style === "h2")
+  .map((block) => {
+    const label = (block.children ?? [])
+      .map((span) => span.text)
+      .join("")
+      .trim();
+    const anchor = label
+      .toLowerCase()
+      .replaceAll(/[^a-z0-9]+/g, "-")
+      .replaceAll(/^-|-$/g, "");
+    return { label, anchor };
+  })
+  .filter((heading) => heading.label.length > 0);
 ---
 
 <EditorialSplitShell
@@ -56,12 +67,33 @@ const pageTitle = siteSettings.brandName
   activePath="/blog"
   eyebrowIndex={post.publishedAt}
   sidebarSummary={post.category}
-  displayTitle={post.title}
+  displayTitle="blog"
+  useCenterHeading
   backHref="/blog"
   backLabel="All Articles"
 >
-  <article class="space-y-10" aria-label={post.title}>
+  {sectionHeadings.length > 0 && (
+    <nav
+      slot="sidebar"
+      aria-label="In this briefing"
+      class="space-y-2.5 border-t border-hairline/70 pt-5"
+    >
+      <p class="font-mono text-[10px] tracking-wider text-ink-subtle uppercase">
+        In This Briefing
+      </p>
+      <ul class="space-y-2 border-l border-hairline pl-3 text-xs leading-snug text-ink-muted">
+        {sectionHeadings.map((heading) => (
+          <li>
+            <a href={`#${heading.anchor}`} class="transition-colors hover:text-ink">
+              {heading.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )}
+  <div class="space-y-10">
     <BlogDetailHeader post={post} />
     <BlogDetailBody post={post} relatedPosts={relatedPosts} />
-  </article>
+  </div>
 </EditorialSplitShell>

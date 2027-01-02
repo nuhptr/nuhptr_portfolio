@@ -16,44 +16,9 @@ interface BlogDetailBodyProperties {
 }
 
 const { post, relatedPosts } = Astro.props as BlogDetailBodyProperties;
-
-const sectionHeadings = post.body
-  .filter((block) => block.style === "h2")
-  .map((block) => {
-    const label = (block.children ?? [])
-      .map((span) => span.text)
-      .join("")
-      .trim();
-    const anchor = label
-      .toLowerCase()
-      .replaceAll(/[^a-z0-9]+/g, "-")
-      .replaceAll(/^-|-$/g, "");
-    return { label, anchor };
-  })
-  .filter((heading) => heading.label.length > 0);
 ---
 
 <section class="space-y-10" aria-label="Article body">
-  {sectionHeadings.length > 0 && (
-    <nav
-      aria-label="In this briefing"
-      class="space-y-2.5 border-b border-hairline/70 pb-8"
-    >
-      <p class="font-mono text-[10px] tracking-wider text-ink-muted uppercase">
-        In This Briefing
-      </p>
-      <ul class="space-y-1.5 border-l border-hairline pl-3 text-xs text-ink-muted">
-        {sectionHeadings.map((heading) => (
-          <li>
-            <a href={`#${heading.anchor}`} class="transition-colors hover:text-ink">
-              {heading.label}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  )}
-
   {post.coverImageUrl && (
     <figure class="overflow-hidden bg-neutral-100">
       <img

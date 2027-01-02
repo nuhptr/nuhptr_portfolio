@@ -22,8 +22,11 @@ const bulletSections = [
 
 <article class="space-y-10" aria-label={studyCase.title}>
   <header class="space-y-6 border-b border-hairline pb-8">
+    <h1 class="text-2xl leading-tight font-semibold tracking-tight text-ink sm:text-3xl">
+      {studyCase.title}
+    </h1>
     {studyCase.summary && (
-      <p class="text-xl leading-snug font-medium text-ink sm:text-2xl">
+      <p class="text-base leading-relaxed text-ink-muted sm:text-lg">
         {studyCase.summary}
       </p>
     )}

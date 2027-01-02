@@ -26,6 +26,7 @@ interface EditorialSplitShellProperties {
   metaRows?: readonly ProjectMetadataRow[];
   backHref?: string;
   backLabel?: string;
+  useCenterHeading?: boolean;
 }
 
 const {
@@ -41,16 +42,13 @@ const {
   metaRows = [],
   backHref,
   backLabel,
+  useCenterHeading = false,
 } = Astro.props as EditorialSplitShellProperties;
 
 const navigationLinks = navigationColumns.flatMap((column) => column.items);
 const resolvedBrandName = brandName || "nuhptr";
 const displayTitleClass =
-  displayTitle.length <= 12
-    ? "text-5xl leading-[0.94] font-bold tracking-tighter text-ink lowercase xl:text-[64px]"
-    : displayTitle.length <= 24
-      ? "text-3xl leading-[1.06] font-bold tracking-tight text-ink text-balance xl:text-4xl"
-      : "text-2xl leading-[1.12] font-bold tracking-tight text-ink text-balance xl:text-3xl";
+  "text-5xl leading-[0.94] font-bold tracking-tighter text-ink lowercase xl:text-[64px]";
 ---
 
 <BaseLayout title={title} description={description}>
@@ -106,8 +104,15 @@ const displayTitleClass =
             ))}
           </dl>
         )}
+        <slot name="sidebar" />
       </div>
-      <h1 class={displayTitleClass}>{displayTitle}</h1>
+      {useCenterHeading ? (
+        <p aria-hidden="true" class={displayTitleClass}>
+          {displayTitle}
+        </p>
+      ) : (
+        <h1 class={displayTitleClass}>{displayTitle}</h1>
+      )}
     </aside>
 
     <main class="px-6 py-12 sm:px-10 lg:col-span-6 lg:px-14 lg:py-16 xl:px-20 xl:py-20">

@@ -27,7 +27,10 @@ const safeRepositoryUrl =
 
 <article aria-label={`${presentation.title} case study`} class="space-y-14">
   <header>
-    <p class="text-xl leading-snug font-medium text-ink sm:text-2xl">
+    <h1 class="text-2xl leading-tight font-semibold tracking-tight text-ink sm:text-3xl">
+      {presentation.title}
+    </h1>
+    <p class="mt-4 text-base leading-relaxed text-ink sm:text-lg">
       {presentation.leadThesis}
     </p>
     {presentation.summary && (
