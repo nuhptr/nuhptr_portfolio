@@ -14,7 +14,7 @@
   --color-ink-muted: #737373;
   --color-ink-subtle: #a3a3a3;
   --color-row-hover: #e5e5e5;
-  --color-hairline: #d4d4d4;
+  --color-hairline: #ebebeb;
 }
 
 @layer base {
@@ -46,6 +46,16 @@
   h5,
   h6 {
     letter-spacing: var(--tracking-heading);
+  }
+}
+
+@layer components {
+  [class*="border-hairline"] {
+    border-style: dashed;
+  }
+
+  [class*="divide-hairline"] > :not(:last-child) {
+    border-style: dashed;
   }
 }
 
