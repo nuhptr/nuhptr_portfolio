@@ -9,7 +9,7 @@ export const FREELANCE_PRICING_TIERS: readonly PricingEngagementTier[] = [
     indexLabel: "01",
     name: "UX Audit & Conversion Sprint",
     tagline:
-      "Low-risk diagnostic to pinpoint where users drop off and recover conversion fast.",
+      "1-week fixed diagnostic sprint (up to 5 key flows) to pinpoint where users drop off and recover conversion fast.",
     cadence: "Fixed sprint",
     pricePrefix: "From",
     priceIdr: "Rp 7.500.000",
@@ -31,7 +31,7 @@ export const FREELANCE_PRICING_TIERS: readonly PricingEngagementTier[] = [
     indexLabel: "02",
     name: "Product Design & Design System",
     tagline:
-      "End-to-end product UX backed by a scalable Figma component library that cuts engineering handoff time.",
+      "3–4 week fixed-scope engagement (up to 15 core screens) delivering end-to-end product UX and a dev-ready Figma component library.",
     cadence: "Fixed scope",
     pricePrefix: "From",
     priceIdr: "Rp 22.000.000",
@@ -54,7 +54,7 @@ export const FREELANCE_PRICING_TIERS: readonly PricingEngagementTier[] = [
     indexLabel: "03",
     name: "Brand Identity & Visual System",
     tagline:
-      "Authority-building visual direction engineered for startups preparing to launch or fundraise.",
+      "2–3 week fixed-scope visual identity system built for startups preparing to launch, reposition, or fundraise.",
     cadence: "Fixed scope",
     pricePrefix: "From",
     priceIdr: "Rp 15.000.000",
@@ -75,7 +75,7 @@ export const FREELANCE_PRICING_TIERS: readonly PricingEngagementTier[] = [
     indexLabel: "04",
     name: "Monthly Design Partner",
     tagline:
-      "Embedded senior product design, systems governance, and Astro / Next.js polish without full-time overhead.",
+      "Ongoing monthly async partner (pause anytime) for continuous senior product design, systems governance, and Astro / Next.js polish.",
     cadence: "Per month",
     pricePrefix: "From",
     priceIdr: "Rp 28.000.000",

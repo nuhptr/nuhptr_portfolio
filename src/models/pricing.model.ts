@@ -59,7 +59,7 @@ export interface PricingFaqItem {
  */
 export interface ClientLogoItem {
   readonly name: string;
-  readonly src: string;
+  readonly src?: string;
 }
 
 /**

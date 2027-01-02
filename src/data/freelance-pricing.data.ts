@@ -12,17 +12,18 @@ import { FREELANCE_PRICING_TIERS } from "./freelance-pricing-tiers.data";
 export const FREELANCE_PRICING_DATA: FreelancePricingPageData = {
   headline:
     "Transparent freelance rates built for founders shipping high-trust digital products.",
-  subtext: "FIXED-SCOPE SPRINTS OR EMBEDDED RETAINER · NDA-READY · 100% IP TRANSFER",
+  subtext: "FIXED-SCOPE SPRINTS OR EMBEDDED RETAINER · 100% IP TRANSFER",
   availabilityNote:
     "All prices can be invoiced in IDR or USD. 50% upfront to reserve your sprint slot, 50% upon final handoff.",
-  trustedTeams: ["Advsell", "AirInteriur", "Efface Casier", "MedOne", "MRI", "Noora AI"],
+  trustedTeams: ["Muamalat Bank", "Wings", "Komo AI", "Big Browser", "WISE Qatar"],
   trustedLogos: [
-    { name: "Noora AI", src: "/clients/noora-ai.svg" },
-    { name: "MedOne", src: "/clients/medone.svg" },
-    { name: "AirInteriur", src: "/clients/airinteriur.svg" },
-    { name: "Efface Casier", src: "/clients/efface.svg" },
-    { name: "MRI", src: "/clients/mri.svg" },
+    { name: "Muamalat Bank" },
     { name: "Advsell", src: "/clients/advsell.svg" },
+    { name: "Komo AI" },
+    { name: "AirInteriur", src: "/clients/airinteriur.svg" },
+    { name: "Wings" },
+    { name: "Big Browser" },
+    { name: "WISE Qatar" },
   ],
   trustBadges: ["6+ Years Experience", "NDA-Ready", "2 Slots Open · Q2"],
   tiers: FREELANCE_PRICING_TIERS,

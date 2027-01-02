@@ -21,7 +21,6 @@ interface PricingTierCardProperties {
 export function PricingTierCard({ tier, currency }: PricingTierCardProperties) {
   const displayedPrice = currency === "IDR" ? tier.priceIdr : tier.priceUsd;
   const badgeText = tier.badgeLabel ?? (tier.isFeatured ? "Recommended" : undefined);
-  const metadataParts = [tier.cadence, tier.turnaround, tier.scopeCap].filter(Boolean);
   const primaryCtaClass = tier.isFeatured
     ? "border border-accent bg-accent px-4 py-2 font-mono text-[11px] font-medium tracking-wider text-white uppercase transition-colors hover:border-accent-hover hover:bg-accent-hover"
     : "border border-hairline px-3.5 py-2 font-mono text-[11px] font-medium tracking-wider text-ink uppercase transition-colors hover:border-ink";
@@ -32,9 +31,6 @@ export function PricingTierCard({ tier, currency }: PricingTierCardProperties) {
       <div className="space-y-2">
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
           <div className="flex min-w-0 flex-wrap items-center gap-2.5">
-            <span className="text-ink-subtle font-mono text-xs tabular-nums">
-              {tier.indexLabel}
-            </span>
             <h3 className="text-ink text-base font-medium tracking-tight sm:text-lg">
               {tier.name}
             </h3>
@@ -54,10 +50,6 @@ export function PricingTierCard({ tier, currency }: PricingTierCardProperties) {
             {displayedPrice}
           </p>
         </div>
-
-        <p className="text-ink-subtle font-mono text-[11px] tracking-wider uppercase">
-          {metadataParts.join(" · ")}
-        </p>
 
         <p className="text-ink-muted max-w-xl text-sm leading-relaxed">{tier.tagline}</p>
       </div>
@@ -79,21 +71,12 @@ export function PricingTierCard({ tier, currency }: PricingTierCardProperties) {
       <div className="mt-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-center sm:gap-6">
         <p className="text-ink-muted max-w-sm text-xs leading-relaxed">{footerNote}</p>
 
-        <div className="flex shrink-0 flex-wrap items-center gap-4">
-          <a href={tier.briefHref} className={primaryCtaClass}>
-            {tier.ctaLabel}
-          </a>
-          {tier.whatsappHref && (
-            <a
-              href={tier.whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-ink-muted hover:text-ink font-mono text-[11px] tracking-wider uppercase underline underline-offset-4 transition-colors"
-            >
-              WhatsApp
-            </a>
-          )}
-        </div>
+        <a
+          href={tier.briefHref}
+          className={`${primaryCtaClass} shrink-0 self-start sm:self-auto`}
+        >
+          {tier.ctaLabel}
+        </a>
       </div>
     </li>
   );
