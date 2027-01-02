@@ -18,7 +18,7 @@ interface BlogDetailBodyProperties {
 const { post, relatedPosts } = Astro.props as BlogDetailBodyProperties;
 ---
 
-<section class="space-y-10" aria-label="Article body">
+<section class="space-y-8" aria-label="Article body">
   {post.coverImageUrl && (
     <figure class="overflow-hidden bg-neutral-100">
       <img
@@ -40,7 +40,7 @@ const { post, relatedPosts } = Astro.props as BlogDetailBodyProperties;
     )}
   </div>
 
-  <div class="space-y-2 border-t border-hairline pt-8 text-xs">
+  <div class="space-y-2 border-t border-hairline pt-6 text-xs">
     <p class="font-mono text-[10px] tracking-wider text-ink-muted uppercase">Desk Note</p>
     <p class="leading-relaxed text-ink-muted">
       Perspectives from building fintech products, multi-brand design systems, and

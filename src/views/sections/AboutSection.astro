@@ -19,7 +19,7 @@ interface AboutSectionProperties {
 const { profile, githubSummary } = Astro.props as AboutSectionProperties;
 ---
 
-<article aria-label="About biography and experience" class="space-y-14">
+<article aria-label="About biography and experience" class="space-y-8">
   {profile ? (
     <>
       <header>
@@ -34,7 +34,7 @@ const { profile, githubSummary } = Astro.props as AboutSectionProperties;
       </header>
 
       {profile.portraitImageUrl && (
-        <figure class="mt-10 aspect-4/5 max-w-sm overflow-hidden bg-neutral-100">
+        <figure class="mt-8 aspect-4/5 max-w-sm overflow-hidden bg-neutral-100">
           <img
             src={profile.portraitImageUrl}
             alt={profile.portraitImageAlt || profile.fullName}

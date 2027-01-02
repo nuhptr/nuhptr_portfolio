@@ -21,9 +21,9 @@ const emailChannel = channels.find((channel) => channel.href.startsWith("mailto:
 const recipientEmail = emailChannel ? emailChannel.href.replace("mailto:", "") : "";
 ---
 
-<section aria-label="Contact channels and inquiry form" class="space-y-12">
+<section aria-label="Contact channels and inquiry form" class="space-y-8">
   {(availabilityHeadline || availabilitySubtext) && (
-    <header class="space-y-2 border-b border-hairline pb-8">
+    <header class="space-y-2 border-b border-hairline pb-6">
       {availabilityHeadline && (
         <p class="text-xl leading-snug font-medium text-ink sm:text-2xl">
           {availabilityHeadline}
@@ -70,7 +70,7 @@ const recipientEmail = emailChannel ? emailChannel.href.replace("mailto:", "") :
     )}
   </div>
 
-  <div class="space-y-6 border-t border-hairline pt-10">
+  <div class="space-y-5 border-t border-hairline pt-7">
     <h2 class="font-mono text-[11px] font-medium tracking-wider text-ink-muted uppercase">
       Project / Inquiry Request
     </h2>

@@ -20,8 +20,8 @@ const bulletSections = [
 ].filter((section) => section.items.length > 0);
 ---
 
-<article class="space-y-10" aria-label={studyCase.title}>
-  <header class="space-y-6 border-b border-hairline pb-8">
+<article class="space-y-7" aria-label={studyCase.title}>
+  <header class="space-y-5 border-b border-hairline pb-6">
     <h1 class="text-2xl leading-tight font-semibold tracking-tight text-ink sm:text-3xl">
       {studyCase.title}
     </h1>
@@ -76,7 +76,7 @@ const bulletSections = [
   )}
 
   {bulletSections.map((bulletSection) => (
-    <section class="space-y-3 border-t border-hairline/70 pt-8">
+    <section class="space-y-3 border-t border-hairline/70 pt-6">
       <h2 class="font-mono text-[11px] font-medium tracking-wider text-ink-muted uppercase">
         {bulletSection.heading}
       </h2>
@@ -96,7 +96,7 @@ const bulletSections = [
     </section>
   ))}
 
-  <footer class="space-y-6 border-t border-hairline/70 pt-8">
+  <footer class="space-y-5 border-t border-hairline/70 pt-6">
     {studyCase.expectedImpact && (
       <div class="space-y-2">
         <h2 class="font-mono text-[11px] font-medium tracking-wider text-ink-muted uppercase">
