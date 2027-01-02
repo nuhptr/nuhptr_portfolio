@@ -1,9 +1,8 @@
 ---
 /**
  * Mobile header bar rendered above the center editorial column on viewports below lg,
- * displaying brand wordmark, compact navigation links, optional breadcrumb trail, and title.
+ * displaying brand wordmark, compact navigation links, and display title.
  */
-import type { BreadcrumbTrailItem } from "@models/editorial.model";
 import type { NavigationLinkItem } from "@models/portfolio.model";
 
 /**
@@ -14,7 +13,6 @@ interface EditorialMobileHeaderProperties {
   navigationLinks: readonly NavigationLinkItem[];
   activePath: string;
   displayTitle: string;
-  breadcrumbs?: readonly BreadcrumbTrailItem[];
   useCenterHeading?: boolean;
 }
 
@@ -23,7 +21,6 @@ const {
   navigationLinks,
   activePath,
   displayTitle,
-  breadcrumbs = [],
   useCenterHeading = false,
 } = Astro.props as EditorialMobileHeaderProperties;
 ---
@@ -48,30 +45,11 @@ const {
       ))}
     </nav>
   </div>
-  <div class="mt-6 space-y-2">
-    {breadcrumbs.length > 0 && (
-      <nav
-        aria-label="Breadcrumb"
-        class="flex flex-wrap items-center gap-1.5 font-mono text-[11px] tracking-wider text-ink-muted uppercase"
-      >
-        {breadcrumbs.map((crumb, crumbIndex) => (
-          <>
-            {crumbIndex > 0 && <span class="text-ink-subtle">/</span>}
-            {crumb.href ? (
-              <a href={crumb.href} class="transition-colors hover:text-ink">
-                {crumb.label}
-              </a>
-            ) : (
-              <span class="text-ink">{crumb.label}</span>
-            )}
-          </>
-        ))}
-      </nav>
-    )}
-    {!useCenterHeading && (
+  {!useCenterHeading && (
+    <div class="mt-6">
       <h1 class="text-4xl leading-[0.94] font-medium tracking-tighter text-ink lowercase sm:text-5xl">
         {displayTitle}
       </h1>
-    )}
-  </div>
+    </div>
+  )}
 </header>

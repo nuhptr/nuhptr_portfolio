@@ -50,7 +50,7 @@
   }
 }
 
-main
+:is(main, aside)
   :is(
     [class*="border-t"],
     [class*="border-b"],
@@ -60,7 +60,7 @@ main
   border-style: dashed;
 }
 
-main [class*="divide-hairline"] > :not(:last-child) {
+:is(main, aside) [class*="divide-hairline"] > :not(:last-child) {
   --tw-border-style: dashed;
   border-style: dashed;
 }

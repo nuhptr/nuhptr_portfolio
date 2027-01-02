@@ -55,7 +55,6 @@ const displayTitleClass =
     navigationLinks={navigationLinks}
     activePath={activePath}
     displayTitle={displayTitle}
-    breadcrumbs={breadcrumbs}
     useCenterHeading={useCenterHeading}
   />
 
@@ -68,25 +67,6 @@ const displayTitleClass =
         >
           {resolvedBrandName}
         </a>
-        {breadcrumbs.length > 0 && (
-          <nav
-            aria-label="Breadcrumb"
-            class="flex flex-wrap items-center gap-1.5 font-mono text-[11px] tracking-wider text-ink-muted uppercase"
-          >
-            {breadcrumbs.map((crumb, crumbIndex) => (
-              <>
-                {crumbIndex > 0 && <span class="text-ink-subtle">/</span>}
-                {crumb.href ? (
-                  <a href={crumb.href} class="transition-colors hover:text-ink">
-                    {crumb.label}
-                  </a>
-                ) : (
-                  <span class="text-ink">{crumb.label}</span>
-                )}
-              </>
-            ))}
-          </nav>
-        )}
         {(eyebrowIndex || sidebarSummary) && (
           <div class="max-w-52 space-y-1.5">
             {eyebrowIndex && (
@@ -123,6 +103,25 @@ const displayTitleClass =
     </aside>
 
     <main class="px-6 pt-10 pb-20 sm:px-10 lg:col-span-6 lg:px-14 lg:pt-10 lg:pb-24 xl:px-20 xl:pt-12 xl:pb-28">
+      {breadcrumbs.length > 0 && (
+        <nav
+          aria-label="Breadcrumb"
+          class="mb-5 flex flex-wrap items-center gap-1.5 font-mono text-[11px] tracking-wider text-ink-muted uppercase"
+        >
+          {breadcrumbs.map((crumb, crumbIndex) => (
+            <>
+              {crumbIndex > 0 && <span class="text-ink-subtle">/</span>}
+              {crumb.href ? (
+                <a href={crumb.href} class="transition-colors hover:text-ink">
+                  {crumb.label}
+                </a>
+              ) : (
+                <span class="text-ink">{crumb.label}</span>
+              )}
+            </>
+          ))}
+        </nav>
+      )}
       <slot />
     </main>
 
