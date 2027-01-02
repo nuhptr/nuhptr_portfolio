@@ -37,7 +37,7 @@ export function PricingAddonsSection({
             >
               <div className="space-y-1">
                 <h3 className="text-ink text-sm font-medium">{addonItem.title}</h3>
-                <p className="text-ink-muted text-xs leading-relaxed">
+                <p className="text-ink-muted leading-description text-xs">
                   {addonItem.scope}
                 </p>
               </div>

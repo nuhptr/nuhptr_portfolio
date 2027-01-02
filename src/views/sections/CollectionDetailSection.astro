@@ -19,9 +19,9 @@ const { collection, projects } = Astro.props as CollectionDetailSectionPropertie
 <section aria-label={`${collection.title} archive`} class="space-y-5">
   <header class="flex items-baseline justify-between gap-4 border-b border-hairline pb-5">
     {collection.description ? (
-      <p class="text-sm leading-relaxed text-ink-muted">{collection.description}</p>
+      <p class="text-sm leading-description text-ink-muted">{collection.description}</p>
     ) : (
-      <p class="text-sm leading-relaxed text-ink-muted">
+      <p class="text-sm leading-description text-ink-muted">
         Curated projects grouped under {collection.title}.
       </p>
     )}

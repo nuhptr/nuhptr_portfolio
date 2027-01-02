@@ -41,7 +41,7 @@ const { processSteps, faqs, availabilityNote } =
               {formatStepNumber(stepIndex)}
             </span>
             <h3 class="text-sm font-medium text-ink">{processStep.title}</h3>
-            <p class="text-xs leading-relaxed text-ink-muted">{processStep.detail}</p>
+            <p class="text-xs leading-description text-ink-muted">{processStep.detail}</p>
           </li>
         ))}
       </ol>
@@ -68,7 +68,7 @@ const { processSteps, faqs, availabilityNote } =
                 +
               </span>
             </summary>
-            <p class="mt-3 max-w-xl text-xs leading-relaxed text-ink-muted sm:text-sm">
+            <p class="mt-3 max-w-xl text-xs leading-description text-ink-muted sm:text-sm">
               {faqItem.answer}
             </p>
           </details>
@@ -80,7 +80,7 @@ const { processSteps, faqs, availabilityNote } =
   {availabilityNote && (
     <footer class="border-t border-hairline pt-6">
       <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center sm:gap-6">
-        <p class="text-xs leading-relaxed text-ink-muted">{availabilityNote}</p>
+        <p class="text-xs leading-description text-ink-muted">{availabilityNote}</p>
         <a
           href="/contact"
           class="inline-flex shrink-0 items-center border border-accent bg-accent px-4 py-2 font-mono text-[11px] font-medium tracking-wider text-white uppercase transition-colors hover:border-accent-hover hover:bg-accent-hover"

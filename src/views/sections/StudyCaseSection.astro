@@ -17,7 +17,7 @@ const { studyCases } = Astro.props as StudyCaseSectionProperties;
 
 <section aria-label="Study cases" class="space-y-8">
   <header class="flex items-baseline justify-between gap-4 border-b border-hairline pb-6">
-    <p class="text-sm leading-relaxed text-ink-muted">
+    <p class="text-sm leading-description text-ink-muted">
       End-to-end process documentation across UX research, product strategy, business
       trade-offs, and engineering execution.
     </p>
@@ -39,7 +39,9 @@ const { studyCases } = Astro.props as StudyCaseSectionProperties;
                 {studyCase.title}
               </h2>
               {studyCase.summary && (
-                <p class="text-xs leading-relaxed text-ink-muted">{studyCase.summary}</p>
+                <p class="text-xs leading-description text-ink-muted">
+                  {studyCase.summary}
+                </p>
               )}
               <p class="font-mono text-[11px] text-ink-subtle uppercase">
                 {studyCase.scope}

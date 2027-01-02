@@ -17,7 +17,7 @@ const { posts } = Astro.props as BlogSectionProperties;
 
 <section aria-label="Blog articles" class="space-y-8">
   <header class="flex items-baseline justify-between gap-4 border-b border-hairline pb-6">
-    <p class="text-sm leading-relaxed text-ink-muted">
+    <p class="text-sm leading-description text-ink-muted">
       Notes on product design, design systems, visual craft, and frontend engineering.
     </p>
     <span class="shrink-0 font-mono text-[11px] tracking-wider text-ink-subtle uppercase">
@@ -38,7 +38,7 @@ const { posts } = Astro.props as BlogSectionProperties;
                 {post.title}
               </h2>
               {post.excerpt && (
-                <p class="text-xs leading-relaxed text-ink-muted">{post.excerpt}</p>
+                <p class="text-xs leading-description text-ink-muted">{post.excerpt}</p>
               )}
               <p class="font-mono text-[11px] text-ink-subtle uppercase">
                 {post.category}

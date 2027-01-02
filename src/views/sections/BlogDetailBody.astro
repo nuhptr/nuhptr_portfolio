@@ -36,13 +36,15 @@ const { post, relatedPosts } = Astro.props as BlogDetailBodyProperties;
     {post.body.length > 0 ? (
       <PortableTextRenderer blocks={post.body} />
     ) : (
-      <p class="max-w-prose text-base leading-relaxed text-ink-muted">{post.excerpt}</p>
+      <p class="max-w-prose text-base leading-description text-ink-muted">
+        {post.excerpt}
+      </p>
     )}
   </div>
 
   <div class="space-y-2 border-t border-hairline pt-6 text-xs">
     <p class="font-mono text-[10px] tracking-wider text-ink-muted uppercase">Desk Note</p>
-    <p class="leading-relaxed text-ink-muted">
+    <p class="leading-description text-ink-muted">
       Perspectives from building fintech products, multi-brand design systems, and
       production web platforms.
     </p>

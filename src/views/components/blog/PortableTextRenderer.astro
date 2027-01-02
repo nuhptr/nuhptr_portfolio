@@ -28,7 +28,7 @@ let hasRenderedLeadParagraph = false;
 let bulletIndex = 0;
 ---
 
-<div class="max-w-prose space-y-4 text-base leading-relaxed text-ink">
+<div class="max-w-prose space-y-4 text-base leading-description text-ink">
   {blocks.map((block) => {
     const textContent = extractBlockText(block);
     if (!textContent.trim()) return null;
@@ -58,7 +58,7 @@ let bulletIndex = 0;
 
     if (block.style === "blockquote") {
       return (
-        <blockquote class="my-6 border-l border-ink-subtle/50 py-1 pl-5 text-base leading-relaxed font-normal text-ink-muted sm:text-lg">
+        <blockquote class="my-6 border-l border-ink-subtle/50 py-1 pl-5 text-base leading-description font-normal text-ink-muted sm:text-lg">
           {textContent}
         </blockquote>
       );
@@ -68,10 +68,10 @@ let bulletIndex = 0;
       bulletIndex += 1;
       const formattedIndex = String(bulletIndex).padStart(2, "0");
       return (
-        <p class="flex gap-3 pl-1 text-[15px] leading-relaxed text-ink">
+        <p class="flex gap-3 pl-1 text-[15px] leading-description text-ink">
           <span
             aria-hidden="true"
-            class="shrink-0 font-mono text-[11px] leading-relaxed text-ink-subtle"
+            class="shrink-0 font-mono text-[11px] leading-description text-ink-subtle"
           >
             {formattedIndex}
           </span>

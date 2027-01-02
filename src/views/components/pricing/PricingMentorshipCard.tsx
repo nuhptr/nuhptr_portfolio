@@ -38,7 +38,7 @@ export function PricingMentorshipCard({
           </p>
         </div>
 
-        <p className="text-ink-muted max-w-xl text-sm leading-relaxed">
+        <p className="text-ink-muted leading-description max-w-xl text-sm">
           {mentorship.tagline}
         </p>
 

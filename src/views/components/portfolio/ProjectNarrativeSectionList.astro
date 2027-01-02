@@ -21,15 +21,15 @@ const { sections } = Astro.props as ProjectNarrativeSectionListProperties;
       {section.heading}
     </h2>
     {section.body && (
-      <p class="mt-4 text-sm leading-relaxed text-ink-muted">{section.body}</p>
+      <p class="mt-4 text-sm leading-description text-ink-muted">{section.body}</p>
     )}
     {section.bullets && section.bullets.length > 0 && (
-      <ol class="mt-4 space-y-2.5 text-sm leading-relaxed text-ink-muted">
+      <ol class="mt-4 space-y-2.5 text-sm leading-description text-ink-muted">
         {section.bullets.map((bulletText, bulletIndex) => (
           <li class="flex gap-3">
             <span
               aria-hidden="true"
-              class="shrink-0 font-mono text-[11px] leading-relaxed text-ink-subtle"
+              class="shrink-0 font-mono text-[11px] leading-description text-ink-subtle"
             >
               {String(bulletIndex + 1).padStart(2, "0")}
             </span>

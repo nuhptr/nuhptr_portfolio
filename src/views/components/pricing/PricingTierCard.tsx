@@ -49,7 +49,9 @@ export function PricingTierCard({ tier, currency }: PricingTierCardProperties) {
           </p>
         </div>
 
-        <p className="text-ink-muted max-w-xl text-sm leading-relaxed">{tier.tagline}</p>
+        <p className="text-ink-muted leading-description max-w-xl text-sm">
+          {tier.tagline}
+        </p>
       </div>
 
       <ol className="mt-4 space-y-1.5">
@@ -67,7 +69,9 @@ export function PricingTierCard({ tier, currency }: PricingTierCardProperties) {
       </ol>
 
       <div className="mt-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-center sm:gap-6">
-        <p className="text-ink-muted max-w-sm text-xs leading-relaxed">{footerNote}</p>
+        <p className="text-ink-muted leading-description max-w-sm text-xs">
+          {footerNote}
+        </p>
 
         <a
           href={tier.briefHref}

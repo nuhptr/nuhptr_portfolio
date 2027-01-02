@@ -13,7 +13,7 @@ export function ContactSubmittedNotice({
   return (
     <div className="space-y-4 py-4">
       <p className="text-ink font-mono text-xs tracking-wider uppercase">Message Sent</p>
-      <p className="text-ink-muted text-sm leading-relaxed">
+      <p className="text-ink-muted leading-description text-sm">
         Thanks for reaching out. Your inquiry has been delivered directly to{" "}
         {recipientEmail || "my inbox"}.
       </p>

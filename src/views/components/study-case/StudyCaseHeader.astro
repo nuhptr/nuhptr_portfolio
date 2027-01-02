@@ -22,12 +22,12 @@ const { studyCase } = Astro.props as StudyCaseHeaderProperties;
   {(studyCase.summary || studyCase.methods.length > 0) && (
     <div class="space-y-2.5">
       {studyCase.summary && (
-        <p class="text-base leading-relaxed text-ink-muted sm:text-lg">
+        <p class="max-w-xl text-sm leading-description text-ink-muted sm:text-base">
           {studyCase.summary}
         </p>
       )}
       {studyCase.methods.length > 0 && (
-        <p class="text-xs leading-relaxed text-ink-subtle">
+        <p class="text-xs leading-description text-ink-subtle">
           {studyCase.methods.join(" · ")}
         </p>
       )}

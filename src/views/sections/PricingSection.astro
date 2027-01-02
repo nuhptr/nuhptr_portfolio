@@ -50,7 +50,9 @@ const {
     <p class="max-w-xl text-xl leading-[1.25] font-medium tracking-section-heading text-ink sm:text-2xl">
       {headline}
     </p>
-    {subtext && <p class="max-w-xl text-sm leading-relaxed text-ink-muted">{subtext}</p>}
+    {subtext && (
+      <p class="max-w-xl text-sm leading-description text-ink-muted">{subtext}</p>
+    )}
     <ClientLogoMarquee logos={trustedLogos} />
   </header>
 
