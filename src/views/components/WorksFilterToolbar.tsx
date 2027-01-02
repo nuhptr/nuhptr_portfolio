@@ -55,7 +55,7 @@ export function WorksFilterToolbar({
   };
 
   return (
-    <div className="border-hairline flex items-center justify-between gap-4 border-b pb-6">
+    <div className="flex items-center justify-between gap-4 pb-2">
       <label className="text-ink-muted focus-within:text-ink flex flex-1 items-center gap-2.5">
         <Search className="size-4 shrink-0" aria-hidden="true" />
         <input
