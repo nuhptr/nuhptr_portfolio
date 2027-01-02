@@ -25,7 +25,8 @@ const whatsappChannel = contactChannels.find((channel) =>
 
 const tiersWithInquiryLinks = pricingPage.tiers.map((tierItem) => ({
   ...tierItem,
-  inquiryHref: pricingPresenter.buildInquiryHref(tierItem.name, whatsappChannel?.href),
+  briefHref: pricingPresenter.buildBriefHref(tierItem.name),
+  whatsappHref: pricingPresenter.buildWhatsappHref(tierItem.name, whatsappChannel?.href),
 }));
 
 const pageTitle = siteSettings.brandName
@@ -48,6 +49,8 @@ const sidebarSummary =
   <PricingSection
     headline={pricingPage.headline}
     subtext={pricingPage.subtext}
+    trustedTeams={pricingPage.trustedTeams}
+    trustBadges={pricingPage.trustBadges}
     tiers={tiersWithInquiryLinks}
     addons={pricingPage.addons}
     processSteps={pricingPage.processSteps}

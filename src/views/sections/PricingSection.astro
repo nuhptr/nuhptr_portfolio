@@ -18,6 +18,8 @@ import PricingProcessAndFaq from "@views/components/PricingProcessAndFaq.astro";
 interface PricingSectionProperties {
   headline: string;
   subtext: string;
+  trustedTeams: readonly string[];
+  trustBadges: readonly string[];
   tiers: readonly PricingTierWithLink[];
   addons: readonly PricingAddonService[];
   processSteps: readonly PricingProcessStep[];
@@ -25,8 +27,18 @@ interface PricingSectionProperties {
   availabilityNote: string;
 }
 
-const { headline, subtext, tiers, addons, processSteps, faqs, availabilityNote } =
-  Astro.props as PricingSectionProperties;
+const {
+  headline,
+  subtext,
+  trustedTeams,
+  trustBadges,
+  tiers,
+  addons,
+  processSteps,
+  faqs,
+  availabilityNote,
+} = Astro.props as PricingSectionProperties;
+const hasCredibilityStrip = trustedTeams.length > 0 || trustBadges.length > 0;
 ---
 
 <section aria-label="Freelance pricing and engagement options" class="space-y-8">
@@ -35,6 +47,21 @@ const { headline, subtext, tiers, addons, processSteps, faqs, availabilityNote }
       {headline}
     </p>
     {subtext && <p class="font-mono text-xs text-ink-muted uppercase">{subtext}</p>}
+    {hasCredibilityStrip && (
+      <div class="space-y-1.5 border-t border-hairline/70 pt-4">
+        {trustedTeams.length > 0 && (
+          <p class="font-mono text-[10px] tracking-wider text-ink-subtle uppercase">
+            Trusted by teams at{" "}
+            <span class="text-ink-muted">{trustedTeams.join(" · ")}</span>
+          </p>
+        )}
+        {trustBadges.length > 0 && (
+          <p class="font-mono text-[10px] tracking-wider text-ink-muted uppercase">
+            {trustBadges.join(" · ")}
+          </p>
+        )}
+      </div>
+    )}
   </header>
 
   <PricingPackagesView client:idle tiers={tiers} addons={addons} />

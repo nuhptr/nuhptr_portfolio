@@ -14,7 +14,7 @@ export const FREELANCE_PRICING_ADDONS: readonly PricingAddonService[] = [
     scope:
       "High-converting responsive landing page designed in Figma and shipped in production-ready Astro + Tailwind CSS.",
     priceIdr: "Rp 9.000.000",
-    priceUsd: "$800",
+    priceUsd: "$1,100",
     turnaround: "1–2 Weeks",
   },
   {
@@ -23,17 +23,17 @@ export const FREELANCE_PRICING_ADDONS: readonly PricingAddonService[] = [
     scope:
       "Narrative restructuring and cohesive visual slide system (12–16 slides) tailored for seed or Series A fundraising.",
     priceIdr: "Rp 6.500.000",
-    priceUsd: "$550",
+    priceUsd: "$750",
     turnaround: "5–7 Days",
   },
   {
-    identifier: "addon-ux-critique-mentorship",
-    title: "1-on-1 UX Critique & Mentorship",
+    identifier: "addon-fundraising-prototype",
+    title: "Clickable Fundraising Prototype",
     scope:
-      "Live teardown of your product flows, design system architecture, or portfolio with actionable recorded notes.",
-    priceIdr: "Rp 750.000",
-    priceUsd: "$65",
-    turnaround: "60 Min",
+      "Interactive Figma prototype of your core product vision built to win seed or Series A investor conviction.",
+    priceIdr: "Rp 8.500.000",
+    priceUsd: "$750",
+    turnaround: "1 Week",
   },
 ];
 
@@ -90,5 +90,10 @@ export const FREELANCE_PRICING_FAQS: readonly PricingFaqItem[] = [
     question: "Who owns the Figma files and source code after completion?",
     answer:
       "Upon final payment, 100% of intellectual property—including Figma libraries, brand assets, tokens, and frontend code—transfers directly to your organization.",
+  },
+  {
+    question: "Can you sign an NDA before we share product details?",
+    answer:
+      "Yes. Mutual NDAs are signed prior to discovery, and confidential work is never published in my portfolio without explicit written approval.",
   },
 ];

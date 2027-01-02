@@ -12,11 +12,15 @@ export interface PricingEngagementTier {
   readonly name: string;
   readonly tagline: string;
   readonly cadence: string;
+  readonly pricePrefix?: string;
   readonly priceIdr: string;
   readonly priceUsd: string;
   readonly turnaround: string;
+  readonly scopeCap?: string;
   readonly idealFor: string;
   readonly deliverables: readonly string[];
+  readonly riskReversalNote?: string;
+  readonly badgeLabel?: string;
   readonly isFeatured?: boolean;
   readonly ctaLabel: string;
 }
@@ -57,6 +61,8 @@ export interface FreelancePricingPageData {
   readonly headline: string;
   readonly subtext: string;
   readonly availabilityNote: string;
+  readonly trustedTeams: readonly string[];
+  readonly trustBadges: readonly string[];
   readonly tiers: readonly PricingEngagementTier[];
   readonly addons: readonly PricingAddonService[];
   readonly processSteps: readonly PricingProcessStep[];

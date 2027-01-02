@@ -1,7 +1,7 @@
 import type { FreelancePricingPageData } from "@models/pricing.model";
 import type { PricingRepository } from "@models/pricing-repository.port";
 
-const FALLBACK_INQUIRY_PATH = "/contact";
+const BRIEF_CONTACT_PATH = "/contact";
 const WHATSAPP_LINK_PREFIX = "https://wa.me/";
 
 /**
@@ -21,22 +21,42 @@ export class PricingPresenter {
   }
 
   /**
-   * Builds an engagement inquiry URL, prefilling a concise WhatsApp message when a wa.me link is available.
+   * Builds a prefilled contact brief route carrying the selected engagement tier as a query parameter.
    */
-  public buildInquiryHref(tierName: string, whatsappChannelHref?: string): string {
+  public buildBriefHref(tierName: string): string {
+    return `${BRIEF_CONTACT_PATH}?plan=${encodeURIComponent(tierName)}`;
+  }
+
+  /**
+   * Builds a prefilled WhatsApp inquiry link when a valid wa.me channel URL is configured.
+   */
+  public buildWhatsappHref(
+    tierName: string,
+    whatsappChannelHref?: string,
+  ): string | undefined {
     const trimmedWhatsappHref = whatsappChannelHref?.trim() ?? "";
     const isWhatsappUrl = trimmedWhatsappHref
       .toLowerCase()
       .startsWith(WHATSAPP_LINK_PREFIX);
 
     if (!isWhatsappUrl) {
-      return FALLBACK_INQUIRY_PATH;
+      return undefined;
     }
 
     const inquiryMessage = `Hi Adi, I'm interested in the ${tierName} engagement. Could we discuss scope and availability?`;
     const querySeparator = trimmedWhatsappHref.includes("?") ? "&" : "?";
 
     return `${trimmedWhatsappHref}${querySeparator}text=${encodeURIComponent(inquiryMessage)}`;
+  }
+
+  /**
+   * Resolves the preferred engagement inquiry URL, falling back to the prefilled contact brief route.
+   */
+  public buildInquiryHref(tierName: string, whatsappChannelHref?: string): string {
+    return (
+      this.buildWhatsappHref(tierName, whatsappChannelHref) ??
+      this.buildBriefHref(tierName)
+    );
   }
 }
 

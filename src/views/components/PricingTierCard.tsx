@@ -1,34 +1,30 @@
 import type { PricingCurrency, PricingEngagementTier } from "@models/pricing.model";
 
 /**
- * Engagement tier enriched with a presenter-computed inquiry URL (DIP).
+ * Engagement tier enriched with presenter-computed brief and WhatsApp URLs (DIP).
  */
 export interface PricingTierWithLink extends PricingEngagementTier {
-  inquiryHref: string;
+  briefHref: string;
+  whatsappHref?: string;
 }
 
-/**
- * Presentation props for a single freelance engagement tier card.
- */
+/** Presentation props for a single freelance engagement tier card. */
 interface PricingTierCardProperties {
   tier: PricingTierWithLink;
   currency: PricingCurrency;
 }
 
 /**
- * Formats a zero-based deliverable index into a two-digit editorial numeral.
- */
-function formatDeliverableIndex(itemIndex: number): string {
-  return String(itemIndex + 1).padStart(2, "0");
-}
-
-/**
  * Renders one minimalist editorial freelance engagement tier with synced currency pricing,
- * numbered deliverables, ideal audience summary, and an inquiry CTA link.
+ * numbered deliverables, risk-reversal note, and dual-path inquiry CTAs.
  */
 export function PricingTierCard({ tier, currency }: PricingTierCardProperties) {
   const displayedPrice = currency === "IDR" ? tier.priceIdr : tier.priceUsd;
-  const isExternalInquiry = tier.inquiryHref.startsWith("http");
+  const badgeText = tier.badgeLabel ?? (tier.isFeatured ? "Recommended" : undefined);
+  const metadataParts = [tier.cadence, tier.turnaround, tier.scopeCap].filter(Boolean);
+  const primaryCtaClass = tier.isFeatured
+    ? "border border-ink bg-ink px-4 py-2 font-mono text-[11px] font-medium tracking-wider text-canvas uppercase transition-opacity hover:opacity-80"
+    : "border border-hairline px-3.5 py-2 font-mono text-[11px] font-medium tracking-wider text-ink uppercase transition-colors hover:border-ink";
 
   return (
     <li className="py-7 first:pt-6">
@@ -41,9 +37,9 @@ export function PricingTierCard({ tier, currency }: PricingTierCardProperties) {
             <h3 className="text-ink text-base font-medium tracking-tight sm:text-lg">
               {tier.name}
             </h3>
-            {tier.isFeatured && (
+            {badgeText && (
               <span className="border-hairline text-ink-muted border px-2 py-0.5 font-mono text-[10px] tracking-wider uppercase">
-                Recommended
+                {badgeText}
               </span>
             )}
           </div>
@@ -53,11 +49,16 @@ export function PricingTierCard({ tier, currency }: PricingTierCardProperties) {
         </div>
 
         <div className="shrink-0 sm:text-right">
+          {tier.pricePrefix && (
+            <span className="text-ink-subtle block font-mono text-xs uppercase">
+              {tier.pricePrefix}
+            </span>
+          )}
           <p className="text-ink text-lg font-medium tracking-tight tabular-nums sm:text-xl">
             {displayedPrice}
           </p>
           <p className="text-ink-subtle mt-0.5 font-mono text-[11px] uppercase">
-            {tier.cadence} &middot; {tier.turnaround}
+            {metadataParts.join(" · ")}
           </p>
         </div>
       </div>
@@ -69,12 +70,16 @@ export function PricingTierCard({ tier, currency }: PricingTierCardProperties) {
             className="text-ink flex items-baseline gap-3 text-xs sm:text-sm"
           >
             <span className="text-ink-subtle shrink-0 font-mono text-[11px] tabular-nums">
-              {formatDeliverableIndex(deliverableIndex)}
+              {String(deliverableIndex + 1).padStart(2, "0")}
             </span>
             <span>{deliverableText}</span>
           </li>
         ))}
       </ol>
+
+      {tier.riskReversalNote && (
+        <p className="text-ink-muted mt-4 text-xs">{tier.riskReversalNote}</p>
+      )}
 
       <div className="mt-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-center sm:gap-6">
         <p className="text-ink-muted text-xs leading-relaxed">
@@ -84,14 +89,21 @@ export function PricingTierCard({ tier, currency }: PricingTierCardProperties) {
           {tier.idealFor}
         </p>
 
-        <a
-          href={tier.inquiryHref}
-          target={isExternalInquiry ? "_blank" : undefined}
-          rel={isExternalInquiry ? "noopener noreferrer" : undefined}
-          className="text-ink inline-flex shrink-0 items-center font-mono text-xs font-medium tracking-wider uppercase underline underline-offset-4 transition-opacity hover:opacity-70"
-        >
-          {tier.ctaLabel}
-        </a>
+        <div className="flex shrink-0 flex-wrap items-center gap-4">
+          <a href={tier.briefHref} className={primaryCtaClass}>
+            {tier.ctaLabel}
+          </a>
+          {tier.whatsappHref && (
+            <a
+              href={tier.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-ink-muted hover:text-ink font-mono text-[11px] tracking-wider uppercase underline underline-offset-4 transition-colors"
+            >
+              WhatsApp
+            </a>
+          )}
+        </div>
       </div>
     </li>
   );

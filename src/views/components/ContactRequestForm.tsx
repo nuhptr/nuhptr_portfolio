@@ -1,7 +1,7 @@
 import { submitContactInquiry } from "@presenters/contact-submission.service";
 import { ContactFormFields } from "@views/components/ContactFormFields";
 import { ContactSubmittedNotice } from "@views/components/ContactSubmittedNotice";
-import { useState, type SyntheticEvent } from "react";
+import { useEffect, useState, type SyntheticEvent } from "react";
 
 interface ContactRequestFormProperties {
   recipientEmail: string;
@@ -16,6 +16,13 @@ const REQUEST_TOPICS = [
   "Other",
 ];
 
+/** Resolves the most relevant inquiry topic from a pricing plan query parameter. */
+function resolveTopicFromPlan(planName: string): string {
+  if (/brand/i.test(planName)) return "Brand & Art Direction";
+  if (/audit|design system|ui/i.test(planName)) return "UI/UX & Design System";
+  return "Product Design";
+}
+
 /**
  * Minimalist inquiry form delivering submissions via Web3Forms or Formspree with honest feedback.
  */
@@ -28,6 +35,17 @@ export function ContactRequestForm({ recipientEmail }: ContactRequestFormPropert
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+
+  useEffect(() => {
+    const planName = new URLSearchParams(window.location.search).get("plan")?.trim();
+    if (!planName) return;
+    setSelectedTopic(resolveTopicFromPlan(planName));
+    setMessageText((currentMessage) =>
+      currentMessage.length > 0
+        ? currentMessage
+        : `Hi Adi, I'd like to discuss the "${planName}" package.\n\nTimeline & product goals:\n`,
+    );
+  }, []);
 
   const handleSubmit = async (submitEvent: SyntheticEvent<HTMLFormElement>) => {
     submitEvent.preventDefault();
