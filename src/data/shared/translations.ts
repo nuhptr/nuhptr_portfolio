@@ -2,6 +2,7 @@
  * Shared site preference types and unified English-to-Indonesian translation
  * dictionary composed from domain-scoped modules.
  */
+import { EXPERIENCE_TRANSLATIONS } from "./translations/experience";
 import { HOME_PROFILE_TRANSLATIONS } from "./translations/home-profile";
 import { PRICING_EXTRA_TRANSLATIONS } from "./translations/pricing-extras";
 import { PRICING_TIER_TRANSLATIONS } from "./translations/pricing-tiers";
@@ -24,6 +25,7 @@ export type SiteTheme = "light" | "dark";
 export const INDONESIAN_UI_TRANSLATIONS: Readonly<Record<string, string>> = {
   ...UI_TRANSLATIONS,
   ...HOME_PROFILE_TRANSLATIONS,
+  ...EXPERIENCE_TRANSLATIONS,
   ...PRICING_TIER_TRANSLATIONS,
   ...PRICING_EXTRA_TRANSLATIONS,
 };

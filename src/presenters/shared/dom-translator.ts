@@ -15,14 +15,21 @@ function resolveIndonesianText(trimmedText: string): string | undefined {
   const exactMatch = INDONESIAN_UI_TRANSLATIONS[normalizedKey];
   if (exactMatch) return exactMatch;
 
-  const countMatch = /^(\d+)\s+(works?|projects?|roles?)$/i.exec(normalizedKey);
+  const countMatch = /^(\d+)\s+(works?|projects?|roles?|articles?|stud(?:y|ies))$/i.exec(
+    normalizedKey,
+  );
   if (!countMatch) return undefined;
 
-  const countUnit = countMatch[2].startsWith("work")
+  const rawUnit = countMatch[2].toLowerCase();
+  const countUnit = rawUnit.startsWith("work")
     ? "karya"
-    : countMatch[2].startsWith("project")
+    : rawUnit.startsWith("project")
       ? "proyek"
-      : "peran";
+      : rawUnit.startsWith("article")
+        ? "artikel"
+        : rawUnit.startsWith("stud")
+          ? "studi"
+          : "peran";
   return `${countMatch[1]} ${countUnit}`;
 }
 

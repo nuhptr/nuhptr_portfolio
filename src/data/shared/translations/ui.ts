@@ -55,10 +55,17 @@ export const UI_TRANSLATIONS: Readonly<Record<string, string>> = {
   "project / inquiry request": "Kirim Brief / Pertanyaan",
   name: "Nama",
   email: "Email",
+  "your name": "Nama Anda",
   "topic / scope": "Topik / Lingkup",
   "project brief / message": "Brief Proyek / Pesan",
+  "share timeline, scope, or goals...":
+    "Ceritakan linimasa, lingkup, atau target Anda...",
   "send request →": "Kirim Pesan →",
   "sending...": "Mengirim...",
+  "message sent": "Pesan Terkirim",
+  "send another request": "Kirim Pesan Lainnya",
+  "investment / advisory": "Investasi / Konsultasi",
+  other: "Lainnya",
 
   // About, Experience & detail views
   "skills & tools": "Keahlian & Alat",
