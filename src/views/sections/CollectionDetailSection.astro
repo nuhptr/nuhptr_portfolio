@@ -1,7 +1,13 @@
 ---
+/**
+ * Center-column editorial project archive for a curated collection with
+ * calm, arrow-free rows and generous row padding.
+ */
 import type { PortfolioCollection, PortfolioProject } from "@models/portfolio.model";
-import Breadcrumb from "@views/components/Breadcrumb.astro";
 
+/**
+ * Presentation props for the collection detail archive section.
+ */
 interface CollectionDetailSectionProperties {
   collection: PortfolioCollection;
   projects: PortfolioProject[];
@@ -10,41 +16,33 @@ interface CollectionDetailSectionProperties {
 const { collection, projects } = Astro.props as CollectionDetailSectionProperties;
 ---
 
-<main class="px-5 pt-10 pb-24 sm:px-8 sm:pt-14 lg:px-10 lg:pt-20">
-  <Breadcrumb items={[{ label: "Projects", href: "/" }, { label: collection.title }]} />
-
-  <section class="mt-10 grid grid-cols-1 items-end gap-6 pb-12 md:grid-cols-12">
-    <div class="flex items-start md:col-span-7">
-      <h1 class="text-4xl leading-none font-normal tracking-heading sm:text-6xl lg:text-7xl">
-        {collection.title}
-      </h1>
-      <span class="mt-1 ml-1.5 font-mono text-[11px] font-medium text-ink sm:text-xs">
-        ({projects.length})
-      </span>
-    </div>
-    {collection.description && (
-      <p class="text-sm text-ink-muted md:col-span-5 md:pb-2">{collection.description}</p>
+<section aria-label={`${collection.title} archive`} class="space-y-8">
+  <header class="flex items-baseline justify-between gap-4 border-b border-hairline pb-6">
+    {collection.description ? (
+      <p class="text-sm leading-relaxed text-ink-muted">{collection.description}</p>
+    ) : (
+      <p class="text-sm leading-relaxed text-ink-muted">
+        Curated projects grouped under {collection.title}.
+      </p>
     )}
-  </section>
+    <span class="shrink-0 font-mono text-[11px] tracking-wider text-ink-subtle uppercase">
+      {projects.length} {projects.length === 1 ? "work" : "works"}
+    </span>
+  </header>
 
   {projects.length > 0 ? (
-    <section class="border-t border-hairline">
-      <div class="hidden grid-cols-12 gap-4 py-3 font-mono text-[11px] tracking-wider text-ink uppercase md:grid">
-        <span class="col-span-6">NAME</span>
-        <span class="col-span-3">CLIENT / LOCATION</span>
-        <span class="col-span-2">CATEGORY</span>
-        <span class="col-span-1 text-right">YEAR</span>
-      </div>
-
-      <ul class="divide-y divide-hairline/70">
-        {projects.map((project) => (
-          <li>
-            <a
-              href={`/projects/${project.slug}`}
-              class="grid grid-cols-1 gap-1.5 py-3.5 transition-colors hover:bg-row-hover md:-mx-2 md:grid-cols-12 md:items-center md:gap-4 md:px-2"
-            >
-              <span class="flex min-w-0 items-center gap-2 text-sm text-ink md:col-span-6">
-                <span class="truncate">{project.title}</span>
+    <ul class="divide-y divide-hairline/70">
+      {projects.map((project) => (
+        <li>
+          <a
+            href={`/projects/${project.slug}`}
+            class="group -mx-3 flex items-baseline justify-between gap-6 px-3 py-5 transition-colors hover:bg-row-hover/60"
+          >
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="text-sm font-medium text-ink transition-opacity group-hover:opacity-75">
+                  {project.title}
+                </h2>
                 {project.status === "deprecated-migration" && (
                   <span class="inline-flex shrink-0 items-center gap-1 font-mono text-[10px] tracking-wider uppercase">
                     <span class="border border-amber-700/40 bg-amber-50 px-1.5 py-0.5 leading-none text-amber-900">
@@ -55,24 +53,20 @@ const { collection, projects } = Astro.props as CollectionDetailSectionPropertie
                     </span>
                   </span>
                 )}
-              </span>
-              <span class="truncate text-xs text-ink-muted md:col-span-3">
-                {project.clientLocation}
-              </span>
-              <span class="font-mono text-[11px] text-ink-muted uppercase md:col-span-2">
-                {project.category}
-              </span>
-              <span class="font-mono text-xs text-ink-muted md:col-span-1 md:text-right">
-                {project.year}
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </section>
+              </div>
+              <p class="mt-1 text-xs text-ink-muted">
+                {project.role || project.category}
+                {project.clientLocation ? ` · ${project.clientLocation}` : ""}
+              </p>
+            </div>
+            <span class="shrink-0 font-mono text-xs text-ink-muted">{project.year}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
   ) : (
-    <p class="border-t border-hairline pt-10 text-sm text-ink-muted">
+    <p class="pt-4 text-sm text-ink-muted">
       No projects assigned to this collection yet.
     </p>
   )}
-</main>
+</section>

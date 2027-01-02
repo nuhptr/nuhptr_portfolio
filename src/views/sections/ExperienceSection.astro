@@ -1,6 +1,13 @@
 ---
+/**
+ * Center-column editorial timeline for work experience entries with generous
+ * vertical spacing and calm typography.
+ */
 import type { ExperienceEntry } from "@models/profile.model";
 
+/**
+ * Presentation props for the experience timeline section.
+ */
 interface ExperienceSectionProperties {
   experiences: ExperienceEntry[];
   subtitle?: string;
@@ -9,48 +16,49 @@ interface ExperienceSectionProperties {
 const { experiences, subtitle } = Astro.props as ExperienceSectionProperties;
 ---
 
-<main class="px-5 pt-10 pb-24 sm:px-8 sm:pt-14 lg:px-10 lg:pt-20">
-  <section class="grid grid-cols-1 items-end gap-6 pb-12 md:grid-cols-12">
-    <div class="flex items-start md:col-span-6">
-      <h1 class="text-5xl leading-none font-normal tracking-heading sm:text-7xl lg:text-8xl">
-        Experience
-      </h1>
-      <span class="mt-1 ml-1.5 font-mono text-[11px] font-medium text-ink sm:text-xs">
-        ({experiences.length})
-      </span>
-    </div>
-    {subtitle && <p class="text-sm text-ink-muted md:col-span-6 md:pb-2">{subtitle}</p>}
-  </section>
+<section aria-label="Work experience" class="space-y-10">
+  <header class="flex items-baseline justify-between gap-4 border-b border-hairline pb-6">
+    {subtitle ? (
+      <p class="text-sm leading-relaxed text-ink-muted">{subtitle}</p>
+    ) : (
+      <p class="text-sm leading-relaxed text-ink-muted">
+        Selected roles across product design, design systems, and frontend engineering.
+      </p>
+    )}
+    <span class="shrink-0 font-mono text-[11px] tracking-wider text-ink-subtle uppercase">
+      {experiences.length} {experiences.length === 1 ? "role" : "roles"}
+    </span>
+  </header>
 
   {experiences.length > 0 ? (
-    <section class="border-t border-hairline">
-      <div class="hidden grid-cols-12 gap-4 py-3 font-mono text-[11px] tracking-wider text-ink uppercase md:grid">
-        <span class="col-span-4">ROLE & COMPANY</span>
-        <span class="col-span-5">IMPACT</span>
-        <span class="col-span-3 text-right">PERIOD</span>
-      </div>
-      <ul class="divide-y divide-hairline/70">
-        {experiences.map((experience) => (
-          <li class="grid grid-cols-1 gap-3 py-5 transition-colors hover:bg-row-hover/60 md:-mx-2 md:grid-cols-12 md:gap-4 md:px-2">
-            <div class="md:col-span-4">
-              <h2 class="text-sm font-medium text-ink">{experience.role}</h2>
+    <ul class="divide-y divide-hairline/70">
+      {experiences.map((experience) => (
+        <li class="space-y-2.5 py-6 first:pt-0 last:pb-0">
+          <div class="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline sm:gap-6">
+            <div class="min-w-0">
+              <h2 class="text-base font-medium text-ink">{experience.role}</h2>
               <p class="mt-0.5 text-xs text-ink-muted">
-                {experience.company} · {experience.location}
+                {experience.company}
+                {experience.location ? ` · ${experience.location}` : ""}
               </p>
             </div>
-            <p class="text-xs leading-relaxed text-ink-muted md:col-span-5 md:text-[13px]">
+            <div class="flex shrink-0 items-baseline gap-2 font-mono text-xs text-ink-muted sm:flex-col sm:items-end sm:gap-0.5">
+              <span class="text-ink">{experience.period}</span>
+              {experience.employmentType && (
+                <span class="text-[11px] uppercase">{experience.employmentType}</span>
+              )}
+            </div>
+          </div>
+          {experience.summary && (
+            <p class="text-xs leading-relaxed text-ink-muted sm:text-[13px]">
               {experience.summary}
             </p>
-            <div class="flex items-baseline justify-between gap-2 font-mono text-xs text-ink-muted md:col-span-3 md:flex-col md:items-end md:justify-start">
-              <span class="text-ink">{experience.period}</span>
-              <span class="text-[11px] uppercase">{experience.employmentType}</span>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </section>
+          )}
+        </li>
+      ))}
+    </ul>
   ) : (
-    <p class="border-t border-hairline pt-10 text-sm text-ink-muted">
+    <p class="pt-4 text-sm text-ink-muted">
       No Experience entries published yet. Add them in{" "}
       <a href="/studio" class="text-ink underline underline-offset-4">
         Sanity Studio
@@ -58,4 +66,4 @@ const { experiences, subtitle } = Astro.props as ExperienceSectionProperties;
       .
     </p>
   )}
-</main>
+</section>

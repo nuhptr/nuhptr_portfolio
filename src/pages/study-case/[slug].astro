@@ -1,14 +1,15 @@
 ---
 /**
- * Composes individual standalone study case detail routes.
+ * Composes individual standalone study case detail routes inside the 3-column
+ * editorial split shell.
  */
 import { SanityProfileRepository } from "@data/sanity-profile.repository";
 import { SanityStudyCaseRepository } from "@data/sanity-study-case.repository";
+import type { ProjectMetadataRow } from "@models/editorial.model";
 import type { StudyCase } from "@models/study-case.model";
 import { createProfilePresenter } from "@presenters/profile.presenter";
 import { createStudyCasePresenter } from "@presenters/study-case.presenter";
-import { SiteHeader } from "@views/components/SiteHeader";
-import BaseLayout from "@views/layouts/BaseLayout.astro";
+import EditorialSplitShell from "@views/layouts/EditorialSplitShell.astro";
 import StudyCaseDetailSection from "@views/sections/StudyCaseDetailSection.astro";
 
 /**
@@ -24,24 +25,43 @@ export async function getStaticPaths() {
   }));
 }
 
+/**
+ * Route props for rendering a standalone study case detail page.
+ */
 interface StudyCaseDetailPageProperties {
   studyCase: StudyCase;
 }
 
 const { studyCase } = Astro.props as StudyCaseDetailPageProperties;
 const profilePresenter = createProfilePresenter(new SanityProfileRepository());
-const siteSettings = await profilePresenter.presentSiteSettings();
+const [siteSettings, contactChannels] = await Promise.all([
+  profilePresenter.presentSiteSettings(),
+  profilePresenter.presentContactChannels(),
+]);
 const pageTitle = siteSettings.brandName
   ? `${studyCase.title} — ${siteSettings.brandName}`
   : studyCase.title;
+
+const metadataRows: ProjectMetadataRow[] = [
+  ...(studyCase.scope ? [{ label: "Scope", value: studyCase.scope }] : []),
+  ...(studyCase.role ? [{ label: "Role", value: studyCase.role }] : []),
+  ...(studyCase.year ? [{ label: "Year", value: studyCase.year }] : []),
+];
 ---
 
-<BaseLayout title={pageTitle} description={studyCase.summary}>
-  <SiteHeader
-    client:idle
-    brandName={siteSettings.brandName}
-    columns={siteSettings.navigationColumns}
-    activePath="/study-case"
-  />
+<EditorialSplitShell
+  title={pageTitle}
+  description={studyCase.summary}
+  brandName={siteSettings.brandName}
+  navigationColumns={siteSettings.navigationColumns}
+  contactChannels={contactChannels}
+  activePath="/study-case"
+  eyebrowIndex={studyCase.year}
+  sidebarSummary={studyCase.scope}
+  displayTitle={studyCase.title}
+  metaRows={metadataRows}
+  backHref="/study-case"
+  backLabel="All Cases"
+>
   <StudyCaseDetailSection studyCase={studyCase} />
-</BaseLayout>
+</EditorialSplitShell>

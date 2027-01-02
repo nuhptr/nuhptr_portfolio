@@ -20,14 +20,14 @@ interface AboutSectionProperties {
 const { profile, experiences, githubSummary } = Astro.props as AboutSectionProperties;
 ---
 
-<article aria-label="About biography and experience">
+<article aria-label="About biography and experience" class="space-y-14">
   {profile ? (
     <>
       <header>
         <p class="text-xl leading-snug font-medium text-ink sm:text-2xl">
           {profile.headline}
         </p>
-        <div class="mt-5 space-y-3 text-sm leading-relaxed text-ink-muted">
+        <div class="mt-6 space-y-4 text-sm leading-relaxed text-ink-muted">
           {(profile.bioParagraphs ?? []).map((paragraphText) => (
             <p>{paragraphText}</p>
           ))}
@@ -35,7 +35,7 @@ const { profile, experiences, githubSummary } = Astro.props as AboutSectionPrope
       </header>
 
       {profile.portraitImageUrl && (
-        <figure class="mt-8 aspect-4/5 max-w-sm overflow-hidden bg-neutral-100">
+        <figure class="mt-10 aspect-4/5 max-w-sm overflow-hidden bg-neutral-100">
           <img
             src={profile.portraitImageUrl}
             alt={profile.portraitImageAlt || profile.fullName}
@@ -48,13 +48,13 @@ const { profile, experiences, githubSummary } = Astro.props as AboutSectionPrope
       )}
 
       {experiences.length > 0 && (
-        <section class="section-defer mt-12 border-t border-hairline pt-8">
+        <section class="section-defer mt-14 border-t border-hairline pt-10">
           <h2 class="font-mono text-[11px] font-medium tracking-wider text-ink-muted uppercase">
             Work Experience
           </h2>
-          <ul class="mt-5 divide-y divide-hairline/70">
+          <ul class="mt-6 divide-y divide-hairline/70">
             {experiences.map((experience) => (
-              <li class="py-4 first:pt-0 last:pb-0">
+              <li class="py-5 first:pt-0 last:pb-0">
                 <h3 class="text-sm font-medium text-ink">{experience.role}</h3>
                 <p class="mt-0.5 font-mono text-[11px] text-ink-muted">
                   {experience.period} &middot; {experience.company}

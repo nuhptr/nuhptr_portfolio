@@ -25,7 +25,7 @@ const safeRepositoryUrl =
     : undefined;
 ---
 
-<article aria-label={`${presentation.title} case study`}>
+<article aria-label={`${presentation.title} case study`} class="space-y-14">
   <header>
     <p class="text-xl leading-snug font-medium text-ink sm:text-2xl">
       {presentation.leadThesis}
@@ -49,7 +49,7 @@ const safeRepositoryUrl =
   </header>
 
   {presentation.metadataRows.length > 0 && (
-    <dl class="mt-8 grid grid-cols-2 gap-4 border-y border-hairline py-5 lg:hidden">
+    <dl class="grid grid-cols-2 gap-4 border-y border-hairline py-5 lg:hidden">
       {presentation.metadataRows.map((metadataRow) => (
         <div>
           <dt class="font-mono text-[10px] tracking-wider text-ink-subtle uppercase">
@@ -62,13 +62,11 @@ const safeRepositoryUrl =
   )}
 
   {presentation.metrics.length > 0 && (
-    <div class="mt-8">
-      <ProjectMetricsBar metrics={presentation.metrics} />
-    </div>
+    <ProjectMetricsBar metrics={presentation.metrics} />
   )}
 
   {presentation.coverImageUrl && (
-    <figure class="mt-8 overflow-hidden bg-neutral-100">
+    <figure class="overflow-hidden bg-neutral-100">
       <img
         src={presentation.coverImageUrl}
         alt={presentation.coverImageAlt || presentation.title}
@@ -90,12 +88,12 @@ const safeRepositoryUrl =
     isVisualHeavy={presentation.isVisualHeavy}
   />
 
-  <footer class="mt-14 border-t border-hairline pt-8">
+  <footer class="border-t border-hairline pt-8">
     <a
       href="/contact"
       class="inline-flex items-center gap-2 font-mono text-xs tracking-wider text-ink uppercase underline underline-offset-4 transition-opacity hover:opacity-65"
     >
-      Get in Touch &rarr;
+      Get in Touch
     </a>
   </footer>
 </article>

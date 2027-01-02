@@ -1,14 +1,14 @@
 ---
 /**
- * Composes individual blog article detail routes from Sanity CMS posts.
+ * Composes individual blog article detail routes inside the 3-column editorial
+ * split shell from Sanity CMS posts.
  */
 import { SanityBlogRepository } from "@data/sanity-blog.repository";
 import { SanityProfileRepository } from "@data/sanity-profile.repository";
 import type { BlogPost } from "@models/blog.model";
 import { createBlogPresenter } from "@presenters/blog.presenter";
 import { createProfilePresenter } from "@presenters/profile.presenter";
-import { SiteHeader } from "@views/components/SiteHeader";
-import BaseLayout from "@views/layouts/BaseLayout.astro";
+import EditorialSplitShell from "@views/layouts/EditorialSplitShell.astro";
 import BlogDetailBody from "@views/sections/BlogDetailBody.astro";
 import BlogDetailHeader from "@views/sections/BlogDetailHeader.astro";
 
@@ -28,6 +28,9 @@ export async function getStaticPaths() {
   }));
 }
 
+/**
+ * Route props for rendering an individual blog article detail page.
+ */
 interface BlogDetailPageProperties {
   post: BlogPost;
   relatedPosts: BlogPost[];
@@ -35,21 +38,30 @@ interface BlogDetailPageProperties {
 
 const { post, relatedPosts } = Astro.props as BlogDetailPageProperties;
 const profilePresenter = createProfilePresenter(new SanityProfileRepository());
-const siteSettings = await profilePresenter.presentSiteSettings();
+const [siteSettings, contactChannels] = await Promise.all([
+  profilePresenter.presentSiteSettings(),
+  profilePresenter.presentContactChannels(),
+]);
 const pageTitle = siteSettings.brandName
   ? `${post.title} — ${siteSettings.brandName}`
   : post.title;
 ---
 
-<BaseLayout title={pageTitle} description={post.excerpt}>
-  <SiteHeader
-    client:idle
-    brandName={siteSettings.brandName}
-    columns={siteSettings.navigationColumns}
-    activePath="/blog"
-  />
-  <main>
+<EditorialSplitShell
+  title={pageTitle}
+  description={post.excerpt}
+  brandName={siteSettings.brandName}
+  navigationColumns={siteSettings.navigationColumns}
+  contactChannels={contactChannels}
+  activePath="/blog"
+  eyebrowIndex={post.publishedAt}
+  sidebarSummary={post.category}
+  displayTitle={post.title}
+  backHref="/blog"
+  backLabel="All Articles"
+>
+  <article class="space-y-10" aria-label={post.title}>
     <BlogDetailHeader post={post} />
     <BlogDetailBody post={post} relatedPosts={relatedPosts} />
-  </main>
-</BaseLayout>
+  </article>
+</EditorialSplitShell>

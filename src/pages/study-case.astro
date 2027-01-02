@@ -1,32 +1,37 @@
 ---
 /**
- * Composes the Study Case index route from StudyCasePresenter and ProfilePresenter.
+ * Composes the Study Case index route inside the 3-column editorial split shell
+ * from StudyCasePresenter and ProfilePresenter.
  */
 import { SanityProfileRepository } from "@data/sanity-profile.repository";
 import { SanityStudyCaseRepository } from "@data/sanity-study-case.repository";
 import { createProfilePresenter } from "@presenters/profile.presenter";
 import { createStudyCasePresenter } from "@presenters/study-case.presenter";
-import { SiteHeader } from "@views/components/SiteHeader";
-import BaseLayout from "@views/layouts/BaseLayout.astro";
+import EditorialSplitShell from "@views/layouts/EditorialSplitShell.astro";
 import StudyCaseSection from "@views/sections/StudyCaseSection.astro";
 
 const profilePresenter = createProfilePresenter(new SanityProfileRepository());
 const studyCasePresenter = createStudyCasePresenter(new SanityStudyCaseRepository());
-const [siteSettings, studyCases] = await Promise.all([
+const [siteSettings, studyCases, contactChannels] = await Promise.all([
   profilePresenter.presentSiteSettings(),
   studyCasePresenter.presentStudyCases(),
+  profilePresenter.presentContactChannels(),
 ]);
 const pageTitle = siteSettings.brandName
   ? `Study Case — ${siteSettings.brandName}`
   : "Study Case";
 ---
 
-<BaseLayout title={pageTitle} description={siteSettings.defaultDescription}>
-  <SiteHeader
-    client:idle
-    brandName={siteSettings.brandName}
-    columns={siteSettings.navigationColumns}
-    activePath="/study-case"
-  />
+<EditorialSplitShell
+  title={pageTitle}
+  description={siteSettings.defaultDescription}
+  brandName={siteSettings.brandName}
+  navigationColumns={siteSettings.navigationColumns}
+  contactChannels={contactChannels}
+  activePath="/study-case"
+  eyebrowIndex="04"
+  sidebarSummary="Deep-dive UX research, product flows, and system architecture studies."
+  displayTitle="study case"
+>
   <StudyCaseSection studyCases={studyCases} />
-</BaseLayout>
+</EditorialSplitShell>
