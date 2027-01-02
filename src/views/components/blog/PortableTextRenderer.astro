@@ -28,7 +28,7 @@ let hasRenderedLeadParagraph = false;
 let bulletIndex = 0;
 ---
 
-<div class="max-w-prose space-y-4 text-base leading-description text-ink">
+<div class="max-w-prose space-y-4 text-[15px] leading-description text-ink">
   {blocks.map((block) => {
     const textContent = extractBlockText(block);
     if (!textContent.trim()) return null;
@@ -41,7 +41,7 @@ let bulletIndex = 0;
       return (
         <h2
           id={toSectionSlug(textContent)}
-          class="scroll-mt-12 pt-6 text-2xl leading-tight font-normal tracking-heading text-ink sm:text-3xl"
+          class="scroll-mt-12 pt-5 text-lg leading-heading font-semibold tracking-heading text-ink sm:text-xl"
         >
           {textContent}
         </h2>
@@ -50,7 +50,7 @@ let bulletIndex = 0;
 
     if (block.style === "h3") {
       return (
-        <h3 class="pt-3 text-lg font-medium tracking-heading text-ink sm:text-xl">
+        <h3 class="pt-3 text-base leading-subheading font-medium tracking-heading text-ink sm:text-[17px]">
           {textContent}
         </h3>
       );

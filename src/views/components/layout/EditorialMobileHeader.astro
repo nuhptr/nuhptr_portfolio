@@ -59,9 +59,12 @@ const {
   </div>
   {!useCenterHeading && (
     <div class="mt-6">
-      <h1 class="text-4xl leading-[0.94] font-medium tracking-tighter text-ink lowercase sm:text-5xl">
+      <p
+        aria-hidden="true"
+        class="text-4xl leading-[0.94] font-medium tracking-tighter text-ink lowercase sm:text-5xl"
+      >
         {displayTitle}
-      </h1>
+      </p>
     </div>
   )}
 </header>
