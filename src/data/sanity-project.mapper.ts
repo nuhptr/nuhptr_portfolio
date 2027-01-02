@@ -2,16 +2,17 @@ import type { SanityImageSource } from "@sanity/image-url";
 import { buildSanityImageUrl } from "@sanity/sanity-client";
 import type { BrandDetail, BrandGalleryItem } from "@models/brand.model";
 import type { CaseStudyDetail, CaseStudyGalleryItem } from "@models/case-study.model";
-import type { PortfolioProject } from "@models/portfolio.model";
+import type { EngineeringDetail, PortfolioProject } from "@models/portfolio.model";
 import type {
   RawBrandDetailRecord,
   RawCaseStudyDetailRecord,
+  RawEngineeringDetailRecord,
   RawGalleryImageRecord,
   SanityProjectRecord,
 } from "./sanity-project.queries";
 
 /**
- * Resolves raw Sanity gallery images into CDN URLs.
+ * Resolves raw Sanity gallery images into CDN URLs with editorial section slots.
  */
 function mapGalleryItems(
   rawGallery: RawGalleryImageRecord[] | undefined,
@@ -21,7 +22,21 @@ function mapGalleryItems(
     imageUrl: buildSanityImageUrl(imageItem as SanityImageSource, 1200),
     alt: imageItem.alt ?? fallbackAlt,
     caption: imageItem.caption,
+    section: imageItem.section,
   }));
+}
+
+/**
+ * Resolves raw Sanity engineering detail records into immutable EngineeringDetail.
+ */
+function mapEngineeringDetail(
+  rawDetail?: RawEngineeringDetailRecord,
+): EngineeringDetail | undefined {
+  if (!rawDetail) return undefined;
+  const gallery: CaseStudyGalleryItem[] | undefined = rawDetail.gallery
+    ? mapGalleryItems(rawDetail.gallery, "Engineering visual artifact")
+    : undefined;
+  return { ...rawDetail, gallery };
 }
 
 /**
@@ -72,7 +87,7 @@ export function mapSanityProject(record: SanityProjectRecord): PortfolioProject 
     coverImageUrl: record.coverImage ? buildSanityImageUrl(record.coverImage, 960) : "",
     coverImageAlt: record.coverImage?.alt ?? `${record.title} preview`,
     summary: record.summary ?? "",
-    engineeringDetail: record.engineeringDetail,
+    engineeringDetail: mapEngineeringDetail(record.engineeringDetail),
     brandDetail: mapBrandDetail(record.brandDetail),
     caseStudy: mapCaseStudyDetail(record.caseStudy),
     featured: Boolean(record.featured),

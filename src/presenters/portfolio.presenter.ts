@@ -1,6 +1,7 @@
+import type { ProjectCategoryGroup } from "@models/editorial.model";
 import type { PortfolioCollection, PortfolioProject } from "@models/portfolio.model";
 import type { PortfolioRepository } from "@models/portfolio-repository.port";
-import { extractUniqueCategories, extractUniqueYears } from "./portfolio-filter.service";
+import { groupProjectsByEditorialCategory } from "./portfolio-category.helper";
 
 /**
  * Represents the presentation state passed from Astro routes into portfolio views.
@@ -13,7 +14,15 @@ export interface PortfolioIndexPresentation {
 }
 
 /**
- * Coordinates portfolio data retrieval and derived filter facets via an injected repository.
+ * Represents the categorized editorial presentation state for the home index view.
+ */
+export interface CategorizedPortfolioPresentation {
+  categories: ProjectCategoryGroup[];
+  totalProjects: number;
+}
+
+/**
+ * Coordinates portfolio data retrieval and editorial grouping via an injected repository.
  */
 export class PortfolioPresenter {
   /**
@@ -22,7 +31,7 @@ export class PortfolioPresenter {
   public constructor(private readonly portfolioRepository: PortfolioRepository) {}
 
   /**
-   * Loads projects, collections, and derived facet lists for the index view.
+   * Loads projects, collections, and derived facet lists for archive views.
    */
   public async presentIndex(): Promise<PortfolioIndexPresentation> {
     const [projects, collections] = await Promise.all([
@@ -30,11 +39,26 @@ export class PortfolioPresenter {
       this.portfolioRepository.getCollections(),
     ]);
 
+    const categories = Array.from(
+      new Set(projects.map((project) => project.category)),
+    ).sort();
+    const years = Array.from(new Set(projects.map((project) => project.year))).sort(
+      (first, second) => second.localeCompare(first),
+    );
+
+    return { projects, collections, categories, years };
+  }
+
+  /**
+   * Loads all projects grouped into ordered editorial chapters, omitting empty chapters.
+   */
+  public async presentCategorizedIndex(): Promise<CategorizedPortfolioPresentation> {
+    const projects = await this.portfolioRepository.getProjects();
+    const categories = groupProjectsByEditorialCategory(projects);
+
     return {
-      projects,
-      collections,
-      categories: extractUniqueCategories(projects),
-      years: extractUniqueYears(projects),
+      categories,
+      totalProjects: projects.length,
     };
   }
 

@@ -1,0 +1,57 @@
+---
+/**
+ * Mobile header bar rendered above the center editorial column on viewports below lg,
+ * displaying brand wordmark, compact navigation links, optional back link, and page title.
+ */
+import type { NavigationLinkItem } from "@models/portfolio.model";
+
+/**
+ * Presentation props for the mobile editorial header.
+ */
+interface EditorialMobileHeaderProperties {
+  brandName: string;
+  navigationLinks: readonly NavigationLinkItem[];
+  activePath: string;
+  displayTitle: string;
+  backHref?: string;
+  backLabel?: string;
+}
+
+const { brandName, navigationLinks, activePath, displayTitle, backHref, backLabel } =
+  Astro.props as EditorialMobileHeaderProperties;
+---
+
+<header class="border-b border-hairline/70 px-5 py-4 sm:px-8 lg:hidden">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <a href="/" class="text-xs font-bold tracking-tight text-ink uppercase">
+      {brandName}
+    </a>
+    <nav aria-label="Mobile navigation" class="flex flex-wrap gap-x-4 gap-y-1 text-xs">
+      {navigationLinks.map((linkItem) => (
+        <a
+          href={linkItem.href}
+          class={
+            linkItem.href === activePath
+              ? "font-medium text-ink underline underline-offset-4"
+              : "text-ink-muted transition-colors hover:text-ink"
+          }
+        >
+          {linkItem.label}
+        </a>
+      ))}
+    </nav>
+  </div>
+  <div class="mt-6">
+    {backHref && backLabel && (
+      <a
+        href={backHref}
+        class="inline-block font-mono text-[11px] text-ink-muted uppercase hover:text-ink"
+      >
+        &larr; {backLabel}
+      </a>
+    )}
+    <h1 class="mt-1 text-4xl leading-[0.94] font-bold tracking-tighter text-ink lowercase wrap-break-word sm:text-5xl">
+      {displayTitle}
+    </h1>
+  </div>
+</header>

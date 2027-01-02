@@ -1,0 +1,101 @@
+---
+/**
+ * Unified editorial project detail section mirroring the About page's clean
+ * single-column reading flow across Product, Social, Art Direction, and Engineering.
+ */
+import type { UnifiedProjectDetailPresentation } from "@models/editorial.model";
+import ProjectBrandSystemStrip from "@views/components/ProjectBrandSystemStrip.astro";
+import ProjectLiveButton from "@views/components/ProjectLiveButton.astro";
+import ProjectMetricsBar from "@views/components/ProjectMetricsBar.astro";
+import ProjectNarrativeSectionList from "@views/components/ProjectNarrativeSectionList.astro";
+import ProjectVisualGallery from "@views/components/ProjectVisualGallery.astro";
+
+/**
+ * Presentation props for the unified project detail editorial view.
+ */
+interface UnifiedProjectDetailSectionProperties {
+  presentation: UnifiedProjectDetailPresentation;
+}
+
+const { presentation } = Astro.props as UnifiedProjectDetailSectionProperties;
+
+const safeRepositoryUrl =
+  presentation.repositoryUrl && /^https?:\/\//i.test(presentation.repositoryUrl.trim())
+    ? presentation.repositoryUrl.trim()
+    : undefined;
+---
+
+<article aria-label={`${presentation.title} case study`}>
+  <header>
+    <p class="text-xl leading-snug font-medium text-ink sm:text-2xl">
+      {presentation.leadThesis}
+    </p>
+    {presentation.summary && (
+      <p class="mt-4 text-sm leading-relaxed text-ink-muted">{presentation.summary}</p>
+    )}
+    <div class="flex flex-wrap items-center gap-4">
+      <ProjectLiveButton liveUrl={presentation.liveUrl} />
+      {safeRepositoryUrl && (
+        <a
+          href={safeRepositoryUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-6 inline-block border border-hairline px-4 py-2.5 font-mono text-xs text-ink uppercase transition-colors hover:border-ink"
+        >
+          Source Code &nearr;
+        </a>
+      )}
+    </div>
+  </header>
+
+  {presentation.metadataRows.length > 0 && (
+    <dl class="mt-8 grid grid-cols-2 gap-4 border-y border-hairline py-5 lg:hidden">
+      {presentation.metadataRows.map((metadataRow) => (
+        <div>
+          <dt class="font-mono text-[10px] tracking-wider text-ink-subtle uppercase">
+            {metadataRow.label}
+          </dt>
+          <dd class="mt-0.5 text-xs text-ink">{metadataRow.value}</dd>
+        </div>
+      ))}
+    </dl>
+  )}
+
+  {presentation.metrics.length > 0 && (
+    <div class="mt-8">
+      <ProjectMetricsBar metrics={presentation.metrics} />
+    </div>
+  )}
+
+  {presentation.coverImageUrl && (
+    <figure class="mt-8 overflow-hidden bg-neutral-100">
+      <img
+        src={presentation.coverImageUrl}
+        alt={presentation.coverImageAlt || presentation.title}
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+        class="w-full object-cover"
+      />
+    </figure>
+  )}
+
+  <ProjectNarrativeSectionList sections={presentation.sections} />
+  <ProjectBrandSystemStrip
+    colorPalette={presentation.colorPalette}
+    typography={presentation.typography}
+  />
+  <ProjectVisualGallery
+    items={presentation.showcaseGallery}
+    isVisualHeavy={presentation.isVisualHeavy}
+  />
+
+  <footer class="mt-14 border-t border-hairline pt-8">
+    <a
+      href="/contact"
+      class="inline-flex items-center gap-2 font-mono text-xs tracking-wider text-ink uppercase underline underline-offset-4 transition-opacity hover:opacity-65"
+    >
+      Get in Touch &rarr;
+    </a>
+  </footer>
+</article>

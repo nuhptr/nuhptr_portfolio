@@ -1,4 +1,5 @@
 import { defineField } from "sanity";
+import { createGalleryField } from "./gallery-field.schema";
 
 /**
  * Structured investor-grade fields for Product Design, UI/UX, and Social Media & Deck projects.
@@ -75,20 +76,9 @@ export const caseStudyDetailField = defineField({
       type: "text",
       rows: 3,
     }),
-    defineField({
-      name: "gallery",
-      title: "Visual Showcase Gallery (Screens / Slides)",
-      type: "array",
-      of: [
-        {
-          type: "image",
-          options: { hotspot: true },
-          fields: [
-            defineField({ name: "alt", title: "Alt Text", type: "string" }),
-            defineField({ name: "caption", title: "Caption", type: "string" }),
-          ],
-        },
-      ],
-    }),
+    createGalleryField(
+      "Visual Showcase Gallery (Screens / Slides)",
+      "Optional visual artifacts. Social Media & Deck projects can upload many optional visual showcase images freely.",
+    ),
   ],
 });

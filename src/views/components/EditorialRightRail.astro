@@ -1,0 +1,52 @@
+---
+/**
+ * Right sticky editorial rail rendering primary navigation links at top-right
+ * and social/contact channels at bottom-right on desktop viewports.
+ */
+import type { NavigationLinkItem } from "@models/portfolio.model";
+import type { ContactChannel } from "@models/profile.model";
+
+/**
+ * Presentation props for the right sticky rail of EditorialSplitShell.
+ */
+interface EditorialRightRailProperties {
+  navigationLinks: readonly NavigationLinkItem[];
+  contactChannels: readonly ContactChannel[];
+  activePath: string;
+}
+
+const { navigationLinks, contactChannels, activePath } =
+  Astro.props as EditorialRightRailProperties;
+---
+
+<aside class="hidden p-8 lg:sticky lg:top-0 lg:col-span-3 lg:flex lg:h-dvh lg:flex-col lg:items-end lg:justify-between">
+  <nav
+    aria-label="Primary navigation"
+    class="flex flex-wrap justify-end gap-x-4 gap-y-1 text-xs"
+  >
+    {navigationLinks.map((linkItem) => (
+      <a
+        href={linkItem.href}
+        class={
+          linkItem.href === activePath
+            ? "font-medium text-ink underline underline-offset-4"
+            : "text-ink-muted transition-colors hover:text-ink"
+        }
+      >
+        {linkItem.label}
+      </a>
+    ))}
+  </nav>
+  <div class="flex flex-wrap justify-end gap-x-4 gap-y-1 text-[11px] text-ink-muted">
+    {contactChannels.map((channel) => (
+      <a
+        href={channel.href}
+        target={channel.isExternal ? "_blank" : undefined}
+        rel={channel.isExternal ? "noopener noreferrer" : undefined}
+        class="transition-colors hover:text-ink"
+      >
+        {channel.label}
+      </a>
+    ))}
+  </div>
+</aside>

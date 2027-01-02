@@ -1,0 +1,119 @@
+---
+/**
+ * Three-column Swiss/Italian editorial shell with sticky left identity/display title,
+ * scrollable center narrative column, and sticky right navigation and contact links.
+ */
+import type { ProjectMetadataRow } from "@models/editorial.model";
+import type { NavigationColumn } from "@models/portfolio.model";
+import type { ContactChannel } from "@models/profile.model";
+import EditorialMobileHeader from "@views/components/EditorialMobileHeader.astro";
+import EditorialRightRail from "@views/components/EditorialRightRail.astro";
+import BaseLayout from "@views/layouts/BaseLayout.astro";
+
+/**
+ * Presentation contract for the three-column editorial split layout shell.
+ */
+interface EditorialSplitShellProperties {
+  title: string;
+  description?: string;
+  brandName: string;
+  navigationColumns: NavigationColumn[];
+  contactChannels: ContactChannel[];
+  activePath: string;
+  eyebrowIndex?: string;
+  sidebarSummary?: string;
+  displayTitle: string;
+  metaRows?: readonly ProjectMetadataRow[];
+  backHref?: string;
+  backLabel?: string;
+}
+
+const {
+  title,
+  description,
+  brandName,
+  navigationColumns,
+  contactChannels,
+  activePath,
+  eyebrowIndex,
+  sidebarSummary,
+  displayTitle,
+  metaRows = [],
+  backHref,
+  backLabel,
+} = Astro.props as EditorialSplitShellProperties;
+
+const navigationLinks = navigationColumns.flatMap((column) => column.items);
+const resolvedBrandName = brandName || "nuhptr";
+---
+
+<BaseLayout title={title} description={description}>
+  <EditorialMobileHeader
+    brandName={resolvedBrandName}
+    navigationLinks={navigationLinks}
+    activePath={activePath}
+    displayTitle={displayTitle}
+    backHref={backHref}
+    backLabel={backLabel}
+  />
+
+  <div class="grid min-h-dvh grid-cols-1 lg:grid-cols-12">
+    <aside class="hidden p-8 lg:sticky lg:top-0 lg:col-span-3 lg:flex lg:h-dvh lg:flex-col lg:justify-between">
+      <div class="space-y-6">
+        <a
+          href="/"
+          class="inline-block text-xs font-bold tracking-tight text-ink uppercase"
+        >
+          {resolvedBrandName}
+        </a>
+        {backHref && backLabel && (
+          <div>
+            <a
+              href={backHref}
+              class="font-mono text-[11px] text-ink-muted uppercase transition-colors hover:text-ink"
+            >
+              &larr; {backLabel}
+            </a>
+          </div>
+        )}
+        {(eyebrowIndex || sidebarSummary) && (
+          <div class="max-w-52 space-y-1.5">
+            {eyebrowIndex && (
+              <p class="font-mono text-[11px] tracking-wider text-ink-subtle uppercase">
+                {eyebrowIndex}
+              </p>
+            )}
+            {sidebarSummary && (
+              <p class="text-xs leading-relaxed text-ink-muted">{sidebarSummary}</p>
+            )}
+          </div>
+        )}
+        {metaRows.length > 0 && (
+          <dl class="space-y-2.5 border-t border-hairline/70 pt-4">
+            {metaRows.map((metadataRow) => (
+              <div>
+                <dt class="font-mono text-[10px] tracking-wider text-ink-subtle uppercase">
+                  {metadataRow.label}
+                </dt>
+                <dd class="mt-0.5 text-xs text-ink">{metadataRow.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+      </div>
+      <h1 class="text-5xl leading-[0.94] font-bold tracking-tighter text-ink lowercase wrap-break-word xl:text-[64px]">
+        {displayTitle}
+      </h1>
+    </aside>
+
+    <main class="px-5 py-8 sm:px-8 lg:col-span-6 lg:px-8 lg:py-12">
+      <slot />
+    </main>
+
+    <EditorialRightRail
+      navigationLinks={navigationLinks}
+      contactChannels={contactChannels}
+      activePath={activePath}
+    />
+  </div>
+</BaseLayout>

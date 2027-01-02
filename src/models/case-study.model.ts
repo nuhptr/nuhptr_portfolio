@@ -1,12 +1,18 @@
 import type { ProjectMetric } from "./portfolio.model";
 
 /**
+ * Target editorial section slot for placing a project gallery image.
+ */
+export type GallerySectionSlot = "overview" | "process" | "showcase";
+
+/**
  * Represents a curated visual artifact (UI screen, flow, or deck slide) from Sanity.
  */
 export interface CaseStudyGalleryItem {
   imageUrl: string;
   alt: string;
   caption?: string;
+  section?: GallerySectionSlot;
 }
 
 /**

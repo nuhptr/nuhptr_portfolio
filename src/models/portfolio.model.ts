@@ -1,28 +1,20 @@
 import type { BrandDetail } from "./brand.model";
-import type { CaseStudyDetail } from "./case-study.model";
+import type { CaseStudyDetail, CaseStudyGalleryItem } from "./case-study.model";
 
-/**
- * Primary creative and engineering discipline tracks across the portfolio.
- */
+/** Primary creative and engineering discipline tracks across the portfolio. */
 export type ProjectDiscipline =
   "product-design" | "social-media" | "art-direction" | "engineering";
 
-/**
- * Lifecycle status of a portfolio project.
- */
+/** Lifecycle status of a portfolio project. */
 export type ProjectStatus = "completed" | "in-progress" | "deprecated-migration";
 
-/**
- * Key technical or traction proof metric shown on engineering detail pages.
- */
+/** Key technical or traction proof metric shown on project detail pages. */
 export interface ProjectMetric {
   value: string;
   label: string;
 }
 
-/**
- * Investor-oriented product and technical details for coding projects.
- */
+/** Investor-oriented product and technical details for coding projects. */
 export interface EngineeringDetail {
   tagline?: string;
   problem?: string;
@@ -34,11 +26,10 @@ export interface EngineeringDetail {
   securityHighlights?: string[];
   deploymentPlatform?: string;
   roadmapNext?: string;
+  gallery?: CaseStudyGalleryItem[];
 }
 
-/**
- * Represents a single portfolio project entry displayed in the index ledger.
- */
+/** Represents a single portfolio project entry displayed across index and detail views. */
 export interface PortfolioProject {
   identifier: string;
   title: string;
@@ -64,9 +55,7 @@ export interface PortfolioProject {
   featured: boolean;
 }
 
-/**
- * Represents a curated group of related portfolio projects.
- */
+/** Represents a curated group of related portfolio projects. */
 export interface PortfolioCollection {
   identifier: string;
   title: string;
@@ -75,24 +64,16 @@ export interface PortfolioCollection {
   displayOrder: number;
 }
 
-/**
- * Supported sortable columns in the projects ledger table.
- */
+/** Supported sortable columns in the projects ledger table. */
 export type SortField = "name" | "clientLocation" | "year";
 
-/**
- * Sort direction applied to the active ledger column.
- */
+/** Sort direction applied to the active ledger column. */
 export type SortDirection = "ascending" | "descending";
 
-/**
- * Active tab displayed inside the main portfolio index view.
- */
+/** Active tab displayed inside the main portfolio index view. */
 export type PortfolioTab = "projects" | "collections";
 
-/**
- * Filter and search state controlled by the portfolio index Presenter.
- */
+/** Filter and search state controlled by legacy ledger components. */
 export interface PortfolioFilterState {
   searchQuery: string;
   selectedCategory: string;
@@ -102,18 +83,14 @@ export interface PortfolioFilterState {
   sortDirection: SortDirection;
 }
 
-/**
- * Represents a single navigation link shown in the header or mobile drawer.
- */
+/** Represents a single navigation link shown in the header or mobile drawer. */
 export interface NavigationLinkItem {
   label: string;
   href: string;
   isActive?: boolean;
 }
 
-/**
- * Represents a vertical column of links inside the two-column desktop header.
- */
+/** Represents a vertical column of links inside the two-column desktop header. */
 export interface NavigationColumn {
   identifier: string;
   items: NavigationLinkItem[];

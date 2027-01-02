@@ -1,4 +1,5 @@
 import { defineField } from "sanity";
+import { createGalleryField } from "./gallery-field.schema";
 
 /**
  * Investor-focused technical and business due-diligence fields for coding projects.
@@ -81,5 +82,9 @@ export const engineeringDetailField = defineField({
       type: "text",
       rows: 2,
     }),
+    createGalleryField(
+      "Technical & Visual Showcase Gallery",
+      "Optional architecture diagrams, interface screenshots, or product visual artifacts.",
+    ),
   ],
 });

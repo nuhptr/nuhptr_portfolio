@@ -1,0 +1,95 @@
+---
+/**
+ * Renders the categorized portfolio index with a quick anchor strip, architectural
+ * Figma category openers, and clean editorial project ledger rows.
+ */
+import type { ProjectCategoryGroup } from "@models/editorial.model";
+import CategoryOpener from "@views/components/CategoryOpener.astro";
+
+/**
+ * Presentation props for the categorized home index section.
+ */
+interface CategorizedHomeSectionProperties {
+  categories: readonly ProjectCategoryGroup[];
+  totalProjects: number;
+}
+
+const { categories, totalProjects } = Astro.props as CategorizedHomeSectionProperties;
+---
+
+<section aria-label="Categorized works index">
+  <nav
+    aria-label="Work categories"
+    class="flex flex-wrap items-center justify-between gap-3 border-b border-hairline pb-6"
+  >
+    <div class="flex flex-wrap gap-2">
+      {categories.map((categoryGroup) => (
+        <a
+          href={`#${categoryGroup.slug}`}
+          class="border border-hairline/80 px-2.5 py-1 font-mono text-[11px] tracking-wider text-ink-muted uppercase transition-colors hover:border-ink hover:text-ink"
+        >
+          {categoryGroup.partLabel} · {categoryGroup.title}
+        </a>
+      ))}
+    </div>
+    <span class="font-mono text-[11px] tracking-wider text-ink-subtle uppercase">
+      {totalProjects} works
+    </span>
+  </nav>
+
+  {categories.map((categoryGroup) => (
+    <section
+      id={categoryGroup.slug}
+      class="border-b border-hairline py-10 first:pt-8 last:border-b-0"
+    >
+      <CategoryOpener
+        variant={categoryGroup.openerVariant}
+        titleLines={categoryGroup.titleLines}
+        partLabel={categoryGroup.partLabel}
+        projectCount={categoryGroup.projects.length}
+      />
+
+      {categoryGroup.description && (
+        <p class="mt-4 text-xs leading-relaxed text-ink-muted">
+          {categoryGroup.description}
+        </p>
+      )}
+
+      {categoryGroup.projects.length > 0 ? (
+        <ul class="mt-6 divide-y divide-hairline/70">
+          {categoryGroup.projects.map((project) => (
+            <li>
+              <a
+                href={`/projects/${project.slug}`}
+                class="group -mx-2 flex items-baseline justify-between gap-4 px-2 py-3.5 transition-colors hover:bg-row-hover/60"
+              >
+                <div class="min-w-0">
+                  <h2 class="text-sm font-medium text-ink transition-opacity group-hover:opacity-80">
+                    {project.title}
+                  </h2>
+                  <p class="mt-0.5 text-xs text-ink-muted">
+                    {project.role || project.category}
+                    {project.clientLocation ? ` · ${project.clientLocation}` : ""}
+                  </p>
+                </div>
+                <div class="flex shrink-0 items-center gap-3 font-mono text-xs text-ink-muted">
+                  <span>{project.year}</span>
+                  <span
+                    aria-hidden="true"
+                    class="text-ink-subtle transition-transform duration-200 group-hover:translate-x-1 group-hover:text-ink"
+                  >
+                    &rarr;
+                  </span>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="mt-6 text-xs text-ink-muted">
+          No published projects in this category yet.
+        </p>
+      )}
+    </section>
+  ))}
+</section>

@@ -1,6 +1,6 @@
 import type { SanityImageSource } from "@sanity/image-url";
 import type { BrandDetail } from "@models/brand.model";
-import type { CaseStudyDetail } from "@models/case-study.model";
+import type { CaseStudyDetail, GallerySectionSlot } from "@models/case-study.model";
 import type {
   EngineeringDetail,
   ProjectDiscipline,
@@ -13,6 +13,14 @@ import type {
 export interface RawGalleryImageRecord extends Record<string, unknown> {
   alt?: string;
   caption?: string;
+  section?: GallerySectionSlot;
+}
+
+/**
+ * Raw Sanity engineering detail record with unresolved gallery images.
+ */
+export interface RawEngineeringDetailRecord extends Omit<EngineeringDetail, "gallery"> {
+  gallery?: RawGalleryImageRecord[];
 }
 
 /**
@@ -50,7 +58,7 @@ export interface SanityProjectRecord {
   repositoryUrl?: string;
   coverImage?: SanityImageSource & { alt?: string };
   summary?: string;
-  engineeringDetail?: EngineeringDetail;
+  engineeringDetail?: RawEngineeringDetailRecord;
   brandDetail?: RawBrandDetailRecord;
   caseStudy?: RawCaseStudyDetailRecord;
   featured?: boolean;
@@ -62,7 +70,7 @@ const PROJECT_PROJECTION = `{
   deliverables, techStack, liveUrl, repositoryUrl, coverImage, summary, featured,
   engineeringDetail {
     tagline, problem, solution, targetUsers, metrics[] { value, label },
-    architectureSummary, keyCapabilities, securityHighlights, deploymentPlatform, roadmapNext
+    architectureSummary, keyCapabilities, securityHighlights, deploymentPlatform, roadmapNext, gallery
   },
   brandDetail {
     brandThesis, industry, brandTone, challenge, artDirection, applications, impact,

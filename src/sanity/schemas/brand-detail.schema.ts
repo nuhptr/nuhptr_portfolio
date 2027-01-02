@@ -1,4 +1,5 @@
 import { defineField } from "sanity";
+import { createGalleryField } from "./gallery-field.schema";
 
 /**
  * Investor-focused brand positioning, visual system, and gallery fields for art-direction projects.
@@ -88,20 +89,9 @@ export const brandDetailField = defineField({
         },
       ],
     }),
-    defineField({
-      name: "gallery",
-      title: "Brand Artifact Gallery",
-      type: "array",
-      of: [
-        {
-          type: "image",
-          options: { hotspot: true },
-          fields: [
-            defineField({ name: "alt", title: "Alt Text", type: "string" }),
-            defineField({ name: "caption", title: "Caption", type: "string" }),
-          ],
-        },
-      ],
-    }),
+    createGalleryField(
+      "Brand Artifact Gallery",
+      "Optional brand artifacts. Social Media & Branding projects can upload many optional visual showcase images freely.",
+    ),
   ],
 });

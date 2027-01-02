@@ -1,3 +1,5 @@
+import type { GallerySectionSlot } from "./case-study.model";
+
 /**
  * Represents a single color swatch inside a brand identity system.
  */
@@ -23,6 +25,7 @@ export interface BrandGalleryItem {
   imageUrl: string;
   alt: string;
   caption?: string;
+  section?: GallerySectionSlot;
 }
 
 /**

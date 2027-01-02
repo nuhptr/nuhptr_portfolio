@@ -1,0 +1,59 @@
+---
+/**
+ * Renders normalized editorial narrative sections with optional body copy,
+ * bulleted outcomes, and stacked per-section visual artifacts.
+ */
+import type { ProjectEditorialSection } from "@models/editorial.model";
+
+/**
+ * Presentation props for the list of editorial project sections.
+ */
+interface ProjectNarrativeSectionListProperties {
+  sections: readonly ProjectEditorialSection[];
+}
+
+const { sections } = Astro.props as ProjectNarrativeSectionListProperties;
+---
+
+{sections.map((section) => (
+  <section class="section-defer mt-10 border-t border-hairline pt-8">
+    <h2 class="font-mono text-[11px] font-medium tracking-wider text-ink-muted uppercase">
+      {section.heading}
+    </h2>
+    {section.body && (
+      <p class="mt-4 text-sm leading-relaxed text-ink-muted">{section.body}</p>
+    )}
+    {section.bullets && section.bullets.length > 0 && (
+      <ul class="mt-4 space-y-2 text-sm leading-relaxed text-ink-muted">
+        {section.bullets.map((bulletText) => (
+          <li class="flex gap-2.5">
+            <span aria-hidden="true" class="text-ink-subtle">
+              &mdash;
+            </span>
+            <span>{bulletText}</span>
+          </li>
+        ))}
+      </ul>
+    )}
+    {section.images.length > 0 && (
+      <div class="mt-6 space-y-4">
+        {section.images.map((sectionImage) => (
+          <figure class="overflow-hidden bg-neutral-50 p-3 sm:p-4">
+            <img
+              src={sectionImage.imageUrl}
+              alt={sectionImage.alt}
+              loading="lazy"
+              decoding="async"
+              class="w-full object-contain"
+            />
+            {sectionImage.caption && (
+              <figcaption class="mt-2 font-mono text-[10px] tracking-wider text-ink-muted uppercase">
+                {sectionImage.caption}
+              </figcaption>
+            )}
+          </figure>
+        ))}
+      </div>
+    )}
+  </section>
+))}
