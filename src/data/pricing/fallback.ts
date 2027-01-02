@@ -12,7 +12,8 @@ import { FREELANCE_PRICING_TIERS } from "./fallback-tiers";
 export const FREELANCE_PRICING_DATA: FreelancePricingPageData = {
   headline:
     "Transparent freelance rates built for founders shipping high-trust digital products.",
-  subtext: "Fixed-Scope or Retainer · 100% IP",
+  subtext:
+    "Fixed-scope sprints or monthly retainers backed by 6+ years of product design experience. NDA-ready with 100% IP transfer — 2 slots open for Q2.",
   availabilityNote:
     "All prices can be invoiced in IDR or USD. 50% upfront to reserve your sprint slot, 50% upon final handoff.",
   trustedTeams: ["Muamalat Bank", "Wings", "Komo AI", "Big Browser", "WISE Qatar"],

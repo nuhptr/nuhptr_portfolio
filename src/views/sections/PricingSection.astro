@@ -21,7 +21,6 @@ interface PricingSectionProperties {
   headline: string;
   subtext: string;
   trustedLogos: readonly ClientLogoItem[];
-  trustBadges: readonly string[];
   tiers: readonly PricingTierWithLink[];
   addons: readonly PricingAddonService[];
   processSteps: readonly PricingProcessStep[];
@@ -33,7 +32,6 @@ const {
   headline,
   subtext,
   trustedLogos,
-  trustBadges,
   tiers,
   addons,
   processSteps,
@@ -47,12 +45,7 @@ const {
     <p class="max-w-xl text-xl leading-[1.25] font-medium tracking-section-heading text-ink sm:text-2xl">
       {headline}
     </p>
-    {(subtext || trustBadges.length > 0) && (
-      <p class="flex items-center gap-2 font-mono text-[11px] tracking-wider text-ink-muted uppercase">
-        <span aria-hidden="true" class="size-1.5 shrink-0 rounded-full bg-accent"></span>
-        <span>{[subtext, ...trustBadges].filter(Boolean).join(" · ")}</span>
-      </p>
-    )}
+    {subtext && <p class="max-w-xl text-sm leading-relaxed text-ink-muted">{subtext}</p>}
     <ClientLogoMarquee logos={trustedLogos} />
   </header>
 
