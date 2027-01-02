@@ -24,16 +24,19 @@ const { sections } = Astro.props as ProjectNarrativeSectionListProperties;
       <p class="mt-4 text-sm leading-relaxed text-ink-muted">{section.body}</p>
     )}
     {section.bullets && section.bullets.length > 0 && (
-      <ul class="mt-4 space-y-2 text-sm leading-relaxed text-ink-muted">
-        {section.bullets.map((bulletText) => (
-          <li class="flex gap-2.5">
-            <span aria-hidden="true" class="text-ink-subtle">
-              &mdash;
+      <ol class="mt-4 space-y-2.5 text-sm leading-relaxed text-ink-muted">
+        {section.bullets.map((bulletText, bulletIndex) => (
+          <li class="flex gap-3">
+            <span
+              aria-hidden="true"
+              class="shrink-0 font-mono text-[11px] leading-relaxed text-ink-subtle"
+            >
+              {String(bulletIndex + 1).padStart(2, "0")}
             </span>
             <span>{bulletText}</span>
           </li>
         ))}
-      </ul>
+      </ol>
     )}
     {section.images.length > 0 && (
       <div class="mt-6 space-y-4">

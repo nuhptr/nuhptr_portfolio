@@ -80,14 +80,19 @@ const bulletSections = [
       <h2 class="font-mono text-[11px] font-medium tracking-wider text-ink-muted uppercase">
         {bulletSection.heading}
       </h2>
-      <ul class="space-y-2.5 text-sm leading-relaxed text-ink">
-        {bulletSection.items.map((itemText) => (
-          <li class="flex gap-2.5">
-            <span class="font-mono text-ink-muted">—</span>
+      <ol class="space-y-2.5 text-sm leading-relaxed text-ink">
+        {bulletSection.items.map((itemText, itemIndex) => (
+          <li class="flex gap-3">
+            <span
+              aria-hidden="true"
+              class="shrink-0 font-mono text-[11px] leading-relaxed text-ink-subtle"
+            >
+              {String(itemIndex + 1).padStart(2, "0")}
+            </span>
             <span>{itemText}</span>
           </li>
         ))}
-      </ul>
+      </ol>
     </section>
   ))}
 
