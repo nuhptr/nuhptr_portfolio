@@ -4,14 +4,14 @@
  * with currency-synced packages, add-ons, workflow steps, and FAQs.
  */
 import { SanityProfileRepository } from "@data/sanity-profile.repository";
-import { StaticPricingRepository } from "@data/static-pricing.repository";
+import { SanityPricingRepository } from "@data/sanity-pricing.repository";
 import { createPricingPresenter } from "@presenters/pricing.presenter";
 import { createProfilePresenter } from "@presenters/profile.presenter";
 import EditorialSplitShell from "@views/layouts/EditorialSplitShell.astro";
 import PricingSection from "@views/sections/PricingSection.astro";
 
 const profilePresenter = createProfilePresenter(new SanityProfileRepository());
-const pricingPresenter = createPricingPresenter(new StaticPricingRepository());
+const pricingPresenter = createPricingPresenter(new SanityPricingRepository());
 
 const [siteSettings, contactChannels, pricingPage] = await Promise.all([
   profilePresenter.presentSiteSettings(),
