@@ -56,16 +56,24 @@ const { processSteps, faqs, availabilityNote } =
       <h2 class="font-mono text-[11px] font-medium tracking-wider text-ink-muted uppercase">
         Frequently Asked
       </h2>
-      <dl class="divide-y divide-hairline/70 border-t border-hairline/70">
+      <div class="divide-y divide-hairline/70 border-t border-hairline/70">
         {faqs.map((faqItem) => (
-          <div class="space-y-2 py-5">
-            <dt class="text-sm font-medium text-ink">{faqItem.question}</dt>
-            <dd class="text-xs leading-relaxed text-ink-muted sm:text-sm">
+          <details name="pricing-faq" class="group py-4">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-medium text-ink transition-opacity hover:opacity-75 [&::-webkit-details-marker]:hidden">
+              <span>{faqItem.question}</span>
+              <span
+                aria-hidden="true"
+                class="shrink-0 font-mono text-sm text-ink-subtle transition-transform duration-200 group-open:rotate-45"
+              >
+                +
+              </span>
+            </summary>
+            <p class="mt-3 max-w-xl text-xs leading-relaxed text-ink-muted sm:text-sm">
               {faqItem.answer}
-            </dd>
-          </div>
+            </p>
+          </details>
         ))}
-      </dl>
+      </div>
     </section>
   )}
 
