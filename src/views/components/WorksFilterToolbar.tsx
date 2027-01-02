@@ -1,5 +1,5 @@
 import { applyWorksFilter } from "@presenters/works-filter.presenter";
-import { Check, Search, SlidersHorizontal, X } from "lucide-react";
+import { Check, Search, SlidersHorizontal } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 /** Category filter option displayed inside the minimalist filter icon popover. */
@@ -72,10 +72,9 @@ export function WorksFilterToolbar({
           <button
             type="button"
             onClick={() => updateFilter("", selectedSlug)}
-            aria-label="Clear search"
-            className="text-ink-subtle hover:text-ink transition-colors"
+            className="text-ink-subtle hover:text-ink shrink-0 font-mono text-[11px] tracking-wider uppercase transition-colors"
           >
-            <X className="size-3.5" aria-hidden="true" />
+            Clear search
           </button>
         )}
       </label>
