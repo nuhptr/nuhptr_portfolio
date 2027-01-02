@@ -50,11 +50,16 @@
 }
 
 @layer components {
-  [class*="border-hairline"] {
+  main
+    :is(
+      [class*="border-t"],
+      [class*="border-b"],
+      [class*="border-y"]
+    )[class*="border-hairline"]:not([class~="border"]) {
     border-style: dashed;
   }
 
-  [class*="divide-hairline"] > :not(:last-child) {
+  main [class*="divide-hairline"] > :not(:last-child) {
     border-style: dashed;
   }
 }
