@@ -15,20 +15,37 @@ interface StudyCaseDetailProperties {
 const { studyCase } = Astro.props as StudyCaseDetailProperties;
 
 const bulletSections = [
-  { heading: "02 / Validated Research Insights", items: studyCase.researchInsights },
-  { heading: "03 / UX, Business & Technical Decisions", items: studyCase.decisions },
+  {
+    anchor: "insights",
+    heading: "Validated Research Insights",
+    items: studyCase.researchInsights,
+  },
+  {
+    anchor: "decisions",
+    heading: "UX, Business & Technical Decisions",
+    items: studyCase.decisions,
+  },
 ].filter((section) => section.items.length > 0);
 ---
 
 <article class="space-y-7" aria-label={studyCase.title}>
-  <header class="space-y-5 border-b border-hairline pb-6">
+  <header class="space-y-4 border-b border-hairline pb-6">
     <h1 class="max-w-xl text-2xl leading-[1.25] font-semibold tracking-section-heading text-ink sm:text-3xl">
       {studyCase.title}
     </h1>
-    {studyCase.summary && (
-      <p class="text-base leading-relaxed text-ink-muted sm:text-lg">
-        {studyCase.summary}
-      </p>
+    {(studyCase.summary || studyCase.methods.length > 0) && (
+      <div class="space-y-2.5">
+        {studyCase.summary && (
+          <p class="text-base leading-relaxed text-ink-muted sm:text-lg">
+            {studyCase.summary}
+          </p>
+        )}
+        {studyCase.methods.length > 0 && (
+          <p class="text-xs leading-relaxed text-ink-subtle">
+            {studyCase.methods.join(" · ")}
+          </p>
+        )}
+      </div>
     )}
     <dl class="grid grid-cols-2 gap-4 border-y border-hairline/70 py-4 lg:hidden">
       <div>
@@ -44,14 +61,6 @@ const bulletSections = [
         <dd class="mt-0.5 text-xs text-ink">{studyCase.role}</dd>
       </div>
     </dl>
-    {studyCase.methods.length > 0 && (
-      <div>
-        <p class="font-mono text-[10px] tracking-wider text-ink-muted uppercase">
-          Process & Methods
-        </p>
-        <p class="mt-2 font-mono text-xs text-ink">{studyCase.methods.join(" · ")}</p>
-      </div>
-    )}
     {studyCase.figjamUrl && (
       <a
         href={studyCase.figjamUrl}
@@ -65,9 +74,9 @@ const bulletSections = [
   </header>
 
   {studyCase.businessProblem && (
-    <section class="space-y-3">
+    <section id="problem" class="scroll-mt-12 space-y-3">
       <h2 class="font-mono text-[11px] font-medium tracking-wider text-ink-muted uppercase">
-        01 / Business & User Problem
+        Business & User Problem
       </h2>
       <p class="text-sm leading-relaxed text-ink sm:text-base">
         {studyCase.businessProblem}
@@ -76,7 +85,10 @@ const bulletSections = [
   )}
 
   {bulletSections.map((bulletSection) => (
-    <section class="space-y-3 border-t border-hairline/70 pt-6">
+    <section
+      id={bulletSection.anchor}
+      class="scroll-mt-12 space-y-3 border-t border-hairline/70 pt-6"
+    >
       <h2 class="font-mono text-[11px] font-medium tracking-wider text-ink-muted uppercase">
         {bulletSection.heading}
       </h2>
@@ -96,11 +108,11 @@ const bulletSections = [
     </section>
   ))}
 
-  <footer class="space-y-5 border-t border-hairline/70 pt-6">
+  <footer id="impact" class="scroll-mt-12 space-y-5 border-t border-hairline/70 pt-6">
     {studyCase.expectedImpact && (
       <div class="space-y-2">
         <h2 class="font-mono text-[11px] font-medium tracking-wider text-ink-muted uppercase">
-          04 / Business Impact
+          Business Impact
         </h2>
         <p class="text-sm leading-relaxed text-ink">{studyCase.expectedImpact}</p>
       </div>
