@@ -6,11 +6,11 @@ export const PRICING_TIER_TRANSLATIONS: Readonly<Record<string, string>> = {
   // Hero & trust copy
   "transparent freelance rates built for founders shipping high-trust digital products.":
     "Tarif freelance transparan bagi founder yang membangun produk digital bernilai tinggi.",
-  "fixed-scope sprints or monthly retainers backed by 6+ years of product design experience. nda-ready with 100% ip transfer — 2 slots open for q2.":
-    "Sprint berlingkup tetap atau retainer bulanan dengan pengalaman 6+ tahun desain produk. Siap NDA dengan transfer HKI 100% — 2 slot tersedia untuk Q2.",
+  "fixed-scope sprints or monthly retainers backed by 7+ years of product design and engineering experience. nda-ready with 100% ip transfer — 2 slots open for q2.":
+    "Sprint berlingkup tetap atau retainer bulanan dengan pengalaman 7+ tahun desain produk dan engineering. Siap NDA dengan transfer HKI 100% — 2 slot tersedia untuk Q2.",
   "all prices can be invoiced in idr or usd. 50% upfront to reserve your sprint slot, 50% upon final handoff.":
     "Semua harga dapat ditagih dalam IDR atau USD. 50% di awal untuk mengamankan slot sprint, 50% setelah serah terima akhir.",
-  "6+ years": "6+ Tahun",
+  "7+ years": "7+ Tahun",
   "nda-ready": "Siap NDA",
   "2 slots open · q2": "2 Slot Tersedia · Q2",
 

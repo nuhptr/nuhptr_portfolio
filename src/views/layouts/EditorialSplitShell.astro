@@ -11,7 +11,6 @@ import type { NavigationColumn } from "@models/portfolio/portfolio";
 import type { ContactChannel } from "@models/profile/profile";
 import EditorialBreadcrumbs from "@views/components/layout/EditorialBreadcrumbs.astro";
 import EditorialLeftRail from "@views/components/layout/EditorialLeftRail.astro";
-import EditorialMobileFooter from "@views/components/layout/EditorialMobileFooter.astro";
 import EditorialMobileHeader from "@views/components/layout/EditorialMobileHeader.astro";
 import EditorialRightRail from "@views/components/layout/EditorialRightRail.astro";
 import ReadingProgressBar from "@views/components/layout/ReadingProgressBar.astro";
@@ -100,6 +99,4 @@ const externalSameAsUrls = contactChannels
       activePath={activePath}
     />
   </div>
-
-  <EditorialMobileFooter contactChannels={contactChannels} />
 </BaseLayout>

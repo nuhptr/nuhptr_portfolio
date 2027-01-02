@@ -46,6 +46,21 @@ export const BLOG_POSTS_GROQ_QUERY = `*[_type == "blogPost"] | order(publishedAt
 export const SINGLE_BLOG_POST_GROQ_QUERY = `*[_type == "blogPost" && slug.current == $slug][0] ${BLOG_POST_PROJECTION}`;
 
 /**
+ * Formats an ISO date string (e.g. "2026-12-18") into editorial English ("Dec 18, 2026").
+ */
+function formatEditorialDate(isoDateString: string): string {
+  if (!isoDateString) return "";
+  const parsedDate = new Date(`${isoDateString}T00:00:00Z`);
+  if (Number.isNaN(parsedDate.getTime())) return isoDateString;
+  return new Intl.DateTimeFormat("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(parsedDate);
+}
+
+/**
  * Maps a raw Sanity blog post document into the immutable domain BlogPost type.
  */
 export function mapSanityBlogPost(record: SanityBlogPostRecord): BlogPost {
@@ -58,7 +73,7 @@ export function mapSanityBlogPost(record: SanityBlogPostRecord): BlogPost {
     title: record.title,
     slug: record.slug,
     category: record.category,
-    publishedAt: record.publishedAt,
+    publishedAt: formatEditorialDate(record.publishedAt),
     readingTime: record.readingTime ?? "",
     authorName: record.authorName ?? "Adi Nugraha Putra",
     excerpt: record.excerpt ?? "",

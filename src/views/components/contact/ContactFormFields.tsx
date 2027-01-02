@@ -13,7 +13,7 @@ interface ContactFormFieldsProperties {
 }
 
 const FIELD_CLASS =
-  "mt-1.5 w-full border-b border-hairline bg-transparent py-2 text-sm text-ink placeholder:text-ink-subtle outline-none transition-colors focus:border-ink";
+  "mt-1.5 w-full border-b border-solid border-hairline bg-transparent py-2 text-sm text-ink placeholder:text-ink-subtle outline-none transition-colors focus:border-ink";
 
 /**
  * Renders the controlled input fields for the minimalist contact inquiry form.

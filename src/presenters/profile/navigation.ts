@@ -68,7 +68,13 @@ export function ensurePricingNavigationLink(
 ): NavigationColumn[] {
   const cleanedColumns = navigationColumns.map((column) => ({
     ...column,
-    items: column.items.filter((item) => !isDuplicateResumeLink(item)),
+    items: column.items
+      .filter((item) => !isDuplicateResumeLink(item))
+      .map((item) =>
+        item.label.trim().toLowerCase() === "study case"
+          ? { ...item, label: "Case Studies" }
+          : item,
+      ),
   }));
 
   if (hasPricingLink(cleanedColumns)) {

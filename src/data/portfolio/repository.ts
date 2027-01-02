@@ -15,14 +15,19 @@ import {
  */
 export class SanityPortfolioRepository implements PortfolioRepository {
   /**
-   * Fetches all published projects from Sanity.
+   * Fetches all published projects from Sanity, deduplicating accidental duplicate slugs.
    */
   public async getProjects(): Promise<PortfolioProject[]> {
     if (!isSanityConfigured()) return [];
     try {
       const records =
         await createSanityClient().fetch<SanityProjectRecord[]>(PROJECTS_GROQ_QUERY);
-      return (records ?? []).map(mapSanityProject);
+      const seenSlugs = new Set<string>();
+      return (records ?? []).map(mapSanityProject).filter((project) => {
+        if (!project.slug || seenSlugs.has(project.slug)) return false;
+        seenSlugs.add(project.slug);
+        return true;
+      });
     } catch {
       return [];
     }

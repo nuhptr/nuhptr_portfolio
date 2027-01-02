@@ -32,8 +32,5 @@ export function applyWorksFilter(searchQuery: string, selectedSlug: string): num
     matchedTotal += visibleInSection;
   });
 
-  const emptyNotice = document.querySelector<HTMLElement>("[data-works-empty]");
-  if (emptyNotice) emptyNotice.hidden = matchedTotal > 0;
-
   return matchedTotal;
 }

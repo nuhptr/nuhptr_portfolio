@@ -23,16 +23,12 @@ const filterOptions = categories.map((categoryGroup) => ({
 }));
 ---
 
-<section aria-label="Categorized works index">
+<section aria-label="Categorized projects index">
   <WorksFilterToolbar
     client:idle
     categories={filterOptions}
     totalProjects={totalProjects}
   />
-
-  <p data-works-empty hidden class="py-16 text-sm text-ink-muted">
-    No works match your current search or filter.
-  </p>
 
   {categories.map((categoryGroup, categoryIndex) => (
     <section

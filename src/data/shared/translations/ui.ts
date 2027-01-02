@@ -7,6 +7,8 @@ export const UI_TRANSLATIONS: Readonly<Record<string, string>> = {
   projects: "Proyek",
   works: "Karya",
   "study case": "Studi Kasus",
+  "case studies": "Studi Kasus",
+  "case study": "Studi Kasus",
   case: "Kasus",
   blog: "Artikel",
   about: "Tentang",
@@ -14,6 +16,7 @@ export const UI_TRANSLATIONS: Readonly<Record<string, string>> = {
   pricing: "Harga",
   contact: "Kontak",
   work: "Karya",
+  "showcase deck": "Deck Karya",
   resume: "CV",
 
   // Sidebar summaries
@@ -21,8 +24,8 @@ export const UI_TRANSLATIONS: Readonly<Record<string, string>> = {
     "Desain minimalis, diperkuat oleh detail, sistem, dan kode.",
   "selected design systems, digital products, brand identities, and engineering.":
     "Pilihan sistem desain, produk digital, identitas merek, dan rekayasa web.",
-  "6+ years shipping fintech, ai, and marketplace products globally.":
-    "6+ tahun merilis produk fintech, AI, dan marketplace secara global.",
+  "7+ years shipping fintech, ai, and marketplace products globally.":
+    "7+ tahun merilis produk fintech, AI, dan marketplace secara global.",
   "deep-dive ux research, product flows, and system architecture studies.":
     "Studi mendalam riset UX, alur produk, dan arsitektur sistem.",
   "notes on product design, scalable design systems, and frontend craft.":
@@ -30,10 +33,13 @@ export const UI_TRANSLATIONS: Readonly<Record<string, string>> = {
 
   // Works toolbar & filters
   "search works...": "Cari karya...",
+  "search projects...": "Cari proyek...",
   "clear search": "Hapus pencarian",
   "all categories": "Semua Kategori",
   "no works match your current search or filter.":
     "Tidak ada karya yang cocok dengan pencarian atau filter saat ini.",
+  "no projects match your current search or filter.":
+    "Tidak ada proyek yang cocok dengan pencarian atau filter saat ini.",
 
   // Pricing controls & section headings
   "startup & enterprise": "Startup & Korporat",
@@ -76,10 +82,12 @@ export const UI_TRANSLATIONS: Readonly<Record<string, string>> = {
   "get in touch": "Hubungi Saya",
   "next project": "Proyek Berikutnya",
   "next study case": "Studi Kasus Berikutnya",
+  "next case study": "Studi Kasus Berikutnya",
   "discuss process": "Diskusikan Proses",
   "continue reading": "Lanjut Membaca",
   "in this briefing": "Daftar Isi",
   "in this study": "Daftar Bagian",
+  "in progress · expanding": "Dalam Pengembangan",
   "on improving": "Sedang Disempurnakan",
   "business & user problem": "Masalah Bisnis & Pengguna",
   "validated research insights": "Temuan Riset Tervalidasi",

@@ -15,7 +15,7 @@ export const FREELANCE_PRICING_DATA: FreelancePricingPageData = {
   headline:
     "Transparent freelance rates built for founders shipping high-trust digital products.",
   subtext:
-    "Fixed-scope sprints or monthly retainers backed by 6+ years of product design experience. NDA-ready with 100% IP transfer — 2 slots open for Q2.",
+    "Fixed-scope sprints or monthly retainers backed by 7+ years of product design and engineering experience. NDA-ready with 100% IP transfer — 2 slots open for Q2.",
   availabilityNote:
     "All prices can be invoiced in IDR or USD. 50% upfront to reserve your sprint slot, 50% upon final handoff.",
   trustedTeams: ["Muamalat Bank", "Wings", "Komo AI", "Big Browser", "WISE Qatar"],
@@ -28,7 +28,7 @@ export const FREELANCE_PRICING_DATA: FreelancePricingPageData = {
     { name: "Big Browser" },
     { name: "WISE Qatar" },
   ],
-  trustBadges: ["6+ Years", "NDA-Ready", "2 Slots Open · Q2"],
+  trustBadges: ["7+ Years", "NDA-Ready", "2 Slots Open · Q2"],
   tiers: [...FREELANCE_PRICING_TIERS, ...FREELANCE_UMKM_TIERS],
   addons: FREELANCE_PRICING_ADDONS,
   mentorship: FREELANCE_PRICING_MENTORSHIP,

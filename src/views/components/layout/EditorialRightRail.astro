@@ -1,7 +1,8 @@
 ---
 /**
- * Right sticky editorial rail rendering primary navigation in two aligned columns
- * at top-right and contact/social links in a matching two-column grid at bottom-right.
+ * Responsive right editorial rail rendering primary navigation and preferences
+ * on desktop (lg+) while reusing a single contact/social link list as the
+ * bottom mobile footer below lg to prevent duplicate footer links in the DOM.
  */
 import type { NavigationColumn } from "@models/portfolio/portfolio";
 import type { ContactChannel } from "@models/profile/profile";
@@ -20,8 +21,11 @@ const { navigationColumns, contactChannels, activePath } =
   Astro.props as EditorialRightRailProperties;
 ---
 
-<aside class="hidden p-10 lg:sticky lg:top-0 lg:col-span-3 lg:flex lg:h-dvh lg:flex-col lg:justify-between xl:p-12">
-  <nav aria-label="Primary navigation" class="grid w-full grid-cols-2 gap-x-8 text-xs">
+<aside class="border-t border-hairline px-6 py-8 sm:px-10 lg:sticky lg:top-0 lg:col-span-3 lg:flex lg:h-dvh lg:flex-col lg:justify-between lg:border-t-0 lg:p-10 xl:p-12">
+  <nav
+    aria-label="Primary navigation"
+    class="hidden w-full grid-cols-2 gap-x-8 text-xs lg:grid"
+  >
     {navigationColumns.map((column) => (
       <ul class="space-y-2.5">
         {column.items.map((linkItem) => (
@@ -45,22 +49,24 @@ const { navigationColumns, contactChannels, activePath } =
   </nav>
 
   <div class="space-y-6">
-    <div>
+    <div class="hidden lg:block">
       <SitePreferencesToggle client:idle />
     </div>
-    <ul class="grid w-full grid-cols-2 gap-x-8 gap-y-2.5 text-[11px] text-ink-muted">
-      {contactChannels.map((channel) => (
-        <li>
-          <a
-            href={channel.href}
-            target={channel.isExternal ? "_blank" : undefined}
-            rel={channel.isExternal ? "me noopener noreferrer" : undefined}
-            class="transition-colors hover:text-ink"
-          >
-            {channel.label}
-          </a>
-        </li>
-      ))}
-    </ul>
+    {contactChannels.length > 0 && (
+      <ul class="grid w-full grid-cols-2 gap-x-6 gap-y-2.5 text-xs text-ink-muted lg:gap-x-8 lg:text-[11px]">
+        {contactChannels.map((channel) => (
+          <li>
+            <a
+              href={channel.href}
+              target={channel.isExternal ? "_blank" : undefined}
+              rel={channel.isExternal ? "me noopener noreferrer" : undefined}
+              class="inline-block py-1 transition-colors hover:text-ink lg:py-0"
+            >
+              {channel.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
   </div>
 </aside>

@@ -19,7 +19,9 @@ const [categorizedIndex, siteSettings, contactChannels] = await Promise.all([
   profilePresenter.presentContactChannels(),
 ]);
 
-const pageTitle = siteSettings.brandName ? `${siteSettings.brandName} — Works` : "Works";
+const pageTitle = siteSettings.brandName
+  ? `${siteSettings.brandName} — Projects`
+  : "Projects";
 ---
 
 <EditorialSplitShell
@@ -30,7 +32,7 @@ const pageTitle = siteSettings.brandName ? `${siteSettings.brandName} — Works`
   contactChannels={contactChannels}
   activePath="/"
   sidebarSummary="Selected design systems, digital products, brand identities, and engineering."
-  displayTitle="works"
+  displayTitle="projects"
 >
   <CategorizedHomeSection
     categories={categorizedIndex.categories}
